@@ -9,8 +9,8 @@
       "active_services": "Servizi attivi",
       "services": {
         "musicbrainz": "MusicBrainz",
-        "spotify": "Spotify",
-        "discogs": "Discogs"
+        "discogs": "Discogs",
+        "itunes": "iTunes"
       },
       "folder_selection": "Selezione cartella",
       "progress": "Avanzamento"
@@ -41,25 +41,115 @@
           "ok": "OK",
           "cancel": "Annulla"
         }
-      }
+      },
+      "saved": "✅ Regole salvate",
+      "duplicate": "⚠️ «{0}» compare due volte",
+      "incomplete": "⚠️ Regola incompleta: «{0}»"
     },
     "buttons": {
       "browse": "Sfoglia",
-      "init_api": "Inizializza API",
       "load_keys": "Carica Chiavi API",
       "edit_genres": "Modifica Generi",
       "start_processing": "Avvia elaborazione",
       "cancel": "Annulla",
       "clear_log": "Pulisci log",
-      "export_logs": "Esporta log"
+      "export_logs": "Esporta log",
+      "settings": "Impostazioni API",
+      "show_log": "▸ Mostra log",
+      "hide_log": "▾ Nascondi log",
+      "refresh": "↻ Aggiorna"
     },
     "status": {
       "waiting": "In attesa...",
       "processing_file": "File {0}/{1}",
-      "processing_complete": "Elaborazione completata!"
+      "processing_complete": "Elaborazione completata!",
+      "details": "{0} non trovato/i, {1} errore/i (vedi log)"
     },
     "dropzone": {
       "hint": "Trascina qui i tuoi file o cartelle"
+    },
+    "settings": {
+      "title": "Impostazioni delle API",
+      "test": "Prova connessione",
+      "testing": "Verifica in corso...",
+      "ok": "✅ Connessione riuscita",
+      "links": {
+        "discogs": "Genera un token Discogs",
+        "musicbrainz": "Crea un account MusicBrainz"
+      },
+      "musicbrainz_note": "Le ricerche su MusicBrainz non richiedono chiavi.",
+      "busy": "⚠️ Attendere la fine dell’operazione in corso"
+    },
+    "options": {
+      "keep_existing": "Non modificare i campi già compilati"
+    },
+    "state": {
+      "ok": "attivo",
+      "problem": "problema",
+      "off": "disattivato",
+      "testing": "connessione..."
+    },
+    "view": {
+      "title": "Vista:",
+      "sidebar": "Barra laterale",
+      "table": "Tabella"
+    },
+    "results": {
+      "artist": "Artista",
+      "album": "Album",
+      "label": "Etichetta",
+      "genre": "Genere",
+      "source": "Fonte",
+      "missing": "Non trovato",
+      "complete": "Già compilato",
+      "error": "Errore",
+      "search": "Cerca ↗",
+      "hint": "Una riga per album. Clic su «Cerca» per aprire Beatport o Spotify. Si può trascinare una cartella sulla tabella.",
+      "catalog": "Catalogo",
+      "edit_hint": "Doppio clic per modificare",
+      "save": "Salva modifiche",
+      "discard": "Annulla modifiche",
+      "required": "Artista e album non possono essere vuoti",
+      "saved": "💾 {0}: {1} file salvato/i"
+    },
+    "stats": {
+      "updated": "aggiornati",
+      "missing": "non trovati",
+      "errors": "errori"
+    },
+    "help": {
+      "title": "Aiuto",
+      "close": "Chiudi",
+      "sections": {
+        "folder": {
+          "title": "1. Scegliere la musica",
+          "text": "Fate clic su «Sfoglia» o trascinate una cartella sulla finestra. AMTU elabora i file MP3 e vi scrive direttamente: provate prima su una copia."
+        },
+        "services": {
+          "title": "2. Servizi di ricerca",
+          "text": "Verde: attivo. Arancione: problema. Rosso: disattivato. Fate clic su un servizio per attivarlo o disattivarlo, e su ↻ per riconnettere. MusicBrainz e iTunes non richiedono chiavi. Per Discogs inserite un token nelle impostazioni API, poi attivate il servizio."
+        },
+        "run": {
+          "title": "3. Avviare l’elaborazione",
+          "text": "Con il pulsante in basso a destra. «Annulla» ferma l’elaborazione; i file già modificati restano tali."
+        },
+        "tags": {
+          "title": "Cosa viene modificato",
+          "text": "Etichetta (campo Compositore), numero di catalogo (Raggruppamento), genere e artista dell’album. «- Single» viene tolto dal nome dell’album. Se si conservano i campi compilati, vengono completati solo quelli vuoti, ma le vostre regole sui generi restano prioritarie."
+        },
+        "results": {
+          "title": "Risultati",
+          "text": "La vista tabella elenca gli album con la loro fonte. I link Beatport e Spotify aprono una ricerca per controllare o completare a mano. La vista con barra laterale mostra i contatori. Fate clic sul titolo di una colonna per ordinare. Fate doppio clic su una cella per modificarla, poi su «Salva modifiche»: il valore viene scritto in tutti i file dell’album."
+        },
+        "genres": {
+          "title": "Regole sui generi",
+          "text": "L’editor dei generi associa un genere, un’etichetta o un artista al genere desiderato. Fate clic su «Salva» per mantenere le modifiche."
+        },
+        "log": {
+          "title": "Registro e cache",
+          "text": "L’esportazione scrive il registro nella cartella logs di AMTU. I risultati sono ricordati per 90 giorni (3 giorni per i «non trovati»): eliminate config/cache.json per cercare di nuovo tutto."
+        }
+      }
     }
   },
   "api": {
@@ -72,23 +162,35 @@
       "success_final": "✅ Inizializzazione completata con successo!",
       "connection": {
         "musicbrainz": "Connessione a MusicBrainz...",
-        "spotify": "Connessione a Spotify...",
-        "discogs": "Connessione a Discogs..."
+        "discogs": "Connessione a Discogs...",
+        "itunes": "Connessione a iTunes..."
+      },
+      "error": {
+        "discogs": "❌ Discogs: {0}",
+        "musicbrainz": "❌ MusicBrainz: {0}",
+        "itunes": "❌ iTunes: {0}"
       }
     }
   },
   "processor": {
     "progress": {
-      "start": "🔍 Analisi dei file - {0} file trovati",
-      "processing_album": "\n📀 Elaborazione album: {0}",
+      "start": "{0} file da elaborare",
+      "processing_album": "Album: {0}",
       "file_update": "[{0}/{1}] Aggiornamento di {2}",
       "processor_ready": "Processore pronto",
-      "processing_directory": "📁 Elaborazione cartella: {0}"
+      "processing_directory": "📁 Elaborazione cartella: {0}",
+      "canceled": "Elaborazione annullata",
+      "retry": "Nuovo tentativo per {0} album interrotti da un guasto..."
     },
     "analysis": {
-      "file_grouping": "🔍 Raggruppamento file per album/EP...",
+      "file_grouping": "Analisi dei file...",
       "creating_processor": "🔍 Creazione del processore MP3...",
-      "processor_ready": "✅ Processore MP3 creato con successo"
+      "processor_ready": "✅ Processore MP3 creato con successo",
+      "metadata_missing": "Metadati mancanti (album, titolo o artista)",
+      "no_results": "Nessuna etichetta trovata",
+      "best_match": "    └─ Migliore corrispondenza ({0}): {1:.0f}%",
+      "label_info": "    └─ Etichetta: {0}",
+      "already_complete": "già completo"
     },
     "summary": {
       "header": "📊 Riepilogo aggiornamenti:",
@@ -103,6 +205,15 @@
       "header": "📈 Statistiche:",
       "not_found": "  • File non trovati: {0}",
       "errors": "  • Errori: {0}"
+    },
+    "service": {
+      "stopped": "⚠️ {0} interrotto per questa elaborazione: {1}",
+      "error": "⚠️ Errore {0}: {1}",
+      "busy": "⏳ {0} sovraccarico (503)"
+    },
+    "genres": {
+      "loaded": "✅ Configurazione dei generi caricata",
+      "failed": "⚠️ Generi personalizzati non caricati"
     }
   },
   "messages": {
@@ -111,7 +222,9 @@
       "api_required": "È necessario attivare almeno un servizio.",
       "folder_not_found": "La cartella selezionata non esiste.",
       "initialize_first": "Inizializza prima le API.",
-      "mp3_only": "❌ Il file deve essere in formato MP3"
+      "mp3_only": "❌ Il file deve essere in formato MP3",
+      "config_save": "Impostazioni non salvate: {0}",
+      "critical": "❌ Errore critico: {0}"
     },
     "success": {
       "config_loaded": "Configurazione caricata con successo",
@@ -120,14 +233,38 @@
   },
   "logs": {
     "folder": {
-      "added": "✅ Cartella aggiunta: {0}"
+      "added": "📁 Cartella selezionata: {0}",
+      "not_found": "Cartella non trovata"
     },
     "processing": {
-      "start": "Avvio elaborazione...",
-      "analyzing": "Analisi in corso..."
+      "start": "Elaborazione: {0}",
+      "analyzing": "Analisi in corso...",
+      "cancel": "Annullamento..."
     },
-    "export":{
-      "success": "Esportazione riuscita"
+    "export": {
+      "success": "✅ Log esportati",
+      "error": {
+        "title": "Errore di esportazione",
+        "message": "Impossibile esportare: {0}"
+      }
     }
+  },
+  "folder": {
+    "status": {
+      "no_mp3": "Nessun MP3 leggibile in questa cartella"
+    }
+  },
+  "summary": {
+    "title": "📊 Riepilogo:",
+    "sources": "  • Fonti: {0}",
+    "processed": "  • File elaborati: {0}/{1}",
+    "updated": "  • File aggiornati: {0}",
+    "label": "  • Etichette scritte:",
+    "catalog": "  • Numeri di catalogo:",
+    "genre": "  • Generi aggiornati:",
+    "not_found": "  • Non trovati: {0}",
+    "errors": "  • Errori: {0}",
+    "duration": "⏱️ Durata: {0:.1f} s",
+    "singles": "  • \"- Single\" rimosso: {0}"
   }
 }

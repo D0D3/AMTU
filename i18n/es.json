@@ -9,8 +9,8 @@
       "active_services": "Servicios activos",
       "services": {
         "musicbrainz": "MusicBrainz",
-        "spotify": "Spotify",
-        "discogs": "Discogs"
+        "discogs": "Discogs",
+        "itunes": "iTunes"
       },
       "folder_selection": "Selección de carpeta",
       "progress": "Progreso"
@@ -41,25 +41,115 @@
           "ok": "OK",
           "cancel": "Cancelar"
         }
-      }
+      },
+      "saved": "✅ Reglas guardadas",
+      "duplicate": "⚠️ «{0}» aparece dos veces",
+      "incomplete": "⚠️ Regla incompleta: «{0}»"
     },
     "buttons": {
       "browse": "Explorar",
-      "init_api": "Inicializar APIs",
       "load_keys": "Cargar Claves API",
       "edit_genres": "Editar Géneros",
       "start_processing": "Iniciar procesamiento",
       "cancel": "Cancelar",
       "clear_log": "Limpiar registro",
-      "export_logs": "Exportar registros"
+      "export_logs": "Exportar registros",
+      "settings": "Ajustes API",
+      "show_log": "▸ Mostrar registro",
+      "hide_log": "▾ Ocultar registro",
+      "refresh": "↻ Actualizar"
     },
     "status": {
       "waiting": "Esperando...",
       "processing_file": "Archivo {0}/{1}",
-      "processing_complete": "¡Procesamiento completado!"
+      "processing_complete": "¡Procesamiento completado!",
+      "details": "{0} no encontrado(s), {1} error(es) (ver registro)"
     },
     "dropzone": {
       "hint": "Arrastra tus archivos o carpetas aquí"
+    },
+    "settings": {
+      "title": "Ajustes de las API",
+      "test": "Probar conexión",
+      "testing": "Probando...",
+      "ok": "✅ Conexión correcta",
+      "links": {
+        "discogs": "Generar un token de Discogs",
+        "musicbrainz": "Crear una cuenta de MusicBrainz"
+      },
+      "musicbrainz_note": "Las búsquedas en MusicBrainz no necesitan clave.",
+      "busy": "⚠️ Espere a que termine la operación en curso"
+    },
+    "options": {
+      "keep_existing": "No modificar los campos ya rellenados"
+    },
+    "state": {
+      "ok": "activo",
+      "problem": "problema",
+      "off": "desactivado",
+      "testing": "conectando..."
+    },
+    "view": {
+      "title": "Vista:",
+      "sidebar": "Barra lateral",
+      "table": "Tabla"
+    },
+    "results": {
+      "artist": "Artista",
+      "album": "Álbum",
+      "label": "Sello",
+      "genre": "Género",
+      "source": "Fuente",
+      "missing": "No encontrado",
+      "complete": "Ya rellenado",
+      "error": "Error",
+      "search": "Buscar ↗",
+      "hint": "Una fila por álbum. Pulse «Buscar» para abrir Beatport o Spotify. Puede soltar una carpeta en la tabla.",
+      "catalog": "Catálogo",
+      "edit_hint": "Doble clic para modificar",
+      "save": "Guardar cambios",
+      "discard": "Descartar",
+      "required": "El artista y el álbum no pueden estar vacíos",
+      "saved": "💾 {0}: {1} archivo(s) guardado(s)"
+    },
+    "stats": {
+      "updated": "actualizados",
+      "missing": "no encontrados",
+      "errors": "errores"
+    },
+    "help": {
+      "title": "Ayuda",
+      "close": "Cerrar",
+      "sections": {
+        "folder": {
+          "title": "1. Elegir la música",
+          "text": "Pulse «Explorar» o suelte una carpeta en la ventana. AMTU procesa archivos MP3 y escribe directamente en ellos: pruebe primero con una copia."
+        },
+        "services": {
+          "title": "2. Servicios de búsqueda",
+          "text": "Verde: activo. Naranja: problema. Rojo: desactivado. Haga clic en un servicio para activarlo o desactivarlo, y en ↻ para reconectar. MusicBrainz e iTunes no necesitan clave. Para Discogs, introduzca un token en los ajustes de API y active el servicio."
+        },
+        "run": {
+          "title": "3. Iniciar el proceso",
+          "text": "Con el botón de abajo a la derecha. «Cancelar» detiene el proceso; los archivos ya modificados quedan así."
+        },
+        "tags": {
+          "title": "Qué se modifica",
+          "text": "Sello (campo Compositor), número de catálogo (Agrupación), género y artista del álbum. Se quita «- Single» del nombre del álbum. Si se conservan los campos rellenos, solo se completan los vacíos, pero sus reglas de géneros siguen teniendo prioridad."
+        },
+        "results": {
+          "title": "Resultados",
+          "text": "La vista de tabla muestra los álbumes con su fuente. Los enlaces de Beatport y Spotify abren una búsqueda para comprobar o completar a mano. La vista con barra lateral muestra los contadores. Haga clic en el título de una columna para ordenar. Haga doble clic en una celda para modificarla y luego en «Guardar cambios»: el valor se escribe en todos los archivos del álbum."
+        },
+        "genres": {
+          "title": "Reglas de géneros",
+          "text": "El editor de géneros asocia un género, un sello o un artista con el género que quiera. Pulse «Guardar» para conservar los cambios."
+        },
+        "log": {
+          "title": "Registro y caché",
+          "text": "La exportación escribe el registro en la carpeta logs de AMTU. Los resultados se recuerdan 90 días (3 días para los «no encontrados»): borre config/cache.json para buscar todo de nuevo."
+        }
+      }
     }
   },
   "api": {
@@ -72,23 +162,35 @@
       "success_final": "✅ ¡Inicialización completada con éxito!",
       "connection": {
         "musicbrainz": "Conectando a MusicBrainz...",
-        "spotify": "Conectando a Spotify...",
-        "discogs": "Conectando a Discogs..."
+        "discogs": "Conectando a Discogs...",
+        "itunes": "Conectando con iTunes..."
+      },
+      "error": {
+        "discogs": "❌ Discogs: {0}",
+        "musicbrainz": "❌ MusicBrainz: {0}",
+        "itunes": "❌ iTunes: {0}"
       }
     }
   },
   "processor": {
     "progress": {
-      "start": "🔍 Analizando archivos - {0} archivos encontrados",
-      "processing_album": "\n📀 Procesando álbum: {0}",
+      "start": "{0} archivos por procesar",
+      "processing_album": "Álbum: {0}",
       "file_update": "[{0}/{1}] Actualizando {2}",
       "processor_ready": "Procesador listo",
-      "processing_directory": "📁 Procesando directorio: {0}"
+      "processing_directory": "📁 Procesando directorio: {0}",
+      "canceled": "Proceso cancelado",
+      "retry": "Reintentando {0} álbum(es) interrumpido(s) por una avería..."
     },
     "analysis": {
-      "file_grouping": "🔍 Agrupando archivos por álbum/EP...",
+      "file_grouping": "Analizando archivos...",
       "creating_processor": "🔍 Creando procesador MP3...",
-      "processor_ready": "✅ Procesador MP3 creado con éxito"
+      "processor_ready": "✅ Procesador MP3 creado con éxito",
+      "metadata_missing": "Faltan metadatos (álbum, título o artista)",
+      "no_results": "No se encontró sello",
+      "best_match": "    └─ Mejor coincidencia ({0}): {1:.0f}%",
+      "label_info": "    └─ Sello: {0}",
+      "already_complete": "ya completo"
     },
     "summary": {
       "header": "📊 Resumen de actualizaciones:",
@@ -103,6 +205,15 @@
       "header": "📈 Estadísticas:",
       "not_found": "  • Archivos no encontrados: {0}",
       "errors": "  • Errores: {0}"
+    },
+    "service": {
+      "stopped": "⚠️ {0} detenido en este proceso: {1}",
+      "error": "⚠️ Error de {0}: {1}",
+      "busy": "⏳ {0} sobrecargado (503)"
+    },
+    "genres": {
+      "loaded": "✅ Configuración de géneros cargada",
+      "failed": "⚠️ Géneros personalizados no cargados"
     }
   },
   "messages": {
@@ -111,7 +222,9 @@
       "api_required": "Debe activarse al menos un servicio.",
       "folder_not_found": "La carpeta seleccionada no existe.",
       "initialize_first": "Por favor, inicialice primero las APIs.",
-      "mp3_only": "❌ El archivo debe estar en formato MP3"
+      "mp3_only": "❌ El archivo debe estar en formato MP3",
+      "config_save": "Ajustes no guardados: {0}",
+      "critical": "❌ Error crítico: {0}"
     },
     "success": {
       "config_loaded": "Configuración cargada con éxito",
@@ -120,14 +233,38 @@
   },
   "logs": {
     "folder": {
-      "added": "✅ Carpeta agregada: {0}"
+      "added": "📁 Carpeta seleccionada: {0}",
+      "not_found": "Carpeta no encontrada"
     },
     "processing": {
-      "start": "Iniciando procesamiento...",
-      "analyzing": "Análisis en curso..."
+      "start": "Procesando: {0}",
+      "analyzing": "Análisis en curso...",
+      "cancel": "Cancelando..."
     },
-    "export":{
-      "success": "Exportación con éxito"
+    "export": {
+      "success": "✅ Registros exportados",
+      "error": {
+        "title": "Error de exportación",
+        "message": "No se pudo exportar: {0}"
+      }
     }
+  },
+  "folder": {
+    "status": {
+      "no_mp3": "Ningún MP3 legible en esta carpeta"
+    }
+  },
+  "summary": {
+    "title": "📊 Resumen:",
+    "sources": "  • Fuentes: {0}",
+    "processed": "  • Archivos procesados: {0}/{1}",
+    "updated": "  • Archivos actualizados: {0}",
+    "label": "  • Sellos escritos:",
+    "catalog": "  • Números de catálogo:",
+    "genre": "  • Géneros actualizados:",
+    "not_found": "  • No encontrados: {0}",
+    "errors": "  • Errores: {0}",
+    "duration": "⏱️ Duración: {0:.1f} s",
+    "singles": "  • \"- Single\" eliminado: {0}"
   }
 }

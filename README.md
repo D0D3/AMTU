@@ -2,7 +2,7 @@
 
 [Version en français](README.md) | [English version](docs/README.en.md) | [Versione italiana](docs/README.it.md) | [Versión española](docs/README.es.md) | [Versão em português](docs/README.pt.md) | [Deutsch Version](docs/README.de.md)
 
-AMTU est un outil graphique Python permettant de mettre à jour automatiquement les tags des fichiers MP3 en utilisant plusieurs sources de données musicales (MusicBrainz, Spotify, Discogs) pour une meilleure organisation de votre bibliothèque Apple Music.
+AMTU est un outil graphique Python permettant de mettre à jour automatiquement les tags des fichiers MP3 en utilisant plusieurs sources de données musicales (MusicBrainz, Discogs, iTunes) pour une meilleure organisation de votre bibliothèque Apple Music.
 
 ⚠️ **Important**: Cet outil est conçu uniquement pour les fichiers MP3 que vous possédez légalement (achetés ou téléchargés) destinés à l'organisation via la bibliothèque Apple Music. Il n'est pas compatible avec les morceaux streamés ou faisant partie d'un service d'abonnement Apple Music ou autres. AMTU est destiné à l'organisation et à la gestion de votre bibliothèque musicale personnelle dans Apple Music, en améliorant spécifiquement les métadonnées pour une meilleure expérience avec l'application.
 
@@ -19,7 +19,7 @@ AMTU est un outil graphique Python permettant de mettre à jour automatiquement 
   - Artiste de l'album (stocké dans le champ Band)
 
 - Interface graphique conviviale avec support du drag & drop
-- Recherche multi-sources (MusicBrainz, Spotify, Discogs)
+- Recherche multi-sources (MusicBrainz, Discogs, iTunes)
 - Mise à jour automatique des tags
 - Préservation des métadonnées existantes
 - Gestion des erreurs et logs détaillés
@@ -46,18 +46,16 @@ Caractéristiques du support multilingue :
 
 Pour changer la langue :
 1. Lancez AMTU
-2. Dans le menu principal, sélectionnez "Langue"
+2. En haut de la fenêtre, ouvrez le sélecteur de langue (FR, EN…)
 3. Choisissez votre langue préférée
 4. L'interface se met à jour automatiquement
 
 ## 🔧 Prérequis
 
-- Python 3.7 ou supérieur
+- Python 3.12 (version testée), sous macOS
 - Les bibliothèques Python suivantes :
-  - tkinter
-  - tkinterdnd2
+  - pywebview
   - mutagen
-  - spotipy
   - discogs-client
   - musicbrainzngs
   - requests
@@ -66,7 +64,7 @@ Pour changer la langue :
 
 1. Clonez le repository :
 ```bash
-git clone https://github.com/your-username/AMTU.git
+git clone https://github.com/D0D3/AMTU.git
 cd AMTU
 ```
 
@@ -79,43 +77,43 @@ pip install -r requirements.txt
 
 - **MusicBrainz** : Pas de configuration nécessaire (activé par défaut)
 
-- **Spotify API** [(Créer une app)](https://developer.spotify.com/dashboard) :
-  - Créez un compte développeur Spotify
-  - Créez une nouvelle application
-  - Récupérez vos `client_id` et `client_secret`
+- **iTunes Search** : gratuit, sans clé ; label tiré de la mention ℗, utilisé si MusicBrainz et Discogs échouent. Son genre n'est jamais repris.
+- **Beatport** et **Spotify** : aucun accès à leur API ; des liens de recherche (album sur Beatport, morceau sur Spotify) sont proposés pour ce qui n'est pas trouvé.
+- **Genres** : vos règles (`genre_mappings.json`) priment, même sur un genre déjà rempli.
 
 - **Discogs API** [(Créer un token)](https://www.discogs.com/settings/developers) :
   - Créez un compte Discogs
   - Allez dans les paramètres développeur
   - Générez un nouveau token personnel
 
-4. Créez un fichier `api_keys.json` avec vos clés d'API :
-```json
-{
-    "spotify": {
-        "client_id": "votre_client_id",
-        "client_secret": "votre_client_secret"
-    },
-    "discogs": {
-        "token": "votre_token"
-    }
-}
-```
+4. Saisissez vos clés dans l'application, bouton **Réglages API** (test de connexion inclus). Elles sont enregistrées dans `config/settings.json` (lisible par vous seul). Les anciens fichiers `api_keys.json` et `set_api_config.json` sont repris au premier lancement.
 
 ## 🚀 Utilisation
 
+Le bouton **?** de l'application ouvre un guide d'utilisation dans la langue choisie.
+
 1. Lancez le programme :
 ```bash
-python AMTU.py
+python main.py
 ```
 
 2. Dans l'interface graphique :
-   - Chargez vos clés API
-   - Sélectionnez les services à utiliser (MusicBrainz, Spotify, Discogs)
-   - Initialisez les APIs
+   - Choisissez l'affichage en haut : **Barre latérale** ou **Tableau** (résultats par album, liens Beatport et Spotify) ; « ↻ » reconnecte les services ; ☾ / ☀ bascule entre sombre et clair ; la langue se choisit en haut (FR, EN, DE…)
+   - Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : la valeur est écrite dans tous les fichiers de l’album.
+   - Cliquez sur le voyant d'un service pour l'activer ou le désactiver : vert = actif, orange = problème, rouge = désactivé. Les services activés sont connectés automatiquement au démarrage
+   - Saisissez vos clés dans **Réglages API**
    - [Optionnel] Configurez vos règles de mapping de genres
-   - Sélectionnez un dossier contenant vos fichiers MP3 (ou utilisez le drag & drop)
-   - Lancez le traitement
+   - Option « Ne pas modifier les champs déjà remplis » (cochée par défaut) ; « - Single » est toujours retiré du nom d'album
+   - Sélectionnez un dossier (ou utilisez le drag & drop)
+   - Lancez le traitement ; le journal est replié, « Afficher le journal » l'ouvre
+
+Les recherches sont mises en cache dans `config/cache.json` (90 jours, 3 jours pour les « non trouvés »). Supprimez ce fichier pour tout rechercher à nouveau.
+
+### Icône sur macOS
+```bash
+./tools/installer_app.sh
+```
+Crée `AMTU.app` dans `~/Applications` : ouvrez-la depuis Spotlight ou le Launchpad, et glissez-la dans le Dock. Elle reste reliée au dossier du projet ; relancez le script si vous le déplacez.
 
 ## 📝 Logs et Rapports
 
@@ -129,7 +127,7 @@ AMTU génère plusieurs fichiers de logs :
 ### Services API
 Les services peuvent être activés/désactivés individuellement :
 - MusicBrainz (activé par défaut)
-- Spotify (nécessite des clés API)
+- iTunes (sans clé)
 - Discogs (nécessite un token)
 
 ### Configuration des Genres
@@ -143,15 +141,15 @@ L'éditeur de mapping des genres permet de :
 
 Pour accéder à l'éditeur :
 1. Lancez AMTU
-2. Cliquez sur le bouton "Éditer les Mappings"
-3. Utilisez les onglets pour gérer chaque type de mapping
-4. Double-cliquez sur une entrée pour la modifier
-5. Utilisez les boutons Ajouter/Supprimer/Éditer pour gérer vos règles
-6. N'oubliez pas de sauvegarder vos modifications
+2. Cliquez sur « Éditer les Genres »
+3. Choisissez l'onglet Genres, Labels ou Artistes
+4. Ajoutez, modifiez directement ou supprimez des règles
+5. Cliquez sur « Sauvegarder »
 
 ## 📁 Fichiers de Configuration
 
-- `api_keys.json` : Configuration des clés API
+- `settings.json` : réglages et clés API
+- `cache.json` : cache des recherches
 - `genre_mappings.json` : Configuration des règles de mapping de genres
   ```json
   {
@@ -183,7 +181,12 @@ Pour accéder à l'éditeur :
 ## 🔨 Pour les Développeurs
 
 ### Structure du Code
-- **AMTU.py** : Programme principal et interface graphique
+- **main.py** : point d'entrée
+- **web/** : interface (fenêtre pywebview, page HTML/CSS/JS et son contrôleur)
+- **services/** : MusicBrainz, Discogs, iTunes
+- **processor.py** : scan, groupement par album, recherche parallèle
+- **tagging.py** : lecture et écriture ID3
+- **matching.py**, **cache.py**, **settings.py** : score, cache, réglages
 - **genre_manager.py** : Gestion et détection des genres
 - **models.py** : Modèles de données et structures
   ```python
@@ -197,9 +200,15 @@ Pour accéder à l'éditeur :
       artist_sort: Optional[str]     # Nom de tri de l'artiste
       is_single: bool = False        # Indicateur de single
       confidence: float = 0.0        # Score de confiance de la correspondance
-      source: str = ""              # Source de la métadonnée (MusicBrainz, Spotify, Discogs)
+      source: str = ""              # Source de la métadonnée (MusicBrainz, Discogs, iTunes)
       genre: Optional[str] = None   # Genre musical
   ```
+
+### Tests
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
 
 ## 🤝 Contribution
 

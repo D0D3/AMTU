@@ -2,229 +2,121 @@
 
 [Version en français](../README.md) | [English version](README.en.md) | [Versione italiana](README.it.md) | [Versión española](README.es.md) | [Versão em português](README.pt.md) | [Deutsch Version](README.de.md)
 
-AMTU ist ein grafisches Python-Tool zum automatischen Aktualisieren von MP3-Tag-Informationen unter Verwendung verschiedener Musikdatenquellen (MusicBrainz, Spotify, Discogs) für eine bessere Organisation Ihrer Apple Music-Bibliothek.
+AMTU ist ein grafisches Python-Werkzeug, das MP3-Tags aus mehreren Musikdatenquellen (MusicBrainz, Discogs, iTunes) aktualisiert, um Ihre Apple-Music-Mediathek besser zu ordnen.
 
-⚠️ **Wichtig**: Dieses Tool ist ausschließlich für MP3-Dateien gedacht, die Sie legal besitzen (gekauft oder heruntergeladen) und die für die Organisation über die Apple Music-Bibliothek bestimmt sind. Es ist nicht kompatibel mit gestreamten Titeln oder Titeln, die Teil eines Apple Music- oder anderen Abonnementdienstes sind. AMTU dient der Organisation und Verwaltung Ihrer persönlichen Musikbibliothek in Apple Music, insbesondere der Verbesserung von Metadaten für eine bessere Erfahrung mit der Anwendung.
+⚠️ **Wichtig**: Das Werkzeug ist nur für MP3-Dateien gedacht, die Sie legal besitzen (gekauft oder heruntergeladen). Es funktioniert nicht mit gestreamten Titeln oder Abo-Titeln. Es schreibt direkt in Ihre Dateien: Testen Sie zuerst mit einer Kopie.
 
 ## 🌟 Hauptfunktionen
 
-- **Apple Music-Optimierung**:
-  - Aktualisierung des Album-Interpreten für bessere Albumgruppierung in Apple Music
-  - Automatische Bereinigung von Albumnamen (Entfernung des Suffixes "- Single")
-  - Intelligente Bibliotheksorganisation für bessere visuelle Erfahrung
+- Label (Feld Komponist), Katalognummer (Gruppierung), Genre und Albuminterpret
+- Entfernt den Zusatz „- Single“ aus Albumnamen
+- Option, bereits ausgefüllte Felder zu behalten; Ihre Genre-Regeln haben trotzdem Vorrang
+- Suche bei MusicBrainz, Discogs und iTunes, gruppiert nach Album/EP
+- Suchlinks zu Beatport und Spotify zum Prüfen oder Ergänzen
+- Seitenleisten- und Tabellenansicht, helles und dunkles Design, Drag & Drop
+- Protokolle und CSV-Export
 
-- **Metadaten-Anreicherung**:
-  - Label (gespeichert im Komponisten-Feld)
-  - Katalognummer (gespeichert im Gruppierungs-Feld)
-  - Album-Interpret (gespeichert im Band-Feld)
+## 🌍 Sprachen
 
-- Benutzerfreundliche Oberfläche mit Drag & Drop-Unterstützung
-- Multi-Quellen-Suche (MusicBrainz, Spotify, Discogs)
-- Automatische Tag-Aktualisierungen
-- Erhaltung bestehender Metadaten
-- Fehlerbehandlung und detaillierte Protokolle
-- Export von Ergebnissen und Protokollen
-- Unterstützung für Stapelverarbeitung
-- Intelligente Album/EP-Gruppierung
-
-- **Intelligente Genre-Verwaltung**:
-  - Automatische Genre-Erkennung basierend auf Label und Künstler
-  - Anpassbare Genre-Zuordnung über grafische Oberfläche
-  - Flexible Genre-Regelkonfiguration nach Label und Künstler
-  - Automatische Genre-Aktualisierungen nach Ihren Präferenzen
-
-- **Integrierter Genre-Mapping-Editor**:
-  - Grafische Oberfläche zur Verwaltung von Genre-Zuordnungen
-  - Konfiguration von Zuordnungsregeln für:
-    - Genres (z.B. "dnb" → "Drum & Bass")
-    - Labels (z.B. "Hospital Records" → "Drum & Bass")
-    - Künstler (z.B. "Netsky" → "Drum & Bass")
-  - Echtzeit-Regelaktualisierungen
-  - Automatische Konfigurationsspeicherung
-
-## 🌍 Mehrsprachige Unterstützung
-
-AMTU ist in folgenden Sprachen verfügbar:
-- 🇫🇷 Französisch
-- 🇬🇧 Englisch
-- 🇮🇹 Italienisch
-- 🇪🇸 Spanisch
-- 🇵🇹 Portugiesisch
-- 🇩🇪 Deutsch
-
-Funktionen der mehrsprachigen Unterstützung:
-- Vollständig übersetzte Benutzeroberfläche
-- Dynamischer Sprachwechsel ohne Neustart
-- Speicherung der Spracheinstellung
-- Lokalisierte Fehlermeldungen und Protokolle
-- Dokumentation in allen unterstützten Sprachen
-
-Zum Ändern der Sprache:
-1. Starten Sie AMTU
-2. Wählen Sie im Hauptmenü "Sprache"
-3. Wählen Sie Ihre bevorzugte Sprache
-4. Die Oberfläche wird automatisch aktualisiert
+Französisch, Englisch, Italienisch, Spanisch, Portugiesisch und Deutsch. Wählen Sie oben im Fenster (FR, DE…): Oberfläche und integrierte Anleitung wechseln sofort, die Wahl wird gespeichert.
 
 ## 🔧 Voraussetzungen
 
-- Python 3.7 oder höher
-- Die folgenden Python-Bibliotheken:
-  - tkinter
-  - tkinterdnd2
+- Python 3.12 (getestete Version), unter macOS
+- Folgende Python-Bibliotheken:
+  - pywebview
   - mutagen
-  - spotipy
-  - discogs-client
+  - python3-discogs-client
   - musicbrainzngs
   - requests
 
-## 📦 Installation und API-Konfiguration
+## 📦 Installation und API-Einrichtung
 
 1. Repository klonen:
 ```bash
-git clone https://github.com/your-username/AMTU.git
+git clone https://github.com/D0D3/AMTU.git
 cd AMTU
 ```
 
 2. Abhängigkeiten installieren:
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. API-Konfiguration:
+3. APIs:
 
-- **MusicBrainz**: Keine Konfiguration erforderlich (standardmäßig aktiviert)
+- **MusicBrainz**: keine Einrichtung (standardmäßig aktiv)
+- **iTunes Search**: kostenlos, ohne Schlüssel; das Label stammt aus dem ℗-Vermerk und wird genutzt, wenn MusicBrainz und Discogs nichts finden. Das Genre wird nie übernommen.
+- **Discogs** [(Token erstellen)](https://www.discogs.com/settings/developers): Konto anlegen, Entwicklereinstellungen öffnen und ein persönliches Token erzeugen.
+- **Beatport** und **Spotify**: Ihre APIs werden nicht genutzt; es gibt nur Suchlinks.
 
-- **Spotify API** [(App erstellen)](https://developer.spotify.com/dashboard):
-  - Erstellen Sie ein Spotify-Entwicklerkonto
-  - Erstellen Sie eine neue Anwendung
-  - Holen Sie sich Ihre `client_id` und `client_secret`
-
-- **Discogs API** [(Token erstellen)](https://www.discogs.com/settings/developers):
-  - Erstellen Sie ein Discogs-Konto
-  - Gehen Sie zu den Entwicklereinstellungen
-  - Generieren Sie ein neues persönliches Token
-
-4. Erstellen Sie eine `api_keys.json`-Datei mit Ihren API-Schlüsseln:
-```json
-{
-    "spotify": {
-        "client_id": "ihre_client_id",
-        "client_secret": "ihr_client_secret"
-    },
-    "discogs": {
-        "token": "ihr_token"
-    }
-}
-```
+4. Geben Sie Ihre Schlüssel in der App unter **API-Einstellungen** ein (mit Verbindungstest). Sie werden in `config/settings.json` gespeichert, nur für Sie lesbar. Alte Dateien `api_keys.json` und `set_api_config.json` werden beim ersten Start übernommen.
 
 ## 🚀 Verwendung
 
+Die Schaltfläche **?** öffnet eine Anleitung in der gewählten Sprache.
+
 1. Programm starten:
 ```bash
-python AMTU.py
+python main.py
 ```
 
-2. In der grafischen Oberfläche:
-   - Laden Sie Ihre API-Schlüssel
-   - Wählen Sie die zu verwendenden Dienste (MusicBrainz, Spotify, Discogs)
-   - Initialisieren Sie die APIs
-   - [Optional] Konfigurieren Sie Ihre Genre-Zuordnungsregeln
-   - Wählen Sie einen Ordner mit Ihren MP3-Dateien (oder nutzen Sie Drag & Drop)
-   - Starten Sie die Verarbeitung
+2. Im Fenster:
+
+   - Klicken Sie auf einen Dienst, um ihn ein- oder auszuschalten (grün = aktiv, orange = Problem, rot = deaktiviert); ↻ verbindet neu. Für Discogs Token eingeben, dann den Dienst aktivieren
+   - **Durchsuchen** anklicken oder einen Ordner ablegen
+   - „Bereits ausgefüllte Felder nicht ändern“ angehakt lassen, um nur leere Felder zu ergänzen
+   - **Verarbeitung starten** (unten rechts); „Protokoll anzeigen“ öffnet das Protokoll
+   - Die zwei Symbole wechseln zwischen Seitenleiste und Tabelle; ☾ / ☀ wechselt das Design
+   - Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten und dann auf „Änderungen speichern“: Der Wert wird in alle Dateien des Albums geschrieben.
+
+Suchergebnisse werden in `config/cache.json` zwischengespeichert (90 Tage, 3 Tage für „nicht gefunden“). Löschen Sie die Datei, um alles neu zu suchen.
+
+### Symbol unter macOS
+```bash
+./tools/installer_app.sh
+```
+Erstellt `AMTU.app` in `~/Applications`: Öffnen Sie sie über Spotlight oder Launchpad und ziehen Sie sie ins Dock. Sie bleibt mit dem Projektordner verknüpft; führen Sie das Skript erneut aus, wenn Sie ihn verschieben.
 
 ## 📝 Protokolle und Berichte
 
-AMTU generiert verschiedene Protokolldateien:
-- `error_log.csv`: Liste aufgetretener Fehler
-- `not_found_log.csv`: Liste nicht gefundener Dateien
-- Exportierbare Verarbeitungsprotokolle mit Zeitstempel
+- `error_log.csv`: Fehler
+- `not_found_log.csv`: nicht gefundene Dateien
+- **Logs exportieren** schreibt ein Protokoll mit Zeitstempel in den Ordner `logs/`
 
-## ⚙️ Konfiguration
+## ⚙️ Genre-Regeln
 
-### API-Dienste
-Dienste können einzeln aktiviert/deaktiviert werden:
-- MusicBrainz (standardmäßig aktiviert)
-- Spotify (erfordert API-Schlüssel)
-- Discogs (erfordert Token)
-
-### Genre-Konfiguration
-Der Genre-Mapping-Editor ermöglicht:
-1. Definition von Genre-Zuordnungsregeln über grafische Oberfläche
-2. Verwaltung von drei Regeltypen:
-   - Genre-Zuordnungen (Umwandlung von einem Genre in ein anderes)
-   - Label-basierte Regeln (Genre-Zuweisung basierend auf Label)
-   - Künstler-basierte Regeln (Genre-Zuweisung basierend auf Künstler)
-3. Konfigurationen werden in `genre_mappings.json` gespeichert
-
-Zugriff auf den Editor:
-1. Starten Sie AMTU
-2. Klicken Sie auf "Zuordnungen bearbeiten"
-3. Verwenden Sie Registerkarten zur Verwaltung jedes Zuordnungstyps
-4. Doppelklicken Sie auf einen Eintrag, um ihn zu ändern
-5. Verwenden Sie Hinzufügen/Löschen/Bearbeiten-Schaltflächen zur Verwaltung Ihrer Regeln
-6. Vergessen Sie nicht, Ihre Änderungen zu speichern
+Klicken Sie auf **Genres bearbeiten**, wählen Sie den Reiter Genres, Labels oder Interpreten, fügen Sie Regeln hinzu, ändern oder löschen Sie sie und speichern Sie. Diese Regeln haben Vorrang vor jedem anderen Genre.
 
 ## 📁 Konfigurationsdateien
 
-- `api_keys.json`: API-Schlüssel-Konfiguration
-- `genre_mappings.json`: Genre-Zuordnungsregeln-Konfiguration
+- `config/settings.json`: Einstellungen und API-Schlüssel
+- `config/cache.json`: Such-Cache
+- `i18n/`: Übersetzungen
+- `config/genre_mappings.json`: Genre-Regeln
   ```json
   {
-    "genres": {
-      "dnb": "Drum & Bass",
-      "jungle": "Drum & Bass"
-    },
-    "labels": {
-      "hospital records": "Drum & Bass",
-      "ram records": "Drum & Bass"
-    },
-    "artists": {
-      "netsky": "Drum & Bass",
-      "high contrast": "Drum & Bass"
-    }
+    "genres": { "dnb": "Drum & Bass", "jungle": "Drum & Bass" },
+    "labels": { "hospital records": "Drum & Bass" },
+    "artists": { "netsky": "Drum & Bass" }
   }
-  ```
-- `locales/`: Ordner mit Übersetzungsdateien
-  ```
-  locales/
-  ├── en.json    # Englisch
-  ├── fr.json    # Französisch
-  ├── it.json    # Italienisch
-  ├── es.json    # Spanisch
-  ├── pt.json    # Portugiesisch
-  └── de.json    # Deutsch
   ```
 
 ## 🔨 Für Entwickler
 
-### Code-Struktur
-- **AMTU.py**: Hauptprogramm und grafische Oberfläche
-- **genre_manager.py**: Genre-Verwaltung und -Erkennung
-- **models.py**: Datenmodelle und -strukturen
-  ```python
-  @dataclass
-  class TrackMetadata:
-      title: str               # Titel des Tracks
-      artist: str             # Hauptkünstler
-      album: str              # Albumname
-      label: Optional[str]    # Label (gespeichert in Komponist)
-      catalog_number: Optional[str]  # Katalognummer
-      artist_sort: Optional[str]     # Künstler-Sortiername
-      is_single: bool = False        # Single-Indikator
-      confidence: float = 0.0        # Match-Konfidenzwert
-      source: str = ""              # Metadatenquelle (MusicBrainz, Spotify, Discogs)
-      genre: Optional[str] = None   # Musikgenre
-  ```
+`main.py` (Einstieg), `src/web/` (Oberfläche), `src/services/` (MusicBrainz, Discogs, iTunes), `src/processor.py` (Scan und Suche), `src/tagging.py` (ID3), `src/matching.py`, `src/cache.py`, `src/settings.py`, `src/genre_manager.py`, `src/models.py`. Tests:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
 
 ## 🤝 Mitwirken
 
-Beiträge sind willkommen! Sie können:
-1. Das Projekt forken
-2. Einen Feature-Branch erstellen
-3. Ihre Änderungen committen
-4. In Ihren Fork pushen
-5. Einen Pull Request öffnen
+Beiträge sind willkommen: Projekt forken, Branch anlegen, committen, pushen und eine Pull Request öffnen.
 
 ## 📄 Lizenz
 
-Dieses Projekt steht unter der MIT-Lizenz. Siehe die [LICENSE](LICENSE)-Datei für Details.
+MIT-Lizenz. Siehe [LICENSE](../LICENSE).

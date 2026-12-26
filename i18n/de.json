@@ -1,133 +1,270 @@
 {
-    "gui": {
-      "menu": {
-        "language": "Sprache"
+  "gui": {
+    "menu": {
+      "language": "Sprache"
+    },
+    "app_title": "AMTU - Apple Music Tag Updater MP3",
+    "layout": {
+      "api_config": "API-Konfiguration",
+      "active_services": "Aktive Dienste",
+      "services": {
+        "musicbrainz": "MusicBrainz",
+        "discogs": "Discogs",
+        "itunes": "iTunes"
       },
-      "app_title": "AMTU - Apple Music Tag Updater MP3",
-      "layout": {
-        "api_config": "API-Konfiguration",
-        "active_services": "Aktive Dienste",
-        "services": {
-          "musicbrainz": "MusicBrainz",
-          "spotify": "Spotify",
-          "discogs": "Discogs"
-        },
-        "folder_selection": "Ordnerauswahl",
-        "progress": "Fortschritt"
-      },
-      "genre_editor": {
-        "title": "Genre-Zuordnungseditor",
-        "tabs": {
-          "genres": "Genres",
-          "labels": "Labels",
-          "artists": "Künstler"
-        },
-        "buttons": {
-          "add": "Hinzufügen",
-          "delete": "Löschen",
-          "edit": "Bearbeiten",
-          "save": "Speichern",
-          "close": "Schließen"
-        },
-        "columns": {
-          "source_genre": "Quell-Genre",
-          "mapped_genre": "Zugeordnetes Genre"
-        },
-        "dialog": {
-          "title": "Zuordnungseditor",
-          "source_label": "Quell-Genre",
-          "mapped_label": "Zugeordnetes Genre",
-          "buttons": {
-            "ok": "OK",
-            "cancel": "Abbrechen"
-          }
-        }
+      "folder_selection": "Ordnerauswahl",
+      "progress": "Fortschritt"
+    },
+    "genre_editor": {
+      "title": "Genre-Zuordnungseditor",
+      "tabs": {
+        "genres": "Genres",
+        "labels": "Labels",
+        "artists": "Künstler"
       },
       "buttons": {
-        "browse": "Durchsuchen",
-        "init_api": "APIs initialisieren",
-        "load_keys": "API-Schlüssel laden",
-        "edit_genres": "Genres bearbeiten",
-        "start_processing": "Verarbeitung starten",
-        "cancel": "Abbrechen",
-        "clear_log": "Log löschen",
-        "export_logs": "Logs exportieren"
+        "add": "Hinzufügen",
+        "delete": "Löschen",
+        "edit": "Bearbeiten",
+        "save": "Speichern",
+        "close": "Schließen"
       },
-      "status": {
-        "waiting": "Warten...",
-        "processing_file": "Datei {0}/{1}",
-        "processing_complete": "Verarbeitung abgeschlossen!"
+      "columns": {
+        "source_genre": "Quell-Genre",
+        "mapped_genre": "Zugeordnetes Genre"
       },
-      "dropzone": {
-        "hint": "Dateien oder Ordner hier ablegen"
-      }
+      "dialog": {
+        "title": "Zuordnungseditor",
+        "source_label": "Quell-Genre",
+        "mapped_label": "Zugeordnetes Genre",
+        "buttons": {
+          "ok": "OK",
+          "cancel": "Abbrechen"
+        }
+      },
+      "saved": "✅ Regeln gespeichert",
+      "duplicate": "⚠️ „{0}“ kommt doppelt vor",
+      "incomplete": "⚠️ Unvollständige Regel: „{0}“"
     },
-    "api": {
-      "initialization": {
-        "start": "APIs werden initialisiert...",
-        "success": {
-          "musicbrainz": "MusicBrainz erfolgreich initialisiert"
+    "buttons": {
+      "browse": "Durchsuchen",
+      "load_keys": "API-Schlüssel laden",
+      "edit_genres": "Genres bearbeiten",
+      "start_processing": "Verarbeitung starten",
+      "cancel": "Abbrechen",
+      "clear_log": "Log löschen",
+      "export_logs": "Logs exportieren",
+      "settings": "API-Einstellungen",
+      "show_log": "▸ Protokoll anzeigen",
+      "hide_log": "▾ Protokoll ausblenden",
+      "refresh": "↻ Aktualisieren"
+    },
+    "status": {
+      "waiting": "Warten...",
+      "processing_file": "Datei {0}/{1}",
+      "processing_complete": "Verarbeitung abgeschlossen!",
+      "details": "{0} nicht gefunden, {1} Fehler (siehe Protokoll)"
+    },
+    "dropzone": {
+      "hint": "Dateien oder Ordner hier ablegen"
+    },
+    "settings": {
+      "title": "API-Einstellungen",
+      "test": "Verbindung testen",
+      "testing": "Test läuft...",
+      "ok": "✅ Verbindung erfolgreich",
+      "links": {
+        "discogs": "Discogs-Token erzeugen",
+        "musicbrainz": "MusicBrainz-Konto erstellen"
+      },
+      "musicbrainz_note": "Für MusicBrainz-Suchen ist kein Schlüssel nötig.",
+      "busy": "⚠️ Bitte warten, bis der Vorgang beendet ist"
+    },
+    "options": {
+      "keep_existing": "Bereits ausgefüllte Felder nicht ändern"
+    },
+    "state": {
+      "ok": "aktiv",
+      "problem": "Problem",
+      "off": "deaktiviert",
+      "testing": "verbinde..."
+    },
+    "view": {
+      "title": "Ansicht:",
+      "sidebar": "Seitenleiste",
+      "table": "Tabelle"
+    },
+    "results": {
+      "artist": "Interpret",
+      "album": "Album",
+      "label": "Label",
+      "genre": "Genre",
+      "source": "Quelle",
+      "missing": "Nicht gefunden",
+      "complete": "Bereits ausgefüllt",
+      "error": "Fehler",
+      "search": "Suchen ↗",
+      "hint": "Eine Zeile pro Album. „Suchen“ öffnet Beatport oder Spotify. Ordner können auf die Tabelle gezogen werden.",
+      "catalog": "Katalog",
+      "edit_hint": "Zum Bearbeiten doppelklicken",
+      "save": "Änderungen speichern",
+      "discard": "Verwerfen",
+      "required": "Interpret und Album dürfen nicht leer sein",
+      "saved": "💾 {0}: {1} Datei(en) gespeichert"
+    },
+    "stats": {
+      "updated": "aktualisiert",
+      "missing": "nicht gefunden",
+      "errors": "Fehler"
+    },
+    "help": {
+      "title": "Hilfe",
+      "close": "Schließen",
+      "sections": {
+        "folder": {
+          "title": "1. Musik auswählen",
+          "text": "Klicken Sie auf „Durchsuchen“ oder ziehen Sie einen Ordner auf das Fenster. AMTU verarbeitet MP3-Dateien und schreibt direkt hinein: Testen Sie zuerst mit einer Kopie."
         },
-        "complete": "Konfiguration abgeschlossen",
-        "success_final": "✅ Initialisierung erfolgreich abgeschlossen!",
-        "connection": {
-          "musicbrainz": "Verbindung zu MusicBrainz wird hergestellt...",
-          "spotify": "Verbindung zu Spotify wird hergestellt...",
-          "discogs": "Verbindung zu Discogs wird hergestellt..."
+        "services": {
+          "title": "2. Suchdienste",
+          "text": "Grün: aktiv. Orange: Problem. Rot: deaktiviert. Klicken Sie auf einen Dienst, um ihn ein- oder auszuschalten, und auf ↻, um neu zu verbinden. MusicBrainz und iTunes brauchen keinen Schlüssel. Für Discogs geben Sie in den API-Einstellungen ein Token ein und aktivieren dann den Dienst."
+        },
+        "run": {
+          "title": "3. Verarbeitung starten",
+          "text": "Mit der Schaltfläche unten rechts. „Abbrechen“ stoppt den Lauf; bereits geänderte Dateien bleiben geändert."
+        },
+        "tags": {
+          "title": "Was geändert wird",
+          "text": "Label (Feld Komponist), Katalognummer (Gruppierung), Genre und Albuminterpret. „- Single“ wird aus dem Albumnamen entfernt. Wenn ausgefüllte Felder geschützt sind, werden nur leere Felder ergänzt; Ihre Genre-Regeln haben trotzdem Vorrang."
+        },
+        "results": {
+          "title": "Ergebnisse",
+          "text": "Die Tabellenansicht listet die Alben mit ihrer Quelle. Die Links zu Beatport und Spotify öffnen eine Suche zum Prüfen oder Ergänzen. Die Seitenleistenansicht zeigt die Zähler. Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten und dann auf „Änderungen speichern“: Der Wert wird in alle Dateien des Albums geschrieben."
+        },
+        "genres": {
+          "title": "Genre-Regeln",
+          "text": "Im Genre-Editor ordnen Sie einem Genre, Label oder Interpreten das gewünschte Genre zu. Klicken Sie auf „Speichern“, um die Änderungen zu behalten."
+        },
+        "log": {
+          "title": "Protokoll und Cache",
+          "text": "Der Export schreibt das Protokoll in den Ordner logs von AMTU. Ergebnisse werden 90 Tage gespeichert (3 Tage für „nicht gefunden“): Löschen Sie config/cache.json, um alles neu zu suchen."
         }
       }
-    },
-    "processor": {
-      "progress": {
-        "start": "🔍 Dateien werden analysiert - {0} Dateien gefunden",
-        "processing_album": "\n📀 Album wird verarbeitet: {0}",
-        "file_update": "[{0}/{1}] Aktualisiere {2}",
-        "processor_ready": "Prozessor bereit",
-        "processing_directory": "📁 Verarbeite Verzeichnis: {0}"
-      },
-      "analysis": {
-        "file_grouping": "🔍 Dateien werden nach Album/EP gruppiert...",
-        "creating_processor": "🔍 MP3-Prozessor wird erstellt...",
-        "processor_ready": "✅ MP3-Prozessor erfolgreich erstellt"
-      },
-      "summary": {
-        "header": "📊 Aktualisierungsübersicht:",
-        "source": "  • Verwendete Quelle: {0}",
-        "files": "  • Verarbeitete Dateien: {0}",
-        "updates": "  • Aktualisierte Dateien: {0}",
-        "labels": "  • Gefundene Labels ({0} Aktualisierungen):",
-        "catalogs": "  • Gefundene Katalognummern ({0} Aktualisierungen):",
-        "genres": "  • Aktualisierte Genres ({0} Aktualisierungen):"
-      },
-      "statistics": {
-        "header": "📈 Statistiken:",
-        "not_found": "  • Nicht gefundene Dateien: {0}",
-        "errors": "  • Fehler: {0}"
-      }
-    },
-    "messages": {
-      "error": {
-        "api_config": "Konfigurationsfehler",
-        "api_required": "Mindestens ein Dienst muss aktiviert sein.",
-        "folder_not_found": "Ausgewählter Ordner existiert nicht.",
-        "initialize_first": "Bitte zuerst APIs initialisieren.",
-        "mp3_only": "❌ Datei muss im MP3-Format sein"
-      },
+    }
+  },
+  "api": {
+    "initialization": {
+      "start": "APIs werden initialisiert...",
       "success": {
-        "config_loaded": "Konfiguration erfolgreich geladen",
-        "processing_complete": "✅ Verarbeitung abgeschlossen!"
-      }
-    },
-    "logs": {
-      "folder": {
-        "added": "✅ Ordner hinzugefügt: {0}"
+        "musicbrainz": "MusicBrainz erfolgreich initialisiert"
       },
-      "processing": {
-        "start": "Verarbeitung wird gestartet...",
-        "analyzing": "Analyse läuft..."
+      "complete": "Konfiguration abgeschlossen",
+      "success_final": "✅ Initialisierung erfolgreich abgeschlossen!",
+      "connection": {
+        "musicbrainz": "Verbindung zu MusicBrainz wird hergestellt...",
+        "discogs": "Verbindung zu Discogs wird hergestellt...",
+        "itunes": "Verbindung zu iTunes..."
       },
-      "export": {
-        "success": "Export erfolgreich"
+      "error": {
+        "discogs": "❌ Discogs: {0}",
+        "musicbrainz": "❌ MusicBrainz: {0}",
+        "itunes": "❌ iTunes: {0}"
       }
     }
+  },
+  "processor": {
+    "progress": {
+      "start": "{0} Dateien zu verarbeiten",
+      "processing_album": "Album: {0}",
+      "file_update": "[{0}/{1}] Aktualisiere {2}",
+      "processor_ready": "Prozessor bereit",
+      "processing_directory": "📁 Verarbeite Verzeichnis: {0}",
+      "canceled": "Verarbeitung abgebrochen",
+      "retry": "Neuer Versuch für {0} Album(s) nach Ausfall..."
+    },
+    "analysis": {
+      "file_grouping": "Dateien werden analysiert...",
+      "creating_processor": "🔍 MP3-Prozessor wird erstellt...",
+      "processor_ready": "✅ MP3-Prozessor erfolgreich erstellt",
+      "metadata_missing": "Fehlende Metadaten (Album, Titel oder Interpret)",
+      "no_results": "Kein Label gefunden",
+      "best_match": "    └─ Bester Treffer ({0}): {1:.0f}%",
+      "label_info": "    └─ Label: {0}",
+      "already_complete": "bereits vollständig"
+    },
+    "summary": {
+      "header": "📊 Aktualisierungsübersicht:",
+      "source": "  • Verwendete Quelle: {0}",
+      "files": "  • Verarbeitete Dateien: {0}",
+      "updates": "  • Aktualisierte Dateien: {0}",
+      "labels": "  • Gefundene Labels ({0} Aktualisierungen):",
+      "catalogs": "  • Gefundene Katalognummern ({0} Aktualisierungen):",
+      "genres": "  • Aktualisierte Genres ({0} Aktualisierungen):"
+    },
+    "statistics": {
+      "header": "📈 Statistiken:",
+      "not_found": "  • Nicht gefundene Dateien: {0}",
+      "errors": "  • Fehler: {0}"
+    },
+    "service": {
+      "stopped": "⚠️ {0} für diesen Lauf gestoppt: {1}",
+      "error": "⚠️ {0}-Fehler: {1}",
+      "busy": "⏳ {0} überlastet (503)"
+    },
+    "genres": {
+      "loaded": "✅ Genre-Zuordnungen geladen",
+      "failed": "⚠️ Eigene Genres nicht geladen"
+    }
+  },
+  "messages": {
+    "error": {
+      "api_config": "Konfigurationsfehler",
+      "api_required": "Mindestens ein Dienst muss aktiviert sein.",
+      "folder_not_found": "Ausgewählter Ordner existiert nicht.",
+      "initialize_first": "Bitte zuerst APIs initialisieren.",
+      "mp3_only": "❌ Datei muss im MP3-Format sein",
+      "config_save": "Einstellungen nicht gespeichert: {0}",
+      "critical": "❌ Kritischer Fehler: {0}"
+    },
+    "success": {
+      "config_loaded": "Konfiguration erfolgreich geladen",
+      "processing_complete": "✅ Verarbeitung abgeschlossen!"
+    }
+  },
+  "logs": {
+    "folder": {
+      "added": "📁 Ausgewählter Ordner: {0}",
+      "not_found": "Ordner nicht gefunden"
+    },
+    "processing": {
+      "start": "Verarbeitung: {0}",
+      "analyzing": "Analyse läuft...",
+      "cancel": "Abbruch läuft..."
+    },
+    "export": {
+      "success": "✅ Protokolle exportiert",
+      "error": {
+        "title": "Exportfehler",
+        "message": "Export nicht möglich: {0}"
+      }
+    }
+  },
+  "folder": {
+    "status": {
+      "no_mp3": "Keine lesbare MP3-Datei in diesem Ordner"
+    }
+  },
+  "summary": {
+    "title": "📊 Zusammenfassung:",
+    "sources": "  • Quellen: {0}",
+    "processed": "  • Verarbeitete Dateien: {0}/{1}",
+    "updated": "  • Aktualisierte Dateien: {0}",
+    "label": "  • Geschriebene Labels:",
+    "catalog": "  • Katalognummern:",
+    "genre": "  • Aktualisierte Genres:",
+    "not_found": "  • Nicht gefunden: {0}",
+    "errors": "  • Fehler: {0}",
+    "duration": "⏱️ Dauer: {0:.1f} s",
+    "singles": "  • „- Single“ entfernt: {0}"
   }
+}
