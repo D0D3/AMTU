@@ -90,6 +90,8 @@ pip install -r requirements.txt
 
 ## 🚀 Utilisation
 
+Le bouton **?** de l'application ouvre un guide d'utilisation dans la langue choisie.
+
 1. Lancez le programme :
 ```bash
 python main.py
@@ -105,6 +107,12 @@ python main.py
    - Lancez le traitement ; le journal est replié, « Afficher le journal » l'ouvre
 
 Les recherches sont mises en cache dans `config/cache.json` (90 jours, 3 jours pour les « non trouvés »). Supprimez ce fichier pour tout rechercher à nouveau.
+
+### Icône sur macOS
+```bash
+./tools/installer_app.sh
+```
+Crée `AMTU.app` dans `~/Applications` : ouvrez-la depuis Spotlight ou le Launchpad, et glissez-la dans le Dock. Elle reste reliée au dossier du projet ; relancez le script si vous le déplacez.
 
 ## 📝 Logs et Rapports
 
@@ -132,11 +140,10 @@ L'éditeur de mapping des genres permet de :
 
 Pour accéder à l'éditeur :
 1. Lancez AMTU
-2. Cliquez sur le bouton "Éditer les Mappings"
-3. Utilisez les onglets pour gérer chaque type de mapping
-4. Double-cliquez sur une entrée pour la modifier
-5. Utilisez les boutons Ajouter/Supprimer/Éditer pour gérer vos règles
-6. N'oubliez pas de sauvegarder vos modifications
+2. Cliquez sur « Éditer les Genres »
+3. Choisissez l'onglet Genres, Labels ou Artistes
+4. Ajoutez, modifiez directement ou supprimez des règles
+5. Cliquez sur « Sauvegarder »
 
 ## 📁 Fichiers de Configuration
 
@@ -174,7 +181,7 @@ Pour accéder à l'éditeur :
 
 ### Structure du Code
 - **main.py** : point d'entrée
-- **gui/** : fenêtre principale, réglages, éditeur de genres
+- **web/** : interface (fenêtre pywebview, page HTML/CSS/JS et son contrôleur)
 - **services/** : MusicBrainz, Discogs, iTunes
 - **processor.py** : scan, groupement par album, recherche parallèle
 - **tagging.py** : lecture et écriture ID3

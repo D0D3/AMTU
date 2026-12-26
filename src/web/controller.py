@@ -37,10 +37,11 @@ TEXT_KEYS = (
     'gui.genre_editor.tabs.artists', 'gui.genre_editor.buttons.add', 'gui.genre_editor.buttons.delete',
     'gui.genre_editor.buttons.save', 'gui.genre_editor.buttons.close',
     'gui.genre_editor.columns.source_genre', 'gui.genre_editor.columns.mapped_genre',
-    'gui.genre_editor.saved', 'gui.buttons.settings', 'gui.buttons.load_keys', 'gui.settings.title',
+    'gui.genre_editor.saved', 'gui.help.title', 'gui.help.close', 'gui.buttons.settings', 'gui.buttons.load_keys', 'gui.settings.title',
     'gui.settings.test', 'gui.settings.testing', 'gui.settings.ok', 'gui.settings.links.discogs',
     'gui.settings.links.musicbrainz', 'gui.settings.musicbrainz_note')
 SECTIONS = ('genres', 'labels', 'artists')
+HELP_SECTIONS = ('folder', 'services', 'run', 'tags', 'results', 'genres', 'log')
 
 
 class Controller:
@@ -77,6 +78,10 @@ class Controller:
     # --- lecture ---------------------------------------------------------
     def get_texts(self):
         return {key: self._t(key) for key in TEXT_KEYS}
+
+    def get_help(self):
+        return [[self._t(f'gui.help.sections.{name}.{part}') for part in ('title', 'text')]
+                for name in HELP_SECTIONS]
 
     def get_state(self, log_from=0):
         processor = self._processor

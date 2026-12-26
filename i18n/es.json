@@ -110,6 +110,40 @@
       "updated": "actualizados",
       "missing": "no encontrados",
       "errors": "errores"
+    },
+    "help": {
+      "title": "Ayuda",
+      "close": "Cerrar",
+      "sections": {
+        "folder": {
+          "title": "1. Elegir la música",
+          "text": "Pulse «Explorar» o suelte una carpeta en la ventana. AMTU procesa archivos MP3 y escribe directamente en ellos: pruebe primero con una copia."
+        },
+        "services": {
+          "title": "2. Servicios de búsqueda",
+          "text": "Verde: activo. Naranja: problema. Rojo: desactivado. Haga clic en un servicio para activarlo o desactivarlo, y en ↻ para reconectar. MusicBrainz e iTunes no necesitan clave. Para Discogs, introduzca un token en los ajustes de API y active el servicio."
+        },
+        "run": {
+          "title": "3. Iniciar el proceso",
+          "text": "Con el botón de abajo a la derecha. «Cancelar» detiene el proceso; los archivos ya modificados quedan así."
+        },
+        "tags": {
+          "title": "Qué se modifica",
+          "text": "Sello (campo Compositor), número de catálogo (Agrupación), género y artista del álbum. Se quita «- Single» del nombre del álbum. Si se conservan los campos rellenos, solo se completan los vacíos, pero sus reglas de géneros siguen teniendo prioridad."
+        },
+        "results": {
+          "title": "Resultados",
+          "text": "La vista de tabla muestra los álbumes con su fuente. Los enlaces de Beatport y Spotify abren una búsqueda para comprobar o completar a mano. La vista con barra lateral muestra los contadores."
+        },
+        "genres": {
+          "title": "Reglas de géneros",
+          "text": "El editor de géneros asocia un género, un sello o un artista con el género que quiera. Pulse «Guardar» para conservar los cambios."
+        },
+        "log": {
+          "title": "Registro y caché",
+          "text": "La exportación escribe el registro en la carpeta logs de AMTU. Los resultados se recuerdan 90 días (3 días para los «no encontrados»): borre config/cache.json para buscar todo de nuevo."
+        }
+      }
     }
   },
   "api": {

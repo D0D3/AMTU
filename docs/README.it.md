@@ -2,219 +2,120 @@
 
 [Version en français](../README.md) | [English version](README.en.md) | [Versione italiana](README.it.md) | [Versión española](README.es.md) | [Versão em português](README.pt.md) | [Deutsch Version](README.de.md)
 
-AMTU è uno strumento grafico Python per aggiornare automaticamente i tag dei file MP3 utilizzando diverse fonti di dati musicali (MusicBrainz, Spotify, Discogs) per una migliore organizzazione della tua libreria Apple Music.
+AMTU è uno strumento grafico in Python che aggiorna i tag dei file MP3 da diverse fonti musicali (MusicBrainz, Discogs, iTunes) per organizzare meglio la libreria di Apple Music.
 
-⚠️ **Importante**: Questo strumento è progettato solo per i file MP3 di cui si è legalmente proprietari (acquistati o scaricati) destinati all'organizzazione tramite la libreria Apple Music. Non è compatibile con brani in streaming o che fanno parte di un servizio in abbonamento Apple Music o altri. AMTU è destinato all'organizzazione e alla gestione della tua libreria musicale personale in Apple Music, migliorando specificamente i metadati per una migliore esperienza con l'applicazione.
+⚠️ **Importante**: lo strumento è destinato solo ai file MP3 che possedete legalmente (acquistati o scaricati). Non funziona con brani in streaming o in abbonamento. Scrive direttamente nei file: provate prima su una copia.
 
-## 🌟 Caratteristiche Principali
+## 🌟 Funzioni principali
 
-- **Ottimizzazione per Apple Music**:
-  - Aggiornamento dell'artista dell'album per un migliore raggruppamento degli album in Apple Music
-  - Pulizia automatica dei nomi degli album (rimozione del suffisso "- Single")
-  - Organizzazione intelligente della libreria per una migliore esperienza visiva
+- Etichetta (campo Compositore), numero di catalogo (Raggruppamento), genere e artista dell’album
+- Toglie il suffisso «- Single» dai nomi degli album
+- Opzione per conservare i campi già compilati; le vostre regole sui generi restano prioritarie
+- Ricerca su MusicBrainz, Discogs e iTunes, raggruppata per album/EP
+- Link di ricerca su Beatport e Spotify per controllare o completare a mano
+- Viste con barra laterale e a tabella, tema chiaro o scuro, trascinamento
+- Registri ed esportazione CSV
 
-- **Arricchimento dei Metadati**:
-  - Etichetta (memorizzata nel campo Compositore)
-  - Numero di catalogo (memorizzato nel campo Raggruppamento)
-  - Artista dell'album (memorizzato nel campo Band)
+## 🌍 Lingue
 
-- Interfaccia grafica intuitiva con supporto drag & drop
-- Ricerca multi-fonte (MusicBrainz, Spotify, Discogs)
-- Aggiornamenti automatici dei tag
-- Conservazione dei metadati esistenti
-- Gestione degli errori e log dettagliati
-- Esportazione dei risultati e dei log
-- Supporto per l'elaborazione batch
-- Raggruppamento intelligente album/EP
+Francese, inglese, italiano, spagnolo, portoghese e tedesco. Scegliete in alto nella finestra (FR, IT…): interfaccia e guida integrata cambiano subito e la scelta viene ricordata.
 
-- **Gestione Intelligente dei Generi**:
-  - Rilevamento automatico del genere basato su etichetta e artista
-  - Mappatura personalizzabile dei generi tramite interfaccia grafica
-  - Configurazione flessibile delle regole di genere per etichetta e artista
-  - Aggiornamento automatico dei generi secondo le tue preferenze
+## 🔧 Requisiti
 
-## 🌍 Supporto Multilingua
-
-AMTU è disponibile nelle seguenti lingue:
-- 🇫🇷 Francese
-- 🇬🇧 Inglese
-- 🇮🇹 Italiano
-- 🇪🇸 Spagnolo
-- 🇵🇹 Portoghese
-- 🇩🇪 Deutsch
-
-Caratteristiche del supporto multilingua:
-- Interfaccia utente completamente tradotta
-- Cambio lingua dinamico senza riavvio
-- Conservazione delle preferenze linguistiche
-- Messaggi di errore e log localizzati
-- Documentazione disponibile in tutte le lingue supportate
-
-Per cambiare lingua:
-1. Avvia AMTU
-2. Nel menu principale, seleziona "Lingua"
-3. Scegli la lingua preferita
-4. L'interfaccia si aggiorna automaticamente
-
-## 🔧 Prerequisiti
-
-- Python 3.7 o superiore
+- Python 3.12 (versione testata), su macOS
 - Le seguenti librerie Python:
   - pywebview
   - mutagen
-  - spotipy
-  - discogs-client
+  - python3-discogs-client
   - musicbrainzngs
   - requests
 
-## 📦 Installazione e Configurazione API
+## 📦 Installazione e configurazione delle API
 
-1. Clona il repository:
+1. Clonate il repository:
 ```bash
-git clone https://github.com/your-username/AMTU.git
+git clone https://github.com/D0D3/AMTU.git
 cd AMTU
 ```
 
-2. Installa le dipendenze:
+2. Installate le dipendenze:
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Configurazione API:
+3. API:
 
-- **MusicBrainz**: Nessuna configurazione necessaria (abilitato di default)
+- **MusicBrainz**: nessuna configurazione (attivo per impostazione predefinita)
+- **iTunes Search**: gratuito, senza chiave; l’etichetta viene dalla dicitura ℗ ed è usata se MusicBrainz e Discogs non trovano nulla. Il suo genere non viene mai usato.
+- **Discogs** [(creare un token)](https://www.discogs.com/settings/developers): create un account, aprite le impostazioni sviluppatore e generate un token personale.
+- **Beatport** e **Spotify**: le loro API non sono usate; vengono offerti solo link di ricerca.
 
-- **Spotify API** [(Crea un'app)](https://developer.spotify.com/dashboard):
-  - Crea un account sviluppatore Spotify
-  - Crea una nuova applicazione
-  - Ottieni il tuo `client_id` e `client_secret`
-
-- **Discogs API** [(Crea un token)](https://www.discogs.com/settings/developers):
-  - Crea un account Discogs
-  - Vai alle impostazioni sviluppatore
-  - Genera un nuovo token personale
-
-4. Crea un file `api_keys.json` con le tue chiavi API:
-```json
-{
-    "spotify": {
-        "client_id": "tuo_client_id",
-        "client_secret": "tuo_client_secret"
-    },
-    "discogs": {
-        "token": "tuo_token"
-    }
-}
-```
+4. Inserite le chiavi nell’applicazione con **Impostazioni API** (prova di connessione inclusa). Sono salvate in `config/settings.json`, leggibile solo da voi. I vecchi `api_keys.json` e `set_api_config.json` vengono importati al primo avvio.
 
 ## 🚀 Utilizzo
 
-1. Avvia il programma:
+Il pulsante **?** apre una guida nella lingua scelta.
+
+1. Avviate il programma:
 ```bash
-python AMTU.py
+python main.py
 ```
 
-2. Nell'interfaccia grafica:
-   - Carica le tue chiavi API
-   - Seleziona i servizi da utilizzare (MusicBrainz, Spotify, Discogs)
-   - Inizializza le API
-   - [Opzionale] Configura le tue regole di mappatura dei generi
-   - Seleziona una cartella contenente i tuoi file MP3 (o usa il drag & drop)
-   - Avvia l'elaborazione
+2. Nella finestra:
 
-## 📝 Log e Report
+   - Fate clic su un servizio per attivarlo o disattivarlo (verde = attivo, arancione = problema, rosso = disattivato); ↻ riconnette. Per Discogs inserite il token, poi attivate il servizio
+   - Fate clic su **Sfoglia** o trascinate una cartella
+   - Lasciate spuntato «Non modificare i campi già compilati» per completare solo quelli vuoti
+   - Fate clic su **Avvia elaborazione** (in basso a destra); «Mostra log» apre il registro
+   - Le due icone passano da barra laterale a tabella; ☾ / ☀ cambia tema
 
-AMTU genera diversi file di log:
-- `error_log.csv`: Elenco degli errori riscontrati
-- `not_found_log.csv`: Elenco dei file non trovati
-- Log di elaborazione esportabili con timestamp
+Le ricerche sono memorizzate in `config/cache.json` (90 giorni, 3 giorni per i «non trovati»). Eliminate il file per cercare di nuovo tutto.
 
-## ⚙️ Configurazione
+### Icona su macOS
+```bash
+./tools/installer_app.sh
+```
+Crea `AMTU.app` in `~/Applications`: apritela da Spotlight o Launchpad e trascinatela nel Dock. Resta collegata alla cartella del progetto; rilanciate lo script se la spostate.
 
-### Servizi API
-I servizi possono essere abilitati/disabilitati individualmente:
-- MusicBrainz (abilitato di default)
-- Spotify (richiede chiavi API)
-- Discogs (richiede token)
+## 📝 Registri e rapporti
 
-### Configurazione dei Generi
-L'editor di mappatura dei generi permette di:
-1. Definire regole di mappatura dei generi tramite interfaccia grafica
-2. Gestire tre tipi di regole:
-   - Mappature dei generi (conversione da un genere all'altro)
-   - Regole basate sull'etichetta (assegnazione del genere basata sull'etichetta)
-   - Regole basate sull'artista (assegnazione del genere basata sull'artista)
-3. Le configurazioni vengono salvate in `genre_mappings.json`
+- `error_log.csv`: errori
+- `not_found_log.csv`: file non trovati
+- **Esporta log** scrive un registro con data e ora nella cartella `logs/`
 
-Per accedere all'editor:
-1. Avvia AMTU
-2. Clicca sul pulsante "Modifica Mappature"
-3. Usa le schede per gestire ogni tipo di mappatura
-4. Fai doppio clic su una voce per modificarla
-5. Usa i pulsanti Aggiungi/Elimina/Modifica per gestire le tue regole
-6. Non dimenticare di salvare le modifiche
+## ⚙️ Regole sui generi
 
-## 📁 File di Configurazione
+Fate clic su **Modifica Generi**, scegliete la scheda Generi, Etichette o Artisti, aggiungete, modificate o eliminate regole e salvate. Queste regole prevalgono su qualsiasi altro genere.
 
-- `api_keys.json`: Configurazione delle chiavi API
-- `genre_mappings.json`: Configurazione delle regole di mappatura dei generi
+## 📁 File di configurazione
+
+- `config/settings.json`: impostazioni e chiavi API
+- `config/cache.json`: cache delle ricerche
+- `i18n/`: traduzioni
+- `config/genre_mappings.json`: regole sui generi
   ```json
   {
-    "genres": {
-      "dnb": "Drum & Bass",
-      "jungle": "Drum & Bass"
-    },
-    "labels": {
-      "hospital records": "Drum & Bass",
-      "ram records": "Drum & Bass"
-    },
-    "artists": {
-      "netsky": "Drum & Bass",
-      "high contrast": "Drum & Bass"
-    }
+    "genres": { "dnb": "Drum & Bass", "jungle": "Drum & Bass" },
+    "labels": { "hospital records": "Drum & Bass" },
+    "artists": { "netsky": "Drum & Bass" }
   }
   ```
-- `i18n/`: Cartella contenente i file di traduzione
-  ```
-  i18n/
-  ├── en.json    # Inglese
-  ├── fr.json    # Francese
-  ├── it.json    # Italiano
-  ├── es.json    # Spagnolo
-  ├── pt.json    # Portoghese
-  └── de.json    # Tedesco
-  ```
 
-## 🔨 Per gli Sviluppatori
+## 🔨 Per gli sviluppatori
 
-### Struttura del Codice
-- **AMTU.py**: Programma principale e interfaccia grafica
-- **genre_manager.py**: Gestione e rilevamento dei generi
-- **models.py**: Modelli di dati e strutture
-  ```python
-  @dataclass
-  class TrackMetadata:
-      title: str               # Titolo della traccia
-      artist: str             # Artista principale
-      album: str              # Nome dell'album
-      label: Optional[str]    # Etichetta (memorizzata in Compositore)
-      catalog_number: Optional[str]  # Numero di catalogo
-      artist_sort: Optional[str]     # Nome di ordinamento dell'artista
-      is_single: bool = False        # Indicatore di singolo
-      confidence: float = 0.0        # Punteggio di confidenza
-      source: str = ""              # Fonte dei metadati (MusicBrainz, Spotify, Discogs)
-      genre: Optional[str] = None   # Genere musicale
-  ```
+`main.py` (avvio), `src/web/` (interfaccia), `src/services/` (MusicBrainz, Discogs, iTunes), `src/processor.py` (scansione e ricerca), `src/tagging.py` (ID3), `src/matching.py`, `src/cache.py`, `src/settings.py`, `src/genre_manager.py`, `src/models.py`. Test:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
 
 ## 🤝 Contribuire
 
-I contributi sono benvenuti! Sentiti libero di:
-1. Fare il fork del progetto
-2. Creare un ramo per la tua funzionalità
-3. Committare le tue modifiche
-4. Fare il push sul tuo fork
-5. Aprire una Pull Request
+I contributi sono benvenuti: fate un fork, create un ramo, fate commit, push e aprite una pull request.
 
 ## 📄 Licenza
 
-Questo progetto è sotto licenza MIT. Vedi il file [LICENSE](LICENSE) per i dettagli.
+Licenza MIT. Vedere [LICENSE](../LICENSE).

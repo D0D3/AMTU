@@ -119,3 +119,8 @@ input[type="text"] { min-height: 34px; padding: 0 10px; background: var(--surfac
 body[data-view="sidebar"] #refresh span { display: inline; margin-left: 8px; font-size: 14px; }
 #side-services #refresh { align-self: stretch; }
 body[data-view="sidebar"] #corner { align-items: center; }
+
+#guide-body { max-height: 62vh; overflow: auto; margin-bottom: 12px; line-height: 1.5;
+  -webkit-user-select: text; user-select: text; }
+#guide-body h3 { margin: 14px 0 4px; font-size: 14px; }
+#guide-body p { margin: 0; }

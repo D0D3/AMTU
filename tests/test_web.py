@@ -112,3 +112,12 @@ def test_settings_and_language(tmp_path):
     for code in app.get_languages():
         app.set_language(code)
         assert [k for k, v in app.get_texts().items() if k == v] == [], code
+
+
+def test_help_is_translated_in_every_language(tmp_path):
+    app = controller(tmp_path)
+    for code in app.get_languages():
+        app.set_language(code)
+        sections = app.get_help()
+        assert len(sections) == 7
+        assert not any(value.startswith('gui.') for section in sections for value in section), code

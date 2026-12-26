@@ -32,10 +32,10 @@ function addRow(result) {
 
 // Les mêmes boutons servent aux deux affichages : on les déplace.
 const PLACES = {
-  table: { toolbar: ['browse', '.grow', 'genres', 'settings', 'language', 'theme'],
+  table: { toolbar: ['browse', '.grow', 'genres', 'settings', 'language', 'help', 'theme'],
            'top-services': ['pills', 'refresh', '.grow', 'view'], options: ['keep-label'] },
   sidebar: { 'side-services': ['pills', 'refresh'], 'side-tools': ['genres', 'settings'],
-             corner: ['view', 'language', 'theme'], dropzone: ['browse'], options: ['keep-label'] },
+             corner: ['view', 'language', 'help', 'theme'], dropzone: ['browse'], options: ['keep-label'] },
 };
 let view = '';
 
@@ -164,6 +164,24 @@ function setupSettings() {
   };
 }
 
+// --- aide : relue à chaque ouverture, donc toujours dans la langue choisie
+function setupHelp() {
+  $('help').onclick = async () => {
+    const body = $('guide-body');
+    body.textContent = '';
+    for (const [title, text] of await pywebview.api.get_help()) {
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      body.append(heading, paragraph);
+    }
+    $('guide').showModal();
+    body.scrollTop = 0;
+  };
+  $('guide-close').onclick = () => $('guide').close();
+}
+
 function render(state) {
   setView(state.view);
   for (const [name, value] of Object.entries(state.stats)) $('stat-' + name).textContent = value;
@@ -225,6 +243,7 @@ window.addEventListener('pywebviewready', async () => {
     $('language').add(new Option(code.toUpperCase(), code));
   $('language').onchange = (e) => pywebview.api.set_language(e.target.value);
   setupSettings();
+  setupHelp();
   for (const id of ['browse', 'start', 'cancel', 'refresh', 'clear'])
     $(id).onclick = () => pywebview.api[id]();
   $('export').onclick = () => {

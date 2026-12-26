@@ -110,6 +110,40 @@
       "updated": "mis à jour",
       "missing": "non trouvés",
       "errors": "erreurs"
+    },
+    "help": {
+      "title": "Aide",
+      "close": "Fermer",
+      "sections": {
+        "folder": {
+          "title": "1. Choisir la musique",
+          "text": "Cliquez sur « Parcourir » ou déposez un dossier sur la fenêtre. AMTU traite les fichiers MP3. Il écrit directement dedans : faites d’abord un essai sur une copie."
+        },
+        "services": {
+          "title": "2. Services de recherche",
+          "text": "Vert : actif. Orange : problème. Rouge : désactivé. Cliquez sur un service pour l’activer ou le désactiver, et sur ↻ pour les reconnecter. MusicBrainz et iTunes ne demandent pas de clé. Pour Discogs, saisissez un token dans « Réglages API », puis activez le service."
+        },
+        "run": {
+          "title": "3. Lancer le traitement",
+          "text": "« Lancer le traitement », en bas à droite. « Annuler » arrête le traitement ; les fichiers déjà modifiés le restent."
+        },
+        "tags": {
+          "title": "Ce qui est modifié",
+          "text": "Label (champ Compositeur), numéro de catalogue (Regroupement), genre et artiste de l’album. « - Single » est retiré du nom d’album. Avec « Ne pas modifier les champs déjà remplis », seuls les champs vides sont complétés, mais vos règles de genres restent prioritaires."
+        },
+        "results": {
+          "title": "Résultats",
+          "text": "La vue Tableau liste les albums avec leur source. Les liens Beatport et Spotify ouvrent une recherche pour vérifier ou compléter à la main. La vue Barre latérale affiche les compteurs."
+        },
+        "genres": {
+          "title": "Règles de genres",
+          "text": "« Éditer les genres » associe un genre, un label ou un artiste au genre que vous voulez. Cliquez sur « Sauvegarder » pour garder vos changements."
+        },
+        "log": {
+          "title": "Journal et cache",
+          "text": "« Exporter les logs » écrit le journal dans le dossier logs d’AMTU. Les résultats sont gardés en mémoire 90 jours (3 jours pour les « non trouvés ») : supprimez config/cache.json pour tout rechercher à nouveau."
+        }
+      }
     }
   },
   "api": {

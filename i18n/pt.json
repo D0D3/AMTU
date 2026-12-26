@@ -110,6 +110,40 @@
       "updated": "atualizados",
       "missing": "não encontrados",
       "errors": "erros"
+    },
+    "help": {
+      "title": "Ajuda",
+      "close": "Fechar",
+      "sections": {
+        "folder": {
+          "title": "1. Escolher a música",
+          "text": "Clique em «Procurar» ou largue uma pasta na janela. O AMTU processa ficheiros MP3 e escreve diretamente neles: experimente primeiro numa cópia."
+        },
+        "services": {
+          "title": "2. Serviços de pesquisa",
+          "text": "Verde: ativo. Laranja: problema. Vermelho: desativado. Clique num serviço para o ativar ou desativar, e em ↻ para religar. O MusicBrainz e o iTunes não precisam de chave. Para o Discogs, introduza um token nas definições da API e ative o serviço."
+        },
+        "run": {
+          "title": "3. Iniciar o processamento",
+          "text": "Com o botão em baixo à direita. «Cancelar» para o processamento; os ficheiros já alterados mantêm-se."
+        },
+        "tags": {
+          "title": "O que é alterado",
+          "text": "Editora (campo Compositor), número de catálogo (Agrupamento), género e artista do álbum. «- Single» é retirado do nome do álbum. Ao manter os campos preenchidos, só os vazios são completados, mas as suas regras de géneros continuam a ter prioridade."
+        },
+        "results": {
+          "title": "Resultados",
+          "text": "A vista de tabela lista os álbuns com a sua fonte. Os links Beatport e Spotify abrem uma pesquisa para verificar ou completar à mão. A vista com barra lateral mostra os contadores."
+        },
+        "genres": {
+          "title": "Regras de géneros",
+          "text": "O editor de géneros associa um género, uma editora ou um artista ao género que quiser. Clique em «Guardar» para manter as alterações."
+        },
+        "log": {
+          "title": "Registo e cache",
+          "text": "A exportação escreve o registo na pasta logs do AMTU. Os resultados são guardados durante 90 dias (3 dias para os «não encontrados»): elimine config/cache.json para pesquisar tudo de novo."
+        }
+      }
     }
   },
   "api": {

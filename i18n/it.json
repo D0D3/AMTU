@@ -110,6 +110,40 @@
       "updated": "aggiornati",
       "missing": "non trovati",
       "errors": "errori"
+    },
+    "help": {
+      "title": "Aiuto",
+      "close": "Chiudi",
+      "sections": {
+        "folder": {
+          "title": "1. Scegliere la musica",
+          "text": "Fate clic su «Sfoglia» o trascinate una cartella sulla finestra. AMTU elabora i file MP3 e vi scrive direttamente: provate prima su una copia."
+        },
+        "services": {
+          "title": "2. Servizi di ricerca",
+          "text": "Verde: attivo. Arancione: problema. Rosso: disattivato. Fate clic su un servizio per attivarlo o disattivarlo, e su ↻ per riconnettere. MusicBrainz e iTunes non richiedono chiavi. Per Discogs inserite un token nelle impostazioni API, poi attivate il servizio."
+        },
+        "run": {
+          "title": "3. Avviare l’elaborazione",
+          "text": "Con il pulsante in basso a destra. «Annulla» ferma l’elaborazione; i file già modificati restano tali."
+        },
+        "tags": {
+          "title": "Cosa viene modificato",
+          "text": "Etichetta (campo Compositore), numero di catalogo (Raggruppamento), genere e artista dell’album. «- Single» viene tolto dal nome dell’album. Se si conservano i campi compilati, vengono completati solo quelli vuoti, ma le vostre regole sui generi restano prioritarie."
+        },
+        "results": {
+          "title": "Risultati",
+          "text": "La vista tabella elenca gli album con la loro fonte. I link Beatport e Spotify aprono una ricerca per controllare o completare a mano. La vista con barra laterale mostra i contatori."
+        },
+        "genres": {
+          "title": "Regole sui generi",
+          "text": "L’editor dei generi associa un genere, un’etichetta o un artista al genere desiderato. Fate clic su «Salva» per mantenere le modifiche."
+        },
+        "log": {
+          "title": "Registro e cache",
+          "text": "L’esportazione scrive il registro nella cartella logs di AMTU. I risultati sono ricordati per 90 giorni (3 giorni per i «non trovati»): eliminate config/cache.json per cercare di nuovo tutto."
+        }
+      }
     }
   },
   "api": {

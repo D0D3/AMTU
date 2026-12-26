@@ -110,6 +110,40 @@
       "updated": "updated",
       "missing": "not found",
       "errors": "errors"
+    },
+    "help": {
+      "title": "Help",
+      "close": "Close",
+      "sections": {
+        "folder": {
+          "title": "1. Choose your music",
+          "text": "Click \"Browse\" or drop a folder on the window. AMTU processes MP3 files. It writes directly into them: try it on a copy first."
+        },
+        "services": {
+          "title": "2. Search services",
+          "text": "Green: active. Orange: problem. Red: disabled. Click a service to turn it on or off, and ↻ to reconnect. MusicBrainz and iTunes need no key. For Discogs, enter a token in \"API settings\", then enable the service."
+        },
+        "run": {
+          "title": "3. Start processing",
+          "text": "Use the start button at the bottom right. \"Cancel\" stops the run; files already changed stay changed."
+        },
+        "tags": {
+          "title": "What gets changed",
+          "text": "Label (Composer field), catalog number (Grouping), genre and album artist. \"- Single\" is removed from the album name. With the option to keep filled fields, only empty fields are completed, but your genre rules still take priority."
+        },
+        "results": {
+          "title": "Results",
+          "text": "The table view lists albums with their source. The Beatport and Spotify links open a search so you can check or complete by hand. The sidebar view shows the counters."
+        },
+        "genres": {
+          "title": "Genre rules",
+          "text": "The genre editor maps a genre, a label or an artist to the genre you want. Click \"Save\" to keep your changes."
+        },
+        "log": {
+          "title": "Log and cache",
+          "text": "Exporting the logs writes them to the AMTU logs folder. Results are remembered for 90 days (3 days for \"not found\"): delete config/cache.json to search everything again."
+        }
+      }
     }
   },
   "api": {

@@ -16,6 +16,7 @@
   <button id="genres" data-t="gui.buttons.edit_genres"></button>
   <button id="settings" data-t="gui.buttons.settings"></button>
   <select id="language" aria-label="Language"></select>
+  <button id="help" class="icon" data-label="gui.help.title">?</button>
   <button id="theme" class="icon" aria-label="Thème clair ou sombre"></button>
 </header>
 
@@ -72,6 +73,15 @@
     </footer>
   </div>
 </div>
+
+<dialog id="guide">
+  <h2 data-t="gui.help.title"></h2>
+  <div id="guide-body" tabindex="0"></div>
+  <div class="editor-buttons">
+    <span class="grow"></span>
+    <button id="guide-close" class="primary" data-t="gui.help.close"></button>
+  </div>
+</dialog>
 
 <dialog id="prefs">
   <h2 data-t="gui.settings.title"></h2>
