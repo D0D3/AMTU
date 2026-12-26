@@ -70,6 +70,7 @@ python main.py
    - Lasciate spuntato «Non modificare i campi già compilati» per completare solo quelli vuoti
    - Fate clic su **Avvia elaborazione** (in basso a destra); «Mostra log» apre il registro
    - Le due icone passano da barra laterale a tabella; ☾ / ☀ cambia tema
+   - Fate clic sul titolo di una colonna per ordinare. Fate doppio clic su una cella per modificarla, poi su «Salva modifiche»: il valore viene scritto in tutti i file dell’album.
 
 Le ricerche sono memorizzate in `config/cache.json` (90 giorni, 3 giorni per i «non trovati»). Eliminate il file per cercare di nuovo tutto.
 

@@ -1,6 +1,6 @@
 import time
 
-from mutagen.id3 import ID3, TALB, TIT2, TPE1
+from mutagen.id3 import ID3, TALB, TIT2, TPE1, TPE2
 
 from config import I18N_DIR
 from models import TrackMetadata
@@ -121,3 +121,40 @@ def test_help_is_translated_in_every_language(tmp_path):
         sections = app.get_help()
         assert len(sections) == 7
         assert not any(value.startswith('gui.') for section in sections for value in section), code
+
+
+def test_edit_rows_from_the_table(tmp_path):
+    folder = tmp_path / 'music'
+    folder.mkdir()
+    for number, artist in enumerate(('Noisia', 'Noisia feat. Foreign Beggars')):
+        path = folder / f'{number}.mp3'
+        path.write_bytes(b'')
+        tags = ID3()
+        for frame, value in ((TIT2, f'Song {number}'), (TPE1, artist), (TALB, 'Album'),
+                             (TPE2, 'Noisia')):
+            tags.add(frame(encoding=3, text=[value]))
+        tags.save(path)
+
+    app = controller(tmp_path)
+    app.refresh()
+    wait(lambda: not app.get_state()['connecting'])
+    app.set_directory(str(folder))
+    app.start()
+    wait(lambda: not app.get_state()['processing'])
+    state = app.get_state()
+    row, = state['results']
+    assert 'files' not in row and row['catalog'] == ''
+
+    edits = {str(row['id']): {'artist': 'NOISIA', 'catalog': ' VSN001 ', 'label': '', 'x': 'y'}}
+    assert app.save_edits(edits, state['run']) == {'saved': [str(row['id'])], 'error': ''}
+    first, second = ID3(folder / '0.mp3'), ID3(folder / '1.mp3')
+    assert str(first['TPE1']) == 'NOISIA' and str(second['TPE1']) == 'Noisia feat. Foreign Beggars'
+    assert str(second['TPE2']) == 'NOISIA' and str(second['GRP1']) == 'VSN001'
+    assert 'TCOM' not in first
+    assert app.get_state()['results'][0]['catalog'] == 'VSN001'
+
+    refused = app.save_edits({'0': {'album': ''}}, state['run'])
+    assert refused['saved'] == [] and refused['error']
+    assert app.save_edits({'-1': {'album': 'z'}}, state['run'])['saved'] == []
+    assert app.save_edits(edits, state['run'] - 1)['saved'] == []
+    assert str(ID3(folder / '0.mp3')['TALB']) == 'Album'

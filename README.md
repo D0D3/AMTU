@@ -99,6 +99,7 @@ python main.py
 
 2. Dans l'interface graphique :
    - Choisissez l'affichage en haut : **Barre latérale** ou **Tableau** (résultats par album, liens Beatport et Spotify) ; « ↻ » reconnecte les services ; ☾ / ☀ bascule entre sombre et clair ; la langue se choisit en haut (FR, EN, DE…)
+   - Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : la valeur est écrite dans tous les fichiers de l’album.
    - Cliquez sur le voyant d'un service pour l'activer ou le désactiver : vert = actif, orange = problème, rouge = désactivé. Les services activés sont connectés automatiquement au démarrage
    - Saisissez vos clés dans **Réglages API**
    - [Optionnel] Configurez vos règles de mapping de genres

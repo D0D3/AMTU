@@ -104,7 +104,13 @@
       "complete": "Already filled",
       "error": "Error",
       "search": "Search ↗",
-      "hint": "One row per album. Click \"Search\" to open Beatport or Spotify. You can drop a folder on the table."
+      "hint": "One row per album. Click \"Search\" to open Beatport or Spotify. You can drop a folder on the table.",
+      "catalog": "Catalog",
+      "edit_hint": "Double-click to edit",
+      "save": "Save changes",
+      "discard": "Discard",
+      "required": "Artist and album cannot be empty",
+      "saved": "💾 {0}: {1} file(s) saved"
     },
     "stats": {
       "updated": "updated",
@@ -133,7 +139,7 @@
         },
         "results": {
           "title": "Results",
-          "text": "The table view lists albums with their source. The Beatport and Spotify links open a search so you can check or complete by hand. The sidebar view shows the counters."
+          "text": "The table view lists albums with their source. The Beatport and Spotify links open a search so you can check or complete by hand. The sidebar view shows the counters. Click a column heading to sort. Double-click a cell to edit it, then \"Save changes\": the value is written to every file of the album."
         },
         "genres": {
           "title": "Genre rules",

@@ -70,6 +70,7 @@ python main.py
    - Keep "Do not change fields already filled" ticked to only complete empty fields
    - Click **Start Processing** (bottom right); "Show log" opens the log
    - The two icons switch between sidebar and table view; ☾ / ☀ switches the theme
+   - Click a column heading to sort. Double-click a cell to edit it, then "Save changes": the value is written to every file of the album.
 
 Search results are cached in `config/cache.json` (90 days, 3 days for "not found"). Delete this file to search everything again.
 

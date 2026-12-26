@@ -1,6 +1,6 @@
 // Tout texte venant des fichiers est inséré avec textContent, jamais en HTML.
 const $ = (id) => document.getElementById(id);
-let texts = {}, logNext = 0, logBase = 0, run = -1, shown = 0, logOpen = false;
+let texts = {}, logNext = 0, logBase = 0, run = -1, logOpen = false;
 const systemDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
 function link(label, url) {
@@ -18,16 +18,111 @@ function addLog(line) {
   box.scrollTop = box.scrollHeight;
 }
 
+// --- tableau : tri et modifications en attente d'enregistrement
+const COLUMNS = ['artist', 'album', 'label', 'catalog', 'genre', 'source'];
+const EDITABLE = new Set(['artist', 'album', 'label', 'catalog', 'genre']);
+const pending = new Map();                 // id de ligne -> {champ: nouvelle valeur}
+let results = [], sort = { key: '', direction: 1 }, drawn = '', editing = false, processing = false;
+const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+
+function cellValue(result, key) {
+  const edits = pending.get(result.id);
+  if (edits && key in edits) return edits[key];
+  if (key === 'source' && result.status !== 'found') return texts['gui.results.' + result.status];
+  return result[key];
+}
+
+function setEdit(result, key, value) {
+  const edits = pending.get(result.id) || {};
+  if (value === result[key]) delete edits[key];
+  else edits[key] = value;
+  if (Object.keys(edits).length) pending.set(result.id, edits);
+  else pending.delete(result.id);
+}
+
+function edit(cell, result, key) {
+  if (processing || editing) return;
+  editing = true;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.value = cellValue(result, key);
+  cell.textContent = '';
+  cell.append(input);
+  input.focus();
+  input.select();
+  const close = (keep) => {
+    if (!editing) return;
+    editing = false;
+    if (keep) setEdit(result, key, input.value.trim());
+    drawn = '';
+    drawRows();
+  };
+  input.onblur = () => close(true);
+  input.onkeydown = (e) => {
+    e.stopPropagation();
+    if (e.key === 'Enter') close(true);
+    if (e.key === 'Escape') close(false);
+  };
+}
+
 function addRow(result) {
   const row = $('rows').insertRow();
   row.className = result.status;
-  const source = result.status === 'found' ? result.source : texts['gui.results.' + result.status];
-  for (const value of [result.artist, result.album, result.label, result.genre, source]) {
+  for (const key of COLUMNS) {
     const cell = row.insertCell();
+    const value = cellValue(result, key);
     cell.textContent = value;
     cell.title = value;
+    if (key === 'album' && !value) {       // fichier sans album : on montre son titre
+      cell.textContent = result.title;
+      cell.classList.add('placeholder');
+    }
+    if (pending.get(result.id) && key in pending.get(result.id)) cell.classList.add('changed');
+    if (EDITABLE.has(key)) {
+      cell.classList.add('editable');
+      cell.tabIndex = 0;
+      cell.title = value ? `${value}\n${texts['gui.results.edit_hint']}` : texts['gui.results.edit_hint'];
+      cell.ondblclick = () => edit(cell, result, key);
+      cell.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); edit(cell, result, key); } };
+    }
   }
   row.insertCell().append(link('Beatport', result.beatport), ' · ', link('Spotify', result.spotify));
+}
+
+function drawRows() {
+  const ordered = [...results];
+  if (sort.key) {
+    ordered.sort((a, b) => sort.direction *
+      collator.compare(cellValue(a, sort.key), cellValue(b, sort.key)));
+  }
+  $('rows').textContent = '';
+  ordered.forEach(addRow);
+}
+
+function setupTable() {
+  document.querySelectorAll('th[data-sort]').forEach((th) => {
+    const toggle = () => {
+      const key = th.dataset.sort;           // croissant, décroissant, puis ordre d'origine
+      if (sort.key !== key) sort = { key, direction: 1 };
+      else if (sort.direction === 1) sort.direction = -1;
+      else sort = { key: '', direction: 1 };
+      document.querySelectorAll('th[data-sort]').forEach((other) => {
+        if (other.dataset.sort !== sort.key) other.removeAttribute('aria-sort');
+        else other.setAttribute('aria-sort', sort.direction === 1 ? 'ascending' : 'descending');
+      });
+      drawn = '';
+      drawRows();
+    };
+    th.onclick = toggle;
+    th.onkeydown = (e) => { if (e.key === 'Enter') toggle(); };
+  });
+  $('discard').onclick = () => { pending.clear(); drawn = ''; drawRows(); };
+  $('save-edits').onclick = async () => {
+    const answer = await pywebview.api.save_edits(Object.fromEntries(pending), run);
+    answer.saved.forEach((id) => pending.delete(Number(id)));   // les échecs restent en attente
+    if (answer.error) { logOpen = true; $('log').hidden = false; }
+    drawn = '';
+  };
 }
 
 // Les mêmes boutons servent aux deux affichages : on les déplace.
@@ -123,7 +218,7 @@ async function applyLanguage(code) {
   $('refresh').querySelector('span').textContent = refreshLabel;   // visible en barre latérale
   document.documentElement.lang = code;
   $('language').value = code;
-  run = -1;                  // les lignes du tableau sont redessinées
+  drawn = '';                // les lignes du tableau sont redessinées
 }
 
 // --- réglages des API
@@ -209,17 +304,22 @@ function render(state) {
   if (state.log_base !== logBase) { logBase = state.log_base; $('log').textContent = ''; }
   state.log.forEach(addLog);
   logNext = state.log_next;
-  if (state.run !== run) { run = state.run; shown = 0; $('rows').textContent = ''; }
-  state.results.slice(shown).forEach(addRow);
-  shown = state.results.length;
+  if (state.run !== run) { run = state.run; pending.clear(); editing = false; drawn = ''; }
+  results = state.results;
+  processing = state.processing;
+  const signature = `${run}:${state.revision}:${results.length}`;
+  if (signature !== drawn && !editing) { drawn = signature; drawRows(); }
 
-  $('empty').hidden = shown > 0;
+  $('empty').hidden = results.length > 0;
   $('folder').textContent = state.directory;
   $('keep').checked = state.keep_existing;
   $('status').textContent = state.status || texts['gui.status.waiting'];
   $('percent').textContent = Math.round(state.percent) + ' %';
   $('bar').value = state.percent;
-  $('start').disabled = busy || !state.directory;
+  $('start').disabled = busy || !state.directory || pending.size > 0;
+  $('clear').disabled = pending.size > 0;   // ne pas perdre des saisies non enregistrées
+  $('discard').hidden = $('save-edits').hidden = !pending.size;
+  $('save-edits').textContent = `${texts['gui.results.save']} (${pending.size})`;
   $('cancel').disabled = !state.processing;
   $('refresh').disabled = busy;
   $('browse').disabled = state.processing;
@@ -244,6 +344,7 @@ window.addEventListener('pywebviewready', async () => {
   $('language').onchange = (e) => pywebview.api.set_language(e.target.value);
   setupSettings();
   setupHelp();
+  setupTable();
   for (const id of ['browse', 'start', 'cancel', 'refresh', 'clear'])
     $(id).onclick = () => pywebview.api[id]();
   $('export').onclick = () => {

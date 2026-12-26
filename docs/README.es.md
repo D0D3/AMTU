@@ -70,6 +70,7 @@ python main.py
    - Deje marcada «No modificar los campos ya rellenados» para completar solo los vacíos
    - Pulse **Iniciar procesamiento** (abajo a la derecha); «Mostrar registro» abre el registro
    - Los dos iconos cambian entre barra lateral y tabla; ☾ / ☀ cambia el tema
+   - Haga clic en el título de una columna para ordenar. Haga doble clic en una celda para modificarla y luego en «Guardar cambios»: el valor se escribe en todos los archivos del álbum.
 
 Las búsquedas se guardan en `config/cache.json` (90 días, 3 días para los «no encontrados»). Borre el archivo para buscar todo de nuevo.
 

@@ -104,7 +104,13 @@
       "complete": "Ya rellenado",
       "error": "Error",
       "search": "Buscar ↗",
-      "hint": "Una fila por álbum. Pulse «Buscar» para abrir Beatport o Spotify. Puede soltar una carpeta en la tabla."
+      "hint": "Una fila por álbum. Pulse «Buscar» para abrir Beatport o Spotify. Puede soltar una carpeta en la tabla.",
+      "catalog": "Catálogo",
+      "edit_hint": "Doble clic para modificar",
+      "save": "Guardar cambios",
+      "discard": "Descartar",
+      "required": "El artista y el álbum no pueden estar vacíos",
+      "saved": "💾 {0}: {1} archivo(s) guardado(s)"
     },
     "stats": {
       "updated": "actualizados",
@@ -133,7 +139,7 @@
         },
         "results": {
           "title": "Resultados",
-          "text": "La vista de tabla muestra los álbumes con su fuente. Los enlaces de Beatport y Spotify abren una búsqueda para comprobar o completar a mano. La vista con barra lateral muestra los contadores."
+          "text": "La vista de tabla muestra los álbumes con su fuente. Los enlaces de Beatport y Spotify abren una búsqueda para comprobar o completar a mano. La vista con barra lateral muestra los contadores. Haga clic en el título de una columna para ordenar. Haga doble clic en una celda para modificarla y luego en «Guardar cambios»: el valor se escribe en todos los archivos del álbum."
         },
         "genres": {
           "title": "Reglas de géneros",

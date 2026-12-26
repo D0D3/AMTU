@@ -4,7 +4,7 @@ import os
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from mutagen.id3 import GRP1, ID3, TALB, TCOM, TCON, TPE2
+from mutagen.id3 import GRP1, ID3, TALB, TCOM, TCON, TPE1, TPE2
 
 from matching import normalize, strip_single
 from models import TrackMetadata
@@ -132,3 +132,37 @@ def update_tags(path: Path, metadata: TrackMetadata, genres, fill_album_artist: 
     if changes:
         _save(audio, path, changes)
     return changes
+
+
+EDITABLE = {'album': TALB, 'label': TCOM, 'catalog': GRP1, 'genre': TCON}
+
+
+def edit_tags(path: Path, changes: dict, previous_artist: str = '') -> dict:
+    """Écrit les valeurs saisies à la main. Une valeur vide efface le champ.
+
+    « artist » remplace l'artiste de l'album ; l'artiste du morceau n'est changé
+    que s'il était identique à l'ancien (les « feat. » sont préservés).
+    """
+    audio = ID3(str(path))
+    written = {}
+
+    def put(frame, value):
+        name = frame.__name__
+        if _text(audio, name) == value:
+            return False
+        audio.delall(name)
+        if value:
+            audio.add(frame(encoding=3, text=[value]))
+        return True
+
+    for field, frame in EDITABLE.items():
+        if field in changes and put(frame, changes[field]):
+            written[field] = changes[field]
+    if 'artist' in changes:
+        renamed = previous_artist and _text(audio, 'TPE1') == previous_artist
+        track = put(TPE1, changes['artist']) if renamed else False
+        if put(TPE2, changes['artist']) or track:
+            written['artist'] = changes['artist']
+    if written:
+        _save(audio, path, written)
+    return written

@@ -16,8 +16,9 @@ from cache import Cache
 from config import GENRE_MAPPINGS_FILE
 from genre_manager import GenreManager
 from locale_manager import LocaleManager
-from processor import UNSTABLE_AFTER, Processor
+from processor import UNSTABLE_AFTER, Processor, beatport_url, spotify_url
 from services.factory import build_service
+from tagging import EDITABLE, edit_tags
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +30,8 @@ TEXT_KEYS = (
     'gui.buttons.refresh', 'gui.buttons.show_log', 'gui.buttons.hide_log', 'gui.buttons.clear_log',
     'gui.buttons.export_logs', 'gui.options.keep_existing', 'gui.dropzone.hint', 'gui.status.waiting',
     'gui.results.artist', 'gui.results.album', 'gui.results.label', 'gui.results.genre',
-    'gui.results.source', 'gui.results.missing', 'gui.results.complete', 'gui.results.error',
+    'gui.results.source', 'gui.results.catalog', 'gui.results.edit_hint', 'gui.results.save',
+    'gui.results.discard', 'gui.results.missing', 'gui.results.complete', 'gui.results.error',
     'gui.state.ok', 'gui.state.problem', 'gui.state.off', 'gui.state.testing',
     'gui.view.sidebar', 'gui.view.table', 'gui.layout.active_services', 'gui.buttons.edit_genres',
     'gui.stats.updated', 'gui.stats.missing', 'gui.stats.errors',
@@ -67,6 +69,8 @@ class Controller:
         self._status = ''
         self._percent = 0.0
         self._log, self._results = [], []
+        self._paths = []             # fichiers de chaque ligne, jamais envoyés à la page
+        self._revision = 0
         self._log_base = self._run = 0
 
     def _t(self, key, *args):
@@ -93,7 +97,7 @@ class Controller:
             'states': dict(self._states), 'connecting': self._connecting,
             'processing': self._processing, 'directory': self._directory,
             'status': self._status, 'percent': self._percent,
-            'results': list(self._results), 'run': self._run,
+            'results': list(self._results), 'run': self._run, 'revision': self._revision,
             'log': lines, 'log_next': self._log_base + start + len(lines),
             'log_base': self._log_base,
             'keep_existing': self._settings.data['keep_existing'],
@@ -297,7 +301,7 @@ class Controller:
         self._log_base += len(self._log)
         self._log = []
         if not self._processing:
-            self._results, self._status, self._percent = [], '', 0.0
+            self._results, self._paths, self._status, self._percent = [], [], '', 0.0
             self._processor = None
             self._run += 1
 
@@ -327,10 +331,50 @@ class Controller:
                 self._say(self._t('messages.error.initialize_first'))
                 return
             self._processing = True
-        self._results, self._status, self._percent = [], '', 0.0
+        self._results, self._paths, self._status, self._percent = [], [], '', 0.0
         self._processor = None
         self._run += 1
         threading.Thread(target=self._process, daemon=True).start()
+
+    def _add_row(self, row):
+        self._paths.append(row.pop('files'))
+        row['id'] = len(self._results)
+        self._results.append(row)
+
+    # --- modifications faites dans le tableau ----------------------------
+    def save_edits(self, edits, run):
+        """edits = {id de ligne: {champ: valeur}}. Retourne les lignes enregistrées."""
+        saved, errors = [], []
+        with self._lock:
+            if self._processing or run != self._run:
+                return {'saved': [], 'error': self._t('gui.settings.busy')}
+            for key, fields in (edits or {}).items():
+                try:
+                    number = int(key)
+                    if number < 0:
+                        raise IndexError(key)
+                    row, paths = self._results[number], self._paths[number]
+                    changes = {name: str(value).strip() for name, value in fields.items()
+                               if name in EDITABLE or name == 'artist'}
+                    empty = [n for n in ('artist', 'album') if n in changes and not changes[n]]
+                    if empty:
+                        raise ValueError(self._t('gui.results.required'))
+                    for path in paths:
+                        edit_tags(Path(path), changes, row['artist'])
+                except Exception as error:
+                    logger.exception("Modification de la ligne %s", key)
+                    errors.append(str(error))
+                    self._say(f"❌ {error}")
+                    continue
+                if 'artist' in changes and row['track_artist'] == row['artist']:
+                    row['track_artist'] = changes['artist']
+                row.update(changes)
+                row['beatport'] = beatport_url(row['artist'], row['album'] or row['title'])
+                row['spotify'] = spotify_url(row['track_artist'], row['title'] or row['album'])
+                saved.append(key)
+                self._say(self._t('gui.results.saved', row['album'] or row['title'], len(paths)))
+            self._revision += 1
+        return {'saved': saved, 'error': ' · '.join(errors)}
 
     def _progress(self, value, message):
         if value is not None:
@@ -346,7 +390,7 @@ class Controller:
             services = [self._ready[n] for n in SERVICES if n in self._ready]
             processor = self._processor = Processor(
                 services, Cache(self._cache_file), genres, self._t, self._progress, self._logs_dir,
-                keep_existing=self._settings.data['keep_existing'], on_result=self._results.append)
+                keep_existing=self._settings.data['keep_existing'], on_result=self._add_row)
             processor.run(Path(self._directory))
             self._reflect_outages(processor)
             self._say(processor.summary())

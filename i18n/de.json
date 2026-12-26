@@ -104,7 +104,13 @@
       "complete": "Bereits ausgefüllt",
       "error": "Fehler",
       "search": "Suchen ↗",
-      "hint": "Eine Zeile pro Album. „Suchen“ öffnet Beatport oder Spotify. Ordner können auf die Tabelle gezogen werden."
+      "hint": "Eine Zeile pro Album. „Suchen“ öffnet Beatport oder Spotify. Ordner können auf die Tabelle gezogen werden.",
+      "catalog": "Katalog",
+      "edit_hint": "Zum Bearbeiten doppelklicken",
+      "save": "Änderungen speichern",
+      "discard": "Verwerfen",
+      "required": "Interpret und Album dürfen nicht leer sein",
+      "saved": "💾 {0}: {1} Datei(en) gespeichert"
     },
     "stats": {
       "updated": "aktualisiert",
@@ -133,7 +139,7 @@
         },
         "results": {
           "title": "Ergebnisse",
-          "text": "Die Tabellenansicht listet die Alben mit ihrer Quelle. Die Links zu Beatport und Spotify öffnen eine Suche zum Prüfen oder Ergänzen. Die Seitenleistenansicht zeigt die Zähler."
+          "text": "Die Tabellenansicht listet die Alben mit ihrer Quelle. Die Links zu Beatport und Spotify öffnen eine Suche zum Prüfen oder Ergänzen. Die Seitenleistenansicht zeigt die Zähler. Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten und dann auf „Änderungen speichern“: Der Wert wird in alle Dateien des Albums geschrieben."
         },
         "genres": {
           "title": "Genre-Regeln",

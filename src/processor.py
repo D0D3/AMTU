@@ -250,14 +250,16 @@ class Processor:
             pool.shutdown(wait=True, cancel_futures=True)
         return deferred
 
-    def _publish(self, files, status, label='', genre='', source=''):
+    def _publish(self, files, status, label='', genre='', source='', catalog=''):
         """Ligne de résultat d'un album pour l'interface."""
         first = files[0]
         artist = first.album_artist
         if not artist or artist.lower() in VARIOUS:
             artist = first.artist
         self.on_result({
-            'artist': artist, 'album': first.album or first.title, 'status': status,
+            'artist': artist, 'album': first.album, 'title': first.title, 'status': status,
+            'catalog': catalog or first.catalog, 'track_artist': first.artist,
+            'files': [str(f.path) for f in files],
             'label': label or first.label, 'genre': genre or first.genre, 'source': source,
             'beatport': beatport_url(artist, first.album or first.title),
             'spotify': spotify_url(first.artist, first.title or first.album)})
@@ -267,7 +269,9 @@ class Processor:
         self.report(self.done / self.total * 100, f"[{self.done}/{self.total}] {message}")
 
     def _skip(self, files, reason):
-        self._publish(files, 'missing')
+        # sans nom d'album, les fichiers ne forment pas un album : une ligne chacun
+        for group in ([files] if files[0].album else [[tag] for tag in files]):
+            self._publish(group, 'missing')
         first = files[0]
         url = beatport_url(first.album_artist if first.album_artist.lower() not in VARIOUS
                            and first.album_artist else first.artist, first.album or first.title)
@@ -309,7 +313,7 @@ class Processor:
                         values.add(changes[field])
             self._advance(tag.path.name)
         self._publish(files, 'error' if failed else 'found', written.get('label', ''),
-                      written.get('genre', ''), metadata.source)
+                      written.get('genre', ''), metadata.source, written.get('catalog', ''))
 
     def _finish(self):
         self.cache.save()

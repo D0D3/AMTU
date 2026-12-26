@@ -70,6 +70,7 @@ python main.py
    - „Bereits ausgefüllte Felder nicht ändern“ angehakt lassen, um nur leere Felder zu ergänzen
    - **Verarbeitung starten** (unten rechts); „Protokoll anzeigen“ öffnet das Protokoll
    - Die zwei Symbole wechseln zwischen Seitenleiste und Tabelle; ☾ / ☀ wechselt das Design
+   - Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten und dann auf „Änderungen speichern“: Der Wert wird in alle Dateien des Albums geschrieben.
 
 Suchergebnisse werden in `config/cache.json` zwischengespeichert (90 Tage, 3 Tage für „nicht gefunden“). Löschen Sie die Datei, um alles neu zu suchen.
 

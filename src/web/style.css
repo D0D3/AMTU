@@ -35,8 +35,8 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 th { position: sticky; top: 0; background: var(--surface); text-align: left; padding: 10px 12px; }
 td { padding: 9px 12px; border-top: 1px solid var(--line); overflow: hidden;
   white-space: nowrap; text-overflow: ellipsis; -webkit-user-select: text; user-select: text; }
-tr.missing td:nth-child(5) { color: var(--off); font-weight: 600; }
-tr.error td:nth-child(5) { color: var(--problem); font-weight: 600; }
+tr.missing td:nth-child(6) { color: var(--off); font-weight: 600; }
+tr.error td:nth-child(6) { color: var(--problem); font-weight: 600; }
 a { color: var(--accent); cursor: pointer; text-decoration: none; }
 a:hover { text-decoration: underline; }
 .empty { padding: 60px 20px; text-align: center; color: var(--muted); font-size: 16px; }
@@ -124,3 +124,11 @@ body[data-view="sidebar"] #corner { align-items: center; }
   -webkit-user-select: text; user-select: text; }
 #guide-body h3 { margin: 14px 0 4px; font-size: 14px; }
 #guide-body p { margin: 0; }
+
+th[data-sort] { cursor: pointer; white-space: nowrap; }
+th[aria-sort="ascending"]::after { content: " ▲"; font-size: 10px; }
+th[aria-sort="descending"]::after { content: " ▼"; font-size: 10px; }
+td.editable:hover { box-shadow: inset 0 0 0 1px var(--line); cursor: text; }
+td.changed { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
+td.placeholder { color: var(--muted); font-style: italic; }
+td input[type="text"] { width: 100%; min-height: 26px; margin: -4px 0; padding: 0 6px; }

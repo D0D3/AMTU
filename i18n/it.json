@@ -104,7 +104,13 @@
       "complete": "Già compilato",
       "error": "Errore",
       "search": "Cerca ↗",
-      "hint": "Una riga per album. Clic su «Cerca» per aprire Beatport o Spotify. Si può trascinare una cartella sulla tabella."
+      "hint": "Una riga per album. Clic su «Cerca» per aprire Beatport o Spotify. Si può trascinare una cartella sulla tabella.",
+      "catalog": "Catalogo",
+      "edit_hint": "Doppio clic per modificare",
+      "save": "Salva modifiche",
+      "discard": "Annulla modifiche",
+      "required": "Artista e album non possono essere vuoti",
+      "saved": "💾 {0}: {1} file salvato/i"
     },
     "stats": {
       "updated": "aggiornati",
@@ -133,7 +139,7 @@
         },
         "results": {
           "title": "Risultati",
-          "text": "La vista tabella elenca gli album con la loro fonte. I link Beatport e Spotify aprono una ricerca per controllare o completare a mano. La vista con barra laterale mostra i contatori."
+          "text": "La vista tabella elenca gli album con la loro fonte. I link Beatport e Spotify aprono una ricerca per controllare o completare a mano. La vista con barra laterale mostra i contatori. Fate clic sul titolo di una colonna per ordinare. Fate doppio clic su una cella per modificarla, poi su «Salva modifiche»: il valore viene scritto in tutti i file dell’album."
         },
         "genres": {
           "title": "Regole sui generi",
