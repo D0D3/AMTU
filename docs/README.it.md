@@ -60,8 +60,7 @@ Per cambiare lingua:
 
 - Python 3.7 o superiore
 - Le seguenti librerie Python:
-  - tkinter
-  - tkinterdnd2
+  - pywebview
   - mutagen
   - spotipy
   - discogs-client

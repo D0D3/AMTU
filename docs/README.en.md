@@ -69,8 +69,7 @@ To change the language:
 
 - Python 3.7 or higher
 - The following Python libraries:
-  - tkinter
-  - tkinterdnd2
+  - pywebview
   - mutagen
   - spotipy
   - discogs-client

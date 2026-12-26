@@ -15,3 +15,6 @@ DOCS_DIR = ROOT_DIR / 'docs'
 GENRE_MAPPINGS_FILE = CONFIG_DIR / 'genre_mappings.json'
 API_CONFIG_FILE = CONFIG_DIR / 'set_api_config.json'
 API_KEYS_FILE = CONFIG_DIR / 'api_keys.json'
+# Réglages unifiés et cache des recherches
+SETTINGS_FILE = CONFIG_DIR / 'settings.json'
+CACHE_FILE = CONFIG_DIR / 'cache.json'

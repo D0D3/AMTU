@@ -5,7 +5,7 @@
     "dnb": "Drum & Bass",
     "drum n bass": "Drum & Bass",
     "jungle": "Drum & Bass",
-    "liquid": "Liquid Drum & Bass",
+    "liquid": "Drum & Bass",
     "dubstep": "Dubstep",
     "drumstep": "Drumstep",
     "house": "House",
@@ -13,7 +13,8 @@
     "electrohouse": "Electro House",
     "edm": "EDM",
     "electronic": "EDM",
-    "bass music": "EDM"
+    "bass music": "EDM",
+    "jungle/drum'n'bass": "Drum & Bass"
   },
   "labels": {
     "hospital records": "Drum & Bass",
@@ -36,7 +37,7 @@
   "artists": {
     "noisia": "Drum & Bass",
     "skrillex": "Dubstep",
-    "deadmau5": "Progressive House",
+    "deadmau5": "Electro House",
     "sub focus": "Drum & Bass",
     "wilkinson": "Drum & Bass",
     "netsky": "Drum & Bass",
@@ -52,6 +53,28 @@
     "sigma": "Drum & Bass",
     "shimon": "Drum & Bass",
     "break": "Drum & Bass",
-    "calibre": "Drum & Bass"
+    "calibre": "Drum & Bass",
+    "nu:logic": "Drum & Bass",
+    "conrad subs": "Drum & Bass",
+    "conrad": "Drum & Bass",
+    "danny byrd": "Drum & Bass",
+    "exile": "Drum & Bass",
+    "general levy": "Drum & Bass",
+    "dc breaks": "Drum & Bass",
+    "dj tomban": "Drum & Bass",
+    "document one": "Drum & Bass",
+    "flowanastasia": "Drum & Bass",
+    "fred v": "Drum & Bass",
+    "krakota": "Drum & Bass",
+    "john b": "Drum & Bass",
+    "keeno": "Drum & Bass",
+    "london elektricity": "Drum & Bass",
+    "mozey": "Drum & Bass",
+    "rené lavice": "Drum & Bass",
+    "royalston": "Drum & Bass",
+    "thing": "Drum & Bass",
+    "venjent": "Drum & Bass",
+    "sub zero": "Drum & Bass",
+    "solah": "Drum & Bass"
   }
 }

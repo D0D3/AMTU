@@ -1,0 +1,244 @@
+// Tout texte venant des fichiers est inséré avec textContent, jamais en HTML.
+const $ = (id) => document.getElementById(id);
+let texts = {}, logNext = 0, logBase = 0, run = -1, shown = 0, logOpen = false;
+const systemDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+
+function link(label, url) {
+  const a = document.createElement('a');
+  a.textContent = label;
+  a.onclick = () => pywebview.api.open_url(url);
+  return a;
+}
+
+function addLog(line) {
+  const box = $('log');
+  line.split(/(https:\/\/(?:www\.beatport|open\.spotify)\.com\/\S+)/).forEach((part, i) =>
+    box.append(i % 2 ? link(part, part) : document.createTextNode(part)));
+  box.append('\n');
+  box.scrollTop = box.scrollHeight;
+}
+
+function addRow(result) {
+  const row = $('rows').insertRow();
+  row.className = result.status;
+  const source = result.status === 'found' ? result.source : texts['gui.results.' + result.status];
+  for (const value of [result.artist, result.album, result.label, result.genre, source]) {
+    const cell = row.insertCell();
+    cell.textContent = value;
+    cell.title = value;
+  }
+  row.insertCell().append(link('Beatport', result.beatport), ' · ', link('Spotify', result.spotify));
+}
+
+// Les mêmes boutons servent aux deux affichages : on les déplace.
+const PLACES = {
+  table: { toolbar: ['browse', '.grow', 'genres', 'settings', 'language', 'theme'],
+           'top-services': ['pills', 'refresh', '.grow', 'view'], options: ['keep-label'] },
+  sidebar: { 'side-services': ['pills', 'refresh'], 'side-tools': ['genres', 'settings'],
+             corner: ['view', 'language', 'theme'], dropzone: ['browse'], options: ['keep-label'] },
+};
+let view = '';
+
+function setView(name) {
+  if (name === view) return;
+  view = name;
+  document.body.dataset.view = name;
+  for (const [slot, ids] of Object.entries(PLACES[name]))
+    for (const id of ids)
+      $(slot).append(id === '.grow' ? $(slot).querySelector('.grow') : $(id));
+  document.querySelectorAll('#view button').forEach((b) =>
+    b.classList.toggle('selected', b.dataset.view === name));
+}
+
+// --- éditeur de genres : les saisies restent dans `rules` jusqu'à « Sauvegarder »
+let rules = null, tab = 'genres';
+const HEADS = { genres: ['gui.genre_editor.columns.source_genre', 'gui.genre_editor.columns.mapped_genre'],
+                labels: ['gui.results.label', 'gui.results.genre'],
+                artists: ['gui.results.artist', 'gui.results.genre'] };
+
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll('#tabs button').forEach((b) =>
+    b.classList.toggle('selected', b.dataset.tab === name));
+  $('head-source').textContent = texts[HEADS[name][0]];
+  $('head-mapped').textContent = texts[HEADS[name][1]];
+  $('rules').textContent = '';
+  rules[name].forEach(addRuleRow);
+}
+
+function addRuleRow(rule) {
+  const row = document.createElement('div');
+  row.className = 'rule';
+  [0, 1].forEach((i) => {
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = rule[i];
+    input.oninput = () => { rule[i] = input.value; $('editor-message').textContent = ''; };
+    row.append(input);
+  });
+  const remove = document.createElement('button');
+  remove.textContent = texts['gui.genre_editor.buttons.delete'];
+  remove.onclick = () => { rules[tab].splice(rules[tab].indexOf(rule), 1); row.remove(); };
+  row.append(remove);
+  $('rules').append(row);
+}
+
+async function openEditor() {
+  const data = await pywebview.api.get_genres();
+  rules = data.rules || { genres: [], labels: [], artists: [] };
+  $('editor-message').textContent = data.error || '';
+  $('editor-save').disabled = Boolean(data.error);
+  showTab('genres');
+  $('editor').showModal();
+}
+
+function setupEditor() {
+  $('genres').onclick = openEditor;
+  $('editor-close').onclick = () => $('editor').close();
+  document.querySelectorAll('#tabs button').forEach((b) => { b.onclick = () => showTab(b.dataset.tab); });
+  $('rule-add').onclick = () => {
+    const rule = ['', ''];
+    rules[tab].push(rule);
+    addRuleRow(rule);
+    $('rules').lastChild.firstChild.focus();
+  };
+  $('editor-save').onclick = async () => {
+    const error = await pywebview.api.save_genres(rules);
+    $('editor-message').textContent = error || texts['gui.genre_editor.saved'];
+  };
+}
+
+// --- textes et langue
+let language = '';
+async function applyLanguage(code) {
+  language = code;
+  texts = await pywebview.api.get_texts();
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = texts[el.dataset.t]; });
+  document.title = texts['gui.app_title'];
+  // bouton réduit au symbole : le libellé reste en info-bulle et pour VoiceOver
+  const refreshLabel = texts['gui.buttons.refresh'].replace('↻', '').trim();
+  $('refresh').title = refreshLabel;
+  $('refresh').setAttribute('aria-label', refreshLabel);
+  document.documentElement.lang = code;
+  $('language').value = code;
+  run = -1;                  // les lignes du tableau sont redessinées
+}
+
+// --- réglages des API
+const discogsInputs = () => document.querySelectorAll('#prefs input[data-key]');
+const discogsKeys = () => Object.fromEntries([...discogsInputs()].map((i) => [i.dataset.key, i.value]));
+const fillDiscogs = (keys) => discogsInputs().forEach((input) => {
+  if (input.dataset.key in keys) input.value = keys[input.dataset.key];
+});
+
+function setupSettings() {
+  $('settings').onclick = async () => {
+    fillDiscogs((await pywebview.api.get_settings()).discogs);
+    $('prefs-message').textContent = '';
+    document.querySelectorAll('.test span').forEach((s) => { s.textContent = ''; });
+    $('prefs').showModal();
+  };
+  document.querySelectorAll('#prefs fieldset').forEach((box) => {
+    box.querySelector('.run').onclick = async () => {
+      const result = box.querySelector('.test span');
+      result.textContent = texts['gui.settings.testing'];
+      const error = await pywebview.api.test_service(box.dataset.service, discogsKeys());
+      result.textContent = error ? '❌ ' + error : texts['gui.settings.ok'];
+    };
+  });
+  document.querySelectorAll('#prefs a').forEach((a) => {
+    a.onclick = () => pywebview.api.open_url(a.dataset.url);
+  });
+  $('prefs-load').onclick = async () => {
+    const loaded = await pywebview.api.load_keys_file();
+    $('prefs-message').textContent = loaded.error || '';
+    fillDiscogs(loaded.discogs || {});
+  };
+  $('prefs-close').onclick = () => $('prefs').close();
+  $('prefs-save').onclick = async () => {
+    const error = await pywebview.api.save_settings({ discogs: discogsKeys() });
+    if (error) $('prefs-message').textContent = error;
+    else $('prefs').close();
+  };
+}
+
+function render(state) {
+  setView(state.view);
+  for (const [name, value] of Object.entries(state.stats)) $('stat-' + name).textContent = value;
+  const dark = state.theme ? state.theme === 'dark' : systemDark();
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('theme').textContent = dark ? '☀' : '☾';
+  const busy = state.processing || state.connecting;
+
+  for (const [name, value] of Object.entries(state.states)) {
+    let pill = $('pill-' + name);
+    if (!pill) {
+      pill = document.createElement('button');
+      pill.id = 'pill-' + name;
+      pill.className = 'pill';
+      pill.append(document.createElement('i'), document.createElement('span'), document.createElement('b'));
+      pill.onclick = () => pywebview.api.toggle_service(name);
+      $('pills').append(pill);
+    }
+    pill.style.setProperty('--state', `var(--${value})`);
+    pill.children[1].textContent = { musicbrainz: 'MusicBrainz', discogs: 'Discogs', itunes: 'iTunes' }[name];
+    pill.children[2].textContent = texts['gui.state.' + value];
+    pill.disabled = busy;
+  }
+
+  if (state.log_base !== logBase) { logBase = state.log_base; $('log').textContent = ''; }
+  state.log.forEach(addLog);
+  logNext = state.log_next;
+  if (state.run !== run) { run = state.run; shown = 0; $('rows').textContent = ''; }
+  state.results.slice(shown).forEach(addRow);
+  shown = state.results.length;
+
+  $('empty').hidden = shown > 0;
+  $('folder').textContent = state.directory;
+  $('keep').checked = state.keep_existing;
+  $('status').textContent = state.status || texts['gui.status.waiting'];
+  $('percent').textContent = Math.round(state.percent) + ' %';
+  $('bar').value = state.percent;
+  $('start').disabled = busy || !state.directory;
+  $('cancel').disabled = !state.processing;
+  $('refresh').disabled = busy;
+  $('browse').disabled = state.processing;
+  $('toggle-log').textContent = texts[logOpen ? 'gui.buttons.hide_log' : 'gui.buttons.show_log'];
+}
+
+async function poll() {
+  try {
+    const state = await pywebview.api.get_state(logNext);
+    if (state.language !== language) {
+      await applyLanguage(state.language);
+    }
+    render(state);
+  } finally {
+    setTimeout(poll, 250);
+  }
+}
+
+window.addEventListener('pywebviewready', async () => {
+  for (const code of Object.keys(await pywebview.api.get_languages()))
+    $('language').add(new Option(code.toUpperCase(), code));
+  $('language').onchange = (e) => pywebview.api.set_language(e.target.value);
+  setupSettings();
+  for (const id of ['browse', 'start', 'cancel', 'refresh', 'clear'])
+    $(id).onclick = () => pywebview.api[id]();
+  $('export').onclick = () => {
+    pywebview.api.export_logs();
+    logOpen = true;              // pour voir où les fichiers ont été écrits
+    $('log').hidden = false;
+  };
+  $('theme').onclick = () => pywebview.api.set_theme(
+    document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  setupEditor();
+  document.querySelectorAll('#view button').forEach((b) => {
+    b.onclick = () => pywebview.api.set_view(b.dataset.view);
+  });
+  $('keep').onchange = (e) => pywebview.api.set_keep_existing(e.target.checked);
+  $('toggle-log').onclick = () => { logOpen = !logOpen; $('log').hidden = !logOpen; };
+  document.addEventListener('dragenter', () => document.body.classList.add('dragging'));
+  document.addEventListener('drop', () => document.body.classList.remove('dragging'));
+  poll();
+});

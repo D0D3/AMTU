@@ -9,8 +9,8 @@
       "active_services": "Serviços ativos",
       "services": {
         "musicbrainz": "MusicBrainz",
-        "spotify": "Spotify",
-        "discogs": "Discogs"
+        "discogs": "Discogs",
+        "itunes": "iTunes"
       },
       "folder_selection": "Seleção de pasta",
       "progress": "Progresso"
@@ -41,25 +41,75 @@
           "ok": "OK",
           "cancel": "Cancelar"
         }
-      }
+      },
+      "saved": "✅ Regras guardadas",
+      "duplicate": "⚠️ «{0}» aparece duas vezes",
+      "incomplete": "⚠️ Regra incompleta: «{0}»"
     },
     "buttons": {
       "browse": "Procurar",
-      "init_api": "Inicializar APIs",
       "load_keys": "Carregar Chaves API",
       "edit_genres": "Editar Géneros",
       "start_processing": "Iniciar processamento",
       "cancel": "Cancelar",
       "clear_log": "Limpar registo",
-      "export_logs": "Exportar registos"
+      "export_logs": "Exportar registos",
+      "settings": "Definições API",
+      "show_log": "▸ Mostrar registo",
+      "hide_log": "▾ Ocultar registo",
+      "refresh": "↻ Atualizar"
     },
     "status": {
       "waiting": "A aguardar...",
       "processing_file": "Ficheiro {0}/{1}",
-      "processing_complete": "Processamento concluído!"
+      "processing_complete": "Processamento concluído!",
+      "details": "{0} não encontrado(s), {1} erro(s) (ver registo)"
     },
     "dropzone": {
       "hint": "Arraste os seus ficheiros ou pastas aqui"
+    },
+    "settings": {
+      "title": "Definições das API",
+      "test": "Testar ligação",
+      "testing": "A testar...",
+      "ok": "✅ Ligação bem-sucedida",
+      "links": {
+        "discogs": "Gerar um token Discogs",
+        "musicbrainz": "Criar uma conta MusicBrainz"
+      },
+      "musicbrainz_note": "As pesquisas no MusicBrainz não precisam de chave.",
+      "busy": "⚠️ Aguarde o fim da operação em curso"
+    },
+    "options": {
+      "keep_existing": "Não alterar campos já preenchidos"
+    },
+    "state": {
+      "ok": "ativo",
+      "problem": "problema",
+      "off": "desativado",
+      "testing": "a ligar..."
+    },
+    "view": {
+      "title": "Vista:",
+      "sidebar": "Barra lateral",
+      "table": "Tabela"
+    },
+    "results": {
+      "artist": "Artista",
+      "album": "Álbum",
+      "label": "Editora",
+      "genre": "Género",
+      "source": "Fonte",
+      "missing": "Não encontrado",
+      "complete": "Já preenchido",
+      "error": "Erro",
+      "search": "Procurar ↗",
+      "hint": "Uma linha por álbum. Clique em «Procurar» para abrir o Beatport ou o Spotify. Pode largar uma pasta na tabela."
+    },
+    "stats": {
+      "updated": "atualizados",
+      "missing": "não encontrados",
+      "errors": "erros"
     }
   },
   "api": {
@@ -72,23 +122,35 @@
       "success_final": "✅ Inicialização concluída com sucesso!",
       "connection": {
         "musicbrainz": "A conectar ao MusicBrainz...",
-        "spotify": "A conectar ao Spotify...",
-        "discogs": "A conectar ao Discogs..."
+        "discogs": "A conectar ao Discogs...",
+        "itunes": "A ligar ao iTunes..."
+      },
+      "error": {
+        "discogs": "❌ Discogs: {0}",
+        "musicbrainz": "❌ MusicBrainz: {0}",
+        "itunes": "❌ iTunes: {0}"
       }
     }
   },
   "processor": {
     "progress": {
-      "start": "🔍 A analisar ficheiros - {0} ficheiros encontrados",
-      "processing_album": "\n📀 A processar álbum: {0}",
+      "start": "{0} ficheiros a processar",
+      "processing_album": "Álbum: {0}",
       "file_update": "[{0}/{1}] A atualizar {2}",
       "processor_ready": "Processador pronto",
-      "processing_directory": "📁 A processar pasta: {0}"
+      "processing_directory": "📁 A processar pasta: {0}",
+      "canceled": "Processamento cancelado",
+      "retry": "Nova tentativa para {0} álbum(ns) interrompido(s) por uma falha..."
     },
     "analysis": {
-      "file_grouping": "🔍 A agrupar ficheiros por álbum/EP...",
+      "file_grouping": "A analisar ficheiros...",
       "creating_processor": "🔍 A criar processador MP3...",
-      "processor_ready": "✅ Processador MP3 criado com sucesso"
+      "processor_ready": "✅ Processador MP3 criado com sucesso",
+      "metadata_missing": "Metadados em falta (álbum, título ou artista)",
+      "no_results": "Nenhuma editora encontrada",
+      "best_match": "    └─ Melhor correspondência ({0}): {1:.0f}%",
+      "label_info": "    └─ Editora: {0}",
+      "already_complete": "já completo"
     },
     "summary": {
       "header": "📊 Resumo das atualizações:",
@@ -103,6 +165,15 @@
       "header": "📈 Estatísticas:",
       "not_found": "  • Ficheiros não encontrados: {0}",
       "errors": "  • Erros: {0}"
+    },
+    "service": {
+      "stopped": "⚠️ {0} parado neste processamento: {1}",
+      "error": "⚠️ Erro {0}: {1}",
+      "busy": "⏳ {0} sobrecarregado (503)"
+    },
+    "genres": {
+      "loaded": "✅ Configuração de géneros carregada",
+      "failed": "⚠️ Géneros personalizados não carregados"
     }
   },
   "messages": {
@@ -111,7 +182,9 @@
       "api_required": "Pelo menos um serviço deve estar ativo.",
       "folder_not_found": "A pasta selecionada não existe.",
       "initialize_first": "Por favor, inicialize primeiro as APIs.",
-      "mp3_only": "❌ O ficheiro deve estar no formato MP3"
+      "mp3_only": "❌ O ficheiro deve estar no formato MP3",
+      "config_save": "Definições não guardadas: {0}",
+      "critical": "❌ Erro crítico: {0}"
     },
     "success": {
       "config_loaded": "Configuração carregada com sucesso",
@@ -120,14 +193,38 @@
   },
   "logs": {
     "folder": {
-      "added": "✅ Pasta adicionada: {0}"
+      "added": "📁 Pasta selecionada: {0}",
+      "not_found": "Pasta não encontrada"
     },
     "processing": {
-      "start": "A iniciar processamento...",
-      "analyzing": "Análise em curso..."
+      "start": "A processar: {0}",
+      "analyzing": "Análise em curso...",
+      "cancel": "A cancelar..."
     },
-    "export":{
-      "success": "Exportação bem sucedida"
+    "export": {
+      "success": "✅ Registos exportados",
+      "error": {
+        "title": "Erro de exportação",
+        "message": "Não foi possível exportar: {0}"
+      }
     }
+  },
+  "folder": {
+    "status": {
+      "no_mp3": "Nenhum MP3 legível nesta pasta"
+    }
+  },
+  "summary": {
+    "title": "📊 Resumo:",
+    "sources": "  • Fontes: {0}",
+    "processed": "  • Ficheiros processados: {0}/{1}",
+    "updated": "  • Ficheiros atualizados: {0}",
+    "label": "  • Editoras escritas:",
+    "catalog": "  • Números de catálogo:",
+    "genre": "  • Géneros atualizados:",
+    "not_found": "  • Não encontrados: {0}",
+    "errors": "  • Erros: {0}",
+    "duration": "⏱️ Duração: {0:.1f} s",
+    "singles": "  • \"- Single\" removido: {0}"
   }
 }

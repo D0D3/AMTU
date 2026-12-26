@@ -4,6 +4,7 @@ import logging
 from dataclasses import dataclass
 from typing import Optional
 from models import TrackMetadata
+from config import GENRE_MAPPINGS_FILE
 
 logger = logging.getLogger(__name__)
 
@@ -11,6 +12,9 @@ class GenreManager:
     """Gestionnaire de genres personnalisés."""
 
     def __init__(self):
+        # Règles de l'utilisateur (genre_mappings.json) : prioritaires sur tout
+        self.custom = {'genres': {}, 'labels': {}, 'artists': {}}
+
         # Mapping de base des genres EDM
         self.genre_mapping = {
             # Drum & Bass et dérivés
@@ -71,18 +75,32 @@ class GenreManager:
             'dj zinc': 'Drum & Bass'
         }
 
-    def load_custom_mappings(self, file_path):
+    def load_custom_mappings(self, file_path=GENRE_MAPPINGS_FILE):
         """Charge des mappings personnalisés depuis un fichier JSON."""
         try:
-            with open(CONFIG_DIR / 'genre_mappings.json', 'r') as f:
-                custom_mappings = json.load(f)
-                self.genre_mapping.update(custom_mappings.get('genres', {}))
-                self.label_genre_rules.update(custom_mappings.get('labels', {}))
-                self.artist_genre_rules.update(custom_mappings.get('artists', {}))
+            with open(file_path, 'r', encoding='utf-8') as f:
+                custom = json.load(f)
+            for target, section in ((self.genre_mapping, 'genres'),
+                                    (self.label_genre_rules, 'labels'),
+                                    (self.artist_genre_rules, 'artists')):
+                rules = {k.lower(): v for k, v in custom.get(section, {}).items()}
+                self.custom[section] = rules
+                target.update(rules)
             return True
         except Exception as e:
             logger.error(f"Erreur lors du chargement des mappings personnalisés: {e}")
             return False
+
+    def user_genre(self, label: str, artists, current: str):
+        """Genre imposé par les règles de l'utilisateur, sinon None."""
+        rule = self.custom['labels'].get((label or '').lower())
+        if rule:
+            return rule
+        for artist in artists:
+            rule = self.custom['artists'].get((artist or '').lower())
+            if rule:
+                return rule
+        return self.custom['genres'].get((current or '').lower())
 
     def detect_genre(self, metadata: TrackMetadata) -> str:
         """Détecte le genre en fonction des métadonnées disponibles."""

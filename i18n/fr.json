@@ -9,8 +9,8 @@
       "active_services": "Services actifs",
       "services": {
         "musicbrainz": "MusicBrainz",
-        "spotify": "Spotify",
-        "discogs": "Discogs"
+        "discogs": "Discogs",
+        "itunes": "iTunes"
       },
       "folder_selection": "Sélection du dossier",
       "progress": "Progression"
@@ -41,25 +41,75 @@
           "ok": "OK",
           "cancel": "Annuler"
         }
-      }
+      },
+      "saved": "✅ Règles enregistrées",
+      "duplicate": "⚠️ « {0} » apparaît deux fois",
+      "incomplete": "⚠️ Règle incomplète : « {0} »"
     },
     "buttons": {
       "browse": "Parcourir",
-      "init_api": "Initialiser les APIs",
       "load_keys": "Charger API Keys",
       "edit_genres": "Éditer les Genres",
       "start_processing": "Lancer le traitement",
       "cancel": "Annuler",
       "clear_log": "Effacer le log",
-      "export_logs": "Exporter les logs"
+      "export_logs": "Exporter les logs",
+      "settings": "Réglages API",
+      "show_log": "▸ Afficher le journal",
+      "hide_log": "▾ Masquer le journal",
+      "refresh": "↻ Actualiser"
     },
     "status": {
       "waiting": "En attente...",
       "processing_file": "Fichier {0}/{1}",
-      "processing_complete": "Traitement terminé!"
+      "processing_complete": "Traitement terminé!",
+      "details": "{0} non trouvé(s), {1} erreur(s) (voir le journal)"
     },
     "dropzone": {
       "hint": "Déposez vos fichiers ou dossiers ici"
+    },
+    "settings": {
+      "title": "Réglages des API",
+      "test": "Tester la connexion",
+      "testing": "Test en cours...",
+      "ok": "✅ Connexion réussie",
+      "links": {
+        "discogs": "Générer un token Discogs",
+        "musicbrainz": "Créer un compte MusicBrainz"
+      },
+      "musicbrainz_note": "Aucune clé n'est nécessaire pour les recherches MusicBrainz.",
+      "busy": "⚠️ Attendez la fin de l’opération en cours"
+    },
+    "options": {
+      "keep_existing": "Ne pas modifier les champs déjà remplis"
+    },
+    "state": {
+      "ok": "actif",
+      "problem": "problème",
+      "off": "désactivé",
+      "testing": "connexion..."
+    },
+    "view": {
+      "title": "Affichage :",
+      "sidebar": "Barre latérale",
+      "table": "Tableau"
+    },
+    "results": {
+      "artist": "Artiste",
+      "album": "Album",
+      "label": "Label",
+      "genre": "Genre",
+      "source": "Source",
+      "missing": "Non trouvé",
+      "complete": "Déjà rempli",
+      "error": "Erreur",
+      "search": "Chercher ↗",
+      "hint": "Une ligne par album. Cliquez sur « Chercher » pour ouvrir Beatport ou Spotify. Vous pouvez déposer un dossier sur le tableau."
+    },
+    "stats": {
+      "updated": "mis à jour",
+      "missing": "non trouvés",
+      "errors": "erreurs"
     }
   },
   "api": {
@@ -72,23 +122,35 @@
       "success_final": "✅ Initialisation terminée avec succès!",
       "connection": {
         "musicbrainz": "Connexion à MusicBrainz...",
-        "spotify": "Connexion à Spotify...",
-        "discogs": "Connexion à Discogs..."
+        "discogs": "Connexion à Discogs...",
+        "itunes": "Connexion à iTunes..."
+      },
+      "error": {
+        "discogs": "❌ Discogs: {0}",
+        "musicbrainz": "❌ MusicBrainz: {0}",
+        "itunes": "❌ iTunes: {0}"
       }
     }
   },
   "processor": {
     "progress": {
-      "start": "🔍 Analyse des fichiers - {0} fichiers trouvés",
-      "processing_album": "\n📀 Traitement de l'album: {0}",
+      "start": "{0} fichiers à traiter",
+      "processing_album": "Album : {0}",
       "file_update": "[{0}/{1}] Mise à jour de {2}",
       "processor_ready": "Processeur prêt",
-      "processing_directory": "📁 Traitement du dossier: {0}"
+      "processing_directory": "📁 Traitement du dossier: {0}",
+      "canceled": "Traitement annulé",
+      "retry": "Nouvel essai pour {0} album(s) interrompu(s) par une panne..."
     },
     "analysis": {
-      "file_grouping": "🔍 Regroupement des fichiers par album/EP...",
+      "file_grouping": "Analyse des fichiers...",
       "creating_processor": "🔍 Création du processeur MP3...",
-      "processor_ready": "✅ Processeur MP3 créé avec succès"
+      "processor_ready": "✅ Processeur MP3 créé avec succès",
+      "metadata_missing": "Métadonnées manquantes (album, titre ou artiste)",
+      "no_results": "Aucun label trouvé",
+      "best_match": "    └─ Meilleure correspondance ({0}) : {1:.0f}%",
+      "label_info": "    └─ Label : {0}",
+      "already_complete": "déjà complet"
     },
     "summary": {
       "header": "📊 Résumé des mises à jour:",
@@ -103,6 +165,15 @@
       "header": "📈 Statistiques:",
       "not_found": "  • Fichiers non trouvés: {0}",
       "errors": "  • Erreurs: {0}"
+    },
+    "service": {
+      "stopped": "⚠️ {0} arrêté pour ce traitement : {1}",
+      "error": "⚠️ Erreur {0} : {1}",
+      "busy": "⏳ {0} surchargé (503)"
+    },
+    "genres": {
+      "loaded": "✅ Configuration des genres chargée",
+      "failed": "⚠️ Genres personnalisés non chargés"
     }
   },
   "messages": {
@@ -111,7 +182,9 @@
       "api_required": "Au moins un service doit être activé.",
       "folder_not_found": "Le dossier sélectionné n'existe pas.",
       "initialize_first": "Veuillez d'abord initialiser les APIs.",
-      "mp3_only": "❌ Le fichier doit être au format MP3"
+      "mp3_only": "❌ Le fichier doit être au format MP3",
+      "config_save": "Réglages non enregistrés : {0}",
+      "critical": "❌ Erreur critique : {0}"
     },
     "success": {
       "config_loaded": "Configuration chargée avec succès",
@@ -120,14 +193,38 @@
   },
   "logs": {
     "folder": {
-      "added": "✅ Dossier ajouté : {0}"
+      "added": "📁 Dossier sélectionné : {0}",
+      "not_found": "Dossier introuvable"
     },
     "processing": {
-      "start": "Démarrage du traitement...",
-      "analyzing": "Analyse en cours..."
+      "start": "Traitement de : {0}",
+      "analyzing": "Analyse en cours...",
+      "cancel": "Annulation en cours..."
     },
-    "export":{
-      "success": "Export réussi"
+    "export": {
+      "success": "✅ Logs exportés",
+      "error": {
+        "title": "Erreur d'export",
+        "message": "Impossible d'exporter : {0}"
+      }
     }
+  },
+  "folder": {
+    "status": {
+      "no_mp3": "Aucun fichier MP3 lisible dans ce dossier"
+    }
+  },
+  "summary": {
+    "title": "📊 Résumé :",
+    "sources": "  • Sources : {0}",
+    "processed": "  • Fichiers traités : {0}/{1}",
+    "updated": "  • Fichiers mis à jour : {0}",
+    "label": "  • Labels écrits :",
+    "catalog": "  • Numéros de catalogue :",
+    "genre": "  • Genres mis à jour :",
+    "not_found": "  • Fichiers non trouvés : {0}",
+    "errors": "  • Erreurs : {0}",
+    "duration": "⏱️ Durée : {0:.1f} s",
+    "singles": "  • « - Single » retiré : {0}"
   }
 }

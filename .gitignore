@@ -29,4 +29,9 @@ config/set_api_config.json
 
 # OS
 .DS_Store
-Thumbs.db" > .gitignore
+Thumbs.db
+
+# Réglages et cache AMTU
+config/settings.json
+config/cache.json
+config/*.bak

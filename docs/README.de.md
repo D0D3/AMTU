@@ -69,8 +69,7 @@ Zum Ändern der Sprache:
 
 - Python 3.7 oder höher
 - Die folgenden Python-Bibliotheken:
-  - tkinter
-  - tkinterdnd2
+  - pywebview
   - mutagen
   - spotipy
   - discogs-client

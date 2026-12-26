@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="toolbar" id="toolbar">
+  <button id="browse" data-t="gui.buttons.browse"></button>
+  <span class="grow"></span>
+  <span id="view" class="segmented">
+    <button data-view="sidebar" data-t="gui.view.sidebar"></button>
+    <button data-view="table" data-t="gui.view.table"></button>
+  </span>
+  <button id="genres" data-t="gui.buttons.edit_genres"></button>
+  <button id="settings" data-t="gui.buttons.settings"></button>
+  <select id="language" aria-label="Language"></select>
+  <button id="theme" class="icon" aria-label="Thème clair ou sombre"></button>
+</header>
+
+<div class="layout">
+  <aside id="side">
+    <h2 data-t="gui.layout.active_services"></h2>
+    <div id="side-services"></div>
+    <span class="grow"></span>
+    <div id="side-tools"></div>
+  </aside>
+  <div class="content">
+    <div id="corner"></div>
+    <div class="services" id="top-services">
+      <span id="pills"></span>
+      <button id="refresh" class="icon">↻</button>
+      <span class="grow"></span>
+      <label class="check" id="keep-label"><input type="checkbox" id="keep"><span data-t="gui.options.keep_existing"></span></label>
+    </div>
+    <main id="drop">
+      <div id="dropzone"><strong data-t="gui.dropzone.hint"></strong></div>
+      <div id="folder" class="folder"></div>
+      <div id="options"></div>
+      <div id="cards">
+        <div><b id="stat-updated">0</b><span data-t="gui.stats.updated"></span></div>
+        <div><b id="stat-missing">0</b><span data-t="gui.stats.missing"></span></div>
+        <div><b id="stat-errors">0</b><span data-t="gui.stats.errors"></span></div>
+      </div>
+      <div class="table-box">
+        <table>
+          <colgroup><col style="width:18%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:12%"><col style="width:18%"></colgroup>
+          <thead><tr>
+            <th data-t="gui.results.artist"></th><th data-t="gui.results.album"></th>
+            <th data-t="gui.results.label"></th><th data-t="gui.results.genre"></th>
+            <th data-t="gui.results.source"></th><th>Beatport · Spotify</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" class="empty" data-t="gui.dropzone.hint"></div>
+      </div>
+    </main>
+    <footer>
+      <div class="status"><span id="status"></span><span id="percent"></span></div>
+      <progress id="bar" max="100" value="0"></progress>
+      <div id="log" hidden></div>
+      <div class="log-buttons">
+        <button id="toggle-log"></button>
+        <button id="clear" data-t="gui.buttons.clear_log"></button>
+        <button id="export" data-t="gui.buttons.export_logs"></button>
+        <span class="run-buttons">
+          <button id="cancel" data-t="gui.buttons.cancel"></button>
+          <button id="start" class="primary" data-t="gui.buttons.start_processing"></button>
+        </span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<dialog id="prefs">
+  <h2 data-t="gui.settings.title"></h2>
+  <fieldset data-service="discogs">
+    <legend>Discogs</legend>
+    <label>Token<input type="password" data-key="token" autocomplete="off"></label>
+    <label>Consumer Key<input type="text" data-key="consumer_key" autocomplete="off"></label>
+    <label>Consumer Secret<input type="password" data-key="consumer_secret" autocomplete="off"></label>
+    <div class="test"><button class="run" data-t="gui.settings.test"></button><span role="status"></span></div>
+    <a data-url="https://www.discogs.com/settings/developers" data-t="gui.settings.links.discogs"></a>
+  </fieldset>
+  <fieldset data-service="musicbrainz">
+    <legend>MusicBrainz</legend>
+    <p data-t="gui.settings.musicbrainz_note"></p>
+    <div class="test"><button class="run" data-t="gui.settings.test"></button><span role="status"></span></div>
+    <a data-url="https://musicbrainz.org/register" data-t="gui.settings.links.musicbrainz"></a>
+  </fieldset>
+  <fieldset data-service="itunes">
+    <legend>iTunes Search</legend>
+    <div class="test"><button class="run" data-t="gui.settings.test"></button><span role="status"></span></div>
+  </fieldset>
+  <div id="prefs-message" role="status"></div>
+  <div class="editor-buttons">
+    <button id="prefs-load" data-t="gui.buttons.load_keys"></button>
+    <span class="grow"></span>
+    <button id="prefs-close" data-t="gui.buttons.cancel"></button>
+    <button id="prefs-save" class="primary" data-t="gui.genre_editor.buttons.save"></button>
+  </div>
+</dialog>
+
+<dialog id="editor">
+  <h2 data-t="gui.genre_editor.title"></h2>
+  <div class="segmented" id="tabs">
+    <button data-tab="genres" data-t="gui.genre_editor.tabs.genres"></button>
+    <button data-tab="labels" data-t="gui.genre_editor.tabs.labels"></button>
+    <button data-tab="artists" data-t="gui.genre_editor.tabs.artists"></button>
+  </div>
+  <div class="rule head"><span id="head-source"></span><span id="head-mapped"></span><span></span></div>
+  <div id="rules"></div>
+  <div id="editor-message" role="status"></div>
+  <div class="editor-buttons">
+    <button id="rule-add" data-t="gui.genre_editor.buttons.add"></button>
+    <span class="grow"></span>
+    <button id="editor-close" data-t="gui.genre_editor.buttons.close"></button>
+    <button id="editor-save" class="primary" data-t="gui.genre_editor.buttons.save"></button>
+  </div>
+</dialog>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

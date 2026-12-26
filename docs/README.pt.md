@@ -54,8 +54,7 @@ Para mudar o idioma:
 
 - Python 3.7 ou superior
 - As seguintes bibliotecas Python:
-  - tkinter
-  - tkinterdnd2
+  - pywebview
   - mutagen
   - spotipy
   - discogs-client
