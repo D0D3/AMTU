@@ -115,10 +115,12 @@ async function applyLanguage(code) {
   texts = await pywebview.api.get_texts();
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = texts[el.dataset.t]; });
   document.title = texts['gui.app_title'];
-  // bouton réduit au symbole : le libellé reste en info-bulle et pour VoiceOver
+  // boutons à icône : le libellé reste en info-bulle et pour VoiceOver
+  const name = (el, label) => { el.title = label; el.setAttribute('aria-label', label); };
+  document.querySelectorAll('[data-label]').forEach((el) => name(el, texts[el.dataset.label]));
   const refreshLabel = texts['gui.buttons.refresh'].replace('↻', '').trim();
-  $('refresh').title = refreshLabel;
-  $('refresh').setAttribute('aria-label', refreshLabel);
+  name($('refresh'), refreshLabel);
+  $('refresh').querySelector('span').textContent = refreshLabel;   // visible en barre latérale
   document.documentElement.lang = code;
   $('language').value = code;
   run = -1;                  // les lignes du tableau sont redessinées
