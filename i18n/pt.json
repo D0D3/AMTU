@@ -27,7 +27,8 @@
         "delete": "Eliminar",
         "edit": "Editar",
         "save": "Guardar",
-        "close": "Fechar"
+        "close": "Fechar",
+        "expand": "Aumentar ou reduzir a janela"
       },
       "columns": {
         "source_genre": "Género Origem",
@@ -78,7 +79,9 @@
         "musicbrainz": "Criar uma conta MusicBrainz"
       },
       "musicbrainz_note": "As pesquisas no MusicBrainz não precisam de chave.",
-      "busy": "⚠️ Aguarde o fim da operação em curso"
+      "busy": "⚠️ Aguarde o fim da operação em curso",
+      "contact": "Contacto",
+      "contact_help": "O seu e-mail ou o endereço do seu site. O MusicBrainz pede-o para o poder contactar; é enviado em cada pesquisa como «AMTU ( contacto )». Fica nas suas definições neste computador."
     },
     "options": {
       "keep_existing": "Não alterar campos já preenchidos"
@@ -110,7 +113,24 @@
       "save": "Guardar alterações",
       "discard": "Descartar",
       "required": "O artista e o álbum não podem estar vazios",
-      "saved": "💾 {0}: {1} ficheiro(s) guardado(s)"
+      "saved": "💾 {0}: {1} ficheiro(s) guardado(s)",
+      "title": "Título",
+      "status": "Estado",
+      "nocatalog": "Sem catálogo",
+      "source_used": "Retirado desta ficha:",
+      "source_checked": "Ficha encontrada, nenhum dado retirado",
+      "alternative": "Alternativas",
+      "verified": "Verificado",
+      "verified_count": "verificados",
+      "group": "Agrupar por álbum",
+      "tracks": "faixas",
+      "single": "Single",
+      "mixed_catalog": "Catálogos diferentes",
+      "partial_catalog": "Catálogo em falta em algumas faixas",
+      "track": "N.º",
+      "of": "de",
+      "editions": "Edições diferentes (faixas)",
+      "busy": "A pesquisar"
     },
     "stats": {
       "updated": "atualizados",
@@ -135,11 +155,11 @@
         },
         "tags": {
           "title": "O que é alterado",
-          "text": "Editora (campo Compositor), número de catálogo (Agrupamento), género e artista do álbum. «- Single» é retirado do nome do álbum. Ao manter os campos preenchidos, só os vazios são completados, mas as suas regras de géneros continuam a ter prioridade."
+          "text": "Editora (campo Compositor), número de catálogo (Agrupamento), género e artista do álbum. O número de catálogo só é escrito se vier da mesma edição (um single tem o seu). «- Single» só é retirado quando o catálogo é conhecido: se continuar lá, procure-o você mesmo. Ao manter os campos preenchidos, só os vazios são completados, mas as suas regras de géneros continuam a ter prioridade."
         },
         "results": {
           "title": "Resultados",
-          "text": "A vista de tabela lista os álbuns com a sua fonte. Os links Beatport e Spotify abrem uma pesquisa para verificar ou completar à mão. A vista com barra lateral mostra os contadores. Clique no título de uma coluna para ordenar. Faça duplo clique numa célula para a alterar e depois em «Guardar alterações»: o valor é escrito em todos os ficheiros do álbum."
+          "text": "A tabela lista cada faixa assim que escolhe a pasta. Após o processamento: ✓ se o número de catálogo for conhecido, ✗ caso contrário (links da coluna Alternativas). Clique numa coluna para ordenar. Duplo clique numa célula para a alterar e «Guardar alterações»: só esse ficheiro é alterado. A coluna Fonte abre a ficha utilizada; passe o cursor sobre o ícone para ver os dados retirados. Assinale «Verificado» depois de conferir uma linha: o processamento deixa de a alterar. A lista é conservada entre aberturas; «Nova sessão» limpa-a sem tocar nos ficheiros. Pode editar durante o processamento. A coluna N.º vem das etiquetas: totais diferentes no mesmo álbum indicam uma edição deluxe. Um círculo a rodar indica as faixas em pesquisa. Um clique na coluna de estado coloca primeiro as faixas em curso, outro coloca-as no fim; o menu acima da tabela mostra um só estado."
         },
         "genres": {
           "title": "Regras de géneros",
@@ -147,9 +167,23 @@
         },
         "log": {
           "title": "Registo e cache",
-          "text": "A exportação escreve o registo na pasta logs do AMTU. Os resultados são guardados durante 90 dias (3 dias para os «não encontrados»): elimine config/cache.json para pesquisar tudo de novo."
+          "text": "A exportação escreve o registo na pasta logs do AMTU. Os resultados são guardados durante 90 dias (3 dias para os «não encontrados»): elimine config/cache.json na pasta ~/Library/Application Support/AMTU para pesquisar tudo de novo."
         }
       }
+    },
+    "session": {
+      "found": "Sessão anterior:",
+      "resume": "Retomar",
+      "new": "Nova sessão",
+      "confirm": "Confirmar: limpar a lista?"
+    },
+    "filter": {
+      "all": "Todas as faixas",
+      "busy": "Em curso",
+      "todo": "Por completar",
+      "waiting": "Em espera",
+      "done": "Completas",
+      "unverified": "Não verificadas"
     }
   },
   "api": {
@@ -209,7 +243,9 @@
     "service": {
       "stopped": "⚠️ {0} parado neste processamento: {1}",
       "error": "⚠️ Erro {0}: {1}",
-      "busy": "⏳ {0} sobrecarregado (503)"
+      "busy": "⏳ {0} sobrecarregado (503)",
+      "batch": "📦 {0}: {1} edições pedidas de uma vez, {2} encontradas",
+      "waiting": "⏳ {0} sobrecarregado: nova tentativa em {1} s"
     },
     "genres": {
       "loaded": "✅ Configuração de géneros carregada",

@@ -27,7 +27,8 @@
         "delete": "Delete",
         "edit": "Edit",
         "save": "Save",
-        "close": "Close"
+        "close": "Close",
+        "expand": "Enlarge or shrink the window"
       },
       "columns": {
         "source_genre": "Source Genre",
@@ -78,7 +79,9 @@
         "musicbrainz": "Create a MusicBrainz account"
       },
       "musicbrainz_note": "No key is needed for MusicBrainz searches.",
-      "busy": "⚠️ Wait for the current operation to finish"
+      "busy": "⚠️ Wait for the current operation to finish",
+      "contact": "Contact",
+      "contact_help": "Your email or website address. MusicBrainz asks for it so they can reach you; it is sent with every search, as \"AMTU ( contact )\". It is kept in your settings on this computer."
     },
     "options": {
       "keep_existing": "Do not change fields already filled"
@@ -110,7 +113,24 @@
       "save": "Save changes",
       "discard": "Discard",
       "required": "Artist and album cannot be empty",
-      "saved": "💾 {0}: {1} file(s) saved"
+      "saved": "💾 {0}: {1} file(s) saved",
+      "title": "Title",
+      "status": "Status",
+      "nocatalog": "No catalog",
+      "source_used": "Taken from this page:",
+      "source_checked": "Page found, no data taken",
+      "alternative": "Alternatives",
+      "verified": "Verified",
+      "verified_count": "verified",
+      "group": "Group by album",
+      "tracks": "tracks",
+      "single": "Single",
+      "mixed_catalog": "Different catalog numbers",
+      "partial_catalog": "Catalog number missing on some tracks",
+      "track": "No.",
+      "of": "of",
+      "editions": "Different editions (tracks)",
+      "busy": "Searching"
     },
     "stats": {
       "updated": "updated",
@@ -135,11 +155,11 @@
         },
         "tags": {
           "title": "What gets changed",
-          "text": "Label (Composer field), catalog number (Grouping), genre and album artist. \"- Single\" is removed from the album name. With the option to keep filled fields, only empty fields are completed, but your genre rules still take priority."
+          "text": "Label (Composer field), catalog number (Grouping), genre and album artist. The catalog number is written only when it comes from the same release (a single has its own, different from the album). \"- Single\" is removed only once the catalog is known: if it is still there, look it up yourself. With the option to keep filled fields, only empty fields are completed, but your genre rules still take priority."
         },
         "results": {
           "title": "Results",
-          "text": "The table view lists albums with their source. The Beatport and Spotify links open a search so you can check or complete by hand. The sidebar view shows the counters. Click a column heading to sort. Double-click a cell to edit it, then \"Save changes\": the value is written to every file of the album."
+          "text": "The table lists every track as soon as you pick the folder. After processing: ✓ if the catalog number is known, ✗ otherwise (use the links in the Alternatives column). Click a column heading to sort. Double-click a cell to edit it, then \"Save changes\": only that file is changed. The Source column opens the page used; hover over the icon to see which data was taken. Tick “Verified” once a row is checked: processing no longer changes it. The list is kept between launches; “New session” clears it without touching your files. You can edit while processing runs. The No. column comes from the tags: different totals within one album point to a deluxe edition. A spinning circle marks the tracks being searched. Click the status column to put tracks being searched first, click again to put them last; the menu above the table shows one status only."
         },
         "genres": {
           "title": "Genre rules",
@@ -147,9 +167,23 @@
         },
         "log": {
           "title": "Log and cache",
-          "text": "Exporting the logs writes them to the AMTU logs folder. Results are remembered for 90 days (3 days for \"not found\"): delete config/cache.json to search everything again."
+          "text": "Exporting the logs writes them to the AMTU logs folder. Results are remembered for 90 days (3 days for \"not found\"): delete config/cache.json in ~/Library/Application Support/AMTU to search everything again."
         }
       }
+    },
+    "session": {
+      "found": "Previous session:",
+      "resume": "Resume",
+      "new": "New session",
+      "confirm": "Confirm: clear the list?"
+    },
+    "filter": {
+      "all": "All tracks",
+      "busy": "Searching",
+      "todo": "To complete",
+      "waiting": "Waiting",
+      "done": "Complete",
+      "unverified": "Not verified"
     }
   },
   "api": {
@@ -209,7 +243,9 @@
     "service": {
       "stopped": "⚠️ {0} stopped for this run: {1}",
       "error": "⚠️ {0} error: {1}",
-      "busy": "⏳ {0} overloaded (503)"
+      "busy": "⏳ {0} overloaded (503)",
+      "batch": "📦 {0}: {1} releases requested at once, {2} found",
+      "waiting": "⏳ {0} is overloaded: retrying in {1} s"
     },
     "genres": {
       "loaded": "✅ Genre mappings loaded",

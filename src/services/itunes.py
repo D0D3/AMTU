@@ -54,6 +54,7 @@ class ITunesService:
             title, artist = row.get('collectionName', ''), row.get('artistName', '')
             results.append(TrackMetadata(
                 title=title, artist=artist, album=title, source=self.name,
+                url=row.get('collectionViewUrl', ''),
                 label=label_from_copyright(row.get('copyright', '')),
                 confidence=confidence(query.album, query.artist, title, artist)))
         return pick_best(results, query.album)

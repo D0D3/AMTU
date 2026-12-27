@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 DEFAULTS = {
     'services': {'musicbrainz': True, 'discogs': False, 'itunes': True},
     'discogs': {'token': '', 'consumer_key': '', 'consumer_secret': ''},
+    'musicbrainz': {'contact': ''},   # propre à chaque utilisateur, demandé par MusicBrainz
     'keep_existing': True,
     'view': 'table',
     'theme': '',          # '' = comme le système, 'light' ou 'dark'

@@ -9,7 +9,7 @@ O AMTU é uma ferramenta gráfica em Python que atualiza as etiquetas de ficheir
 ## 🌟 Funcionalidades principais
 
 - Editora (campo Compositor), número de catálogo (Agrupamento), género e artista do álbum
-- Retira o sufixo «- Single» dos nomes dos álbuns
+- Retira «- Single» só quando o número de catálogo é conhecido; tem de vir da mesma edição (single, EP ou álbum)
 - Opção para manter os campos já preenchidos; as suas regras de géneros continuam a ter prioridade
 - Pesquisa no MusicBrainz, Discogs e iTunes, agrupada por álbum/EP
 - Links de pesquisa no Beatport e Spotify para verificar ou completar à mão
@@ -22,7 +22,9 @@ Francês, inglês, italiano, espanhol, português e alemão. Escolha no topo da 
 
 ## 🔧 Requisitos
 
-- Python 3.12 (versão testada), em macOS
+> **Windows e Linux:** ainda não suportados. O instalador é apenas para macOS e a aplicação só foi testada em macOS.
+
+- Python 3.10+ (3.12), em macOS
 - As seguintes bibliotecas Python:
   - pywebview
   - mutagen
@@ -31,6 +33,29 @@ Francês, inglês, italiano, espanhol, português e alemão. Escolha no topo da 
   - requests
 
 ## 📦 Instalação e configuração das API
+
+### Instalar ou atualizar (macOS)
+
+1. Instale o Python 3.10 ou posterior ([python.org](https://www.python.org/downloads/), testado com 3.12).
+2. Na [última release](https://github.com/D0D3/AMTU/releases/latest), transfira `AMTU-vX.Y.Z.zip` e `AMTU-vX.Y.Z.zip.sha256` para a mesma pasta.
+3. Verifique o ficheiro no Terminal (a resposta deve terminar em `OK`):
+   ```bash
+   cd ~/Downloads
+   shasum -a 256 -c AMTU-vX.Y.Z.zip.sha256
+   ```
+   A soma deteta uma transferência danificada ou alterada. Para verificar também que foi criado por este repositório ([GitHub CLI](https://cli.github.com)):
+   ```bash
+   gh attestation verify AMTU-vX.Y.Z.zip --repo D0D3/AMTU
+   ```
+4. Descomprima e faça duplo clique em **Installer AMTU.command**. Da primeira vez, o macOS pode bloqueá-lo: **Definições do Sistema → Privacidade e segurança → Abrir mesmo assim**. As bibliotecas são transferidas e a `AMTU.app` é criada em `/Applications`.
+
+**Atualização:** os mesmos passos com a nova release. O programa é substituído; as definições, chaves, regras de géneros e cache são conservadas.
+
+**Os seus dados** estão em `~/Library/Application Support/AMTU/config` (no Finder: ⌘⇧G). Se usava o AMTU a partir de uma pasta clonada, abra-o uma vez: os ficheiros de `config/` são copiados para lá sem substituir nada.
+
+**Desinstalar:** elimine `/Applications/AMTU.app` e `~/Library/Application Support/AMTU` (dados incluídos).
+
+### A partir do código (desenvolvimento)
 
 1. Clone o repositório:
 ```bash
@@ -47,12 +72,12 @@ pip install -r requirements.txt
 
 3. API:
 
-- **MusicBrainz**: sem configuração (ativo por predefinição)
+- **MusicBrainz**: sem chave (ativo por predefinição). Indique um contacto (e-mail ou site) em **Definições API**: o MusicBrainz pede-o
 - **iTunes Search**: gratuito, sem chave; a editora vem da menção ℗ e é usada quando o MusicBrainz e o Discogs não encontram nada. O género nunca é usado.
 - **Discogs** [(criar um token)](https://www.discogs.com/settings/developers): crie uma conta, abra as definições de programador e gere um token pessoal.
 - **Beatport** e **Spotify**: as suas API não são usadas; são apenas propostos links de pesquisa.
 
-4. Introduza as chaves na aplicação em **Definições API** (inclui teste de ligação). São guardadas em `config/settings.json`, legível só por si. Os antigos `api_keys.json` e `set_api_config.json` são importados no primeiro arranque.
+4. Introduza as chaves na aplicação em **Definições API** (inclui teste de ligação). São guardadas em `~/Library/Application Support/AMTU/config/settings.json`, legível só por si. Os antigos `api_keys.json` e `set_api_config.json` são importados no primeiro arranque.
 
 ## 🚀 Utilização
 
@@ -70,9 +95,9 @@ python main.py
    - Deixe marcada a opção «Não alterar campos já preenchidos» para completar apenas os vazios
    - Clique em **Iniciar processamento** (em baixo à direita); «Mostrar registo» abre o registo
    - Os dois ícones alternam entre barra lateral e tabela; ☾ / ☀ muda o tema
-   - Clique no título de uma coluna para ordenar. Faça duplo clique numa célula para a alterar e depois em «Guardar alterações»: o valor é escrito em todos os ficheiros do álbum.
+   - A tabela lista cada faixa assim que escolhe a pasta. Após o processamento: ✓ se o número de catálogo for conhecido, ✗ caso contrário (links da coluna Alternativas). Clique numa coluna para ordenar. Duplo clique numa célula para a alterar e «Guardar alterações»: só esse ficheiro é alterado. A coluna Fonte abre a ficha utilizada; passe o cursor sobre o ícone para ver os dados retirados.
 
-As pesquisas são guardadas em `config/cache.json` (90 dias, 3 dias para os «não encontrados»). Elimine o ficheiro para pesquisar tudo de novo.
+As pesquisas são guardadas em `~/Library/Application Support/AMTU/config/cache.json` (90 dias, 3 dias para os «não encontrados»). Elimine o ficheiro para pesquisar tudo de novo.
 
 ### Ícone no macOS
 ```bash
@@ -84,7 +109,7 @@ Cria `AMTU.app` em `/Applications`: abra-a pelo Spotlight ou Launchpad e arraste
 
 - `error_log.csv`: erros
 - `not_found_log.csv`: ficheiros não encontrados
-- **Exportar registos** escreve um registo com data e hora na pasta `logs/`
+- **Exportar registos** escreve um registo com data e hora na pasta `~/Library/Application Support/AMTU/logs/`
 
 ## ⚙️ Regras de géneros
 
@@ -92,10 +117,12 @@ Clique em **Editar Géneros**, escolha o separador Géneros, Editoras ou Artista
 
 ## 📁 Ficheiros de configuração
 
-- `config/settings.json`: definições e chaves API
-- `config/cache.json`: cache de pesquisas
+`~/Library/Application Support/AMTU/config/` :
+
+- `settings.json`: definições e chaves API
+- `cache.json`: cache de pesquisas
 - `i18n/`: traduções
-- `config/genre_mappings.json`: regras de géneros
+- `genre_mappings.json`: regras de géneros
   ```json
   {
     "genres": { "dnb": "Drum & Bass", "jungle": "Drum & Bass" },
@@ -111,6 +138,12 @@ Clique em **Editar Géneros**, escolha o separador Géneros, Editoras ou Artista
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
+```
+
+### Publicar uma versão
+O envio de uma etiqueta `v…` executa os testes e publica a release (arquivo, soma SHA256, atestado de proveniência):
+```bash
+git tag v1.2.0 && git push origin v1.2.0
 ```
 
 ## 🤝 Contribuir

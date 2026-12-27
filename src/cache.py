@@ -29,9 +29,13 @@ class Cache:
         """Retourne la valeur, None pour « non trouvé », ou MISS."""
         with self._lock:
             entry = self._data.get(key)
-        if not entry:
+        value = entry and entry['value']
+        outdated = isinstance(value, dict) and 'source' in value and 'url' not in value  # sans lien
+        if not entry or outdated:
             return MISS
-        ttl = FOUND_TTL if entry['value'] is not None else NOT_FOUND_TTL
+        complete = value is not None and not (isinstance(value, dict)
+                                              and value.get('catalog_number', '') is None)
+        ttl = FOUND_TTL if complete else NOT_FOUND_TTL
         return entry['value'] if time.time() - entry['at'] < ttl else MISS
 
     def set(self, key: str, value) -> None:
