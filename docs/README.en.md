@@ -78,7 +78,7 @@ Search results are cached in `config/cache.json` (90 days, 3 days for "not found
 ```bash
 ./tools/installer_app.sh
 ```
-Creates `AMTU.app` in `~/Applications`: open it from Spotlight or Launchpad and drag it to the Dock. It stays linked to the project folder; run the script again if you move it.
+Creates `AMTU.app` in `/Applications`: open it from Spotlight or Launchpad and drag it to the Dock. It stays linked to the project folder; run the script again if you move it.
 
 ## 📝 Logs and reports
 
