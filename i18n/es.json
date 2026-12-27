@@ -28,7 +28,10 @@
         "edit": "Editar",
         "save": "Guardar",
         "close": "Cerrar",
-        "expand": "Ampliar o reducir la ventana"
+        "expand": "Ampliar o reducir la ventana",
+        "import": "Importar…",
+        "export_json": "Exportar JSON",
+        "export_xml": "Exportar XML"
       },
       "columns": {
         "source_genre": "Género Origen",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Reglas guardadas",
       "duplicate": "⚠️ «{0}» aparece dos veces",
-      "incomplete": "⚠️ Regla incompleta: «{0}»"
+      "incomplete": "⚠️ Regla incompleta: «{0}»",
+      "all_tabs": "Las tres pestañas:",
+      "exported": "✅ {0} reglas exportadas: {1}",
+      "imported": "✅ {0} añadidas, {1} reemplazadas. Pulse «Guardar» para conservarlas.",
+      "import_failed": "⚠️ No se pudo importar: {0}"
     },
     "buttons": {
       "browse": "Explorar",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "Las búsquedas en MusicBrainz no necesitan clave.",
       "busy": "⚠️ Espere a que termine la operación en curso",
       "contact": "Contacto",
-      "contact_help": "Su correo o la dirección de su sitio. MusicBrainz lo pide para poder contactarle; se envía con cada búsqueda como «AMTU ( contacto )». Se guarda en sus ajustes en este equipo."
+      "contact_help": "Su correo o la dirección de su sitio. MusicBrainz lo pide para poder contactarle; se envía con cada búsqueda como «AMTU ( contacto )». Se guarda en sus ajustes en este equipo.",
+      "show_secret": "Mostrar",
+      "hide_secret": "Ocultar"
     },
     "options": {
       "keep_existing": "No modificar los campos ya rellenados"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Reglas de géneros",
-          "text": "El editor de géneros asocia un género, un sello o un artista con el género que quiera. Pulse «Guardar» para conservar los cambios."
+          "text": "El editor de géneros asocia un género, un sello o un artista con el género que quiera. Pulse «Guardar» para conservar los cambios. «Exportar» escribe las reglas de las tres pestañas en JSON o XML; «Importar» las añade a las suyas (con el mismo origen, gana el archivo) sin borrar nada."
         },
         "log": {
           "title": "Registro y caché",

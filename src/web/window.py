@@ -31,6 +31,18 @@ def create(controller_options: dict = None):
             webview.FileDialog.OPEN, file_types=('JSON (*.json)',))
         return chosen[0] if chosen else None
 
+    def choose_mapping(save_as=None):
+        if save_as:
+            chosen = holder['window'].create_file_dialog(
+                webview.FileDialog.SAVE, save_filename=save_as)
+        else:
+            chosen = holder['window'].create_file_dialog(
+                webview.FileDialog.OPEN, file_types=('Mapping (*.json;*.xml)',))
+        if not chosen:
+            return None
+        # selon la plateforme : un chemin, ou une liste de chemins
+        return str(chosen[0] if isinstance(chosen, (tuple, list)) else chosen)
+
     def apply_theme(theme):
         """Accorde la barre de titre macOS avec la page."""
         if sys.platform == 'darwin' and theme and holder['window'].native:
@@ -47,7 +59,8 @@ def create(controller_options: dict = None):
     options.setdefault('work_file', WORK_FILE)
     controller = Controller(settings, I18N_DIR, choose_folder=choose_folder,
                             apply_theme=apply_theme,
-                            choose_file=choose_file, **options)
+                            choose_file=choose_file, choose_mapping=choose_mapping,
+                            **options)
     window = holder['window'] = webview.create_window(
         "AMTU - Apple Music Tag Updater MP3", html=page(), js_api=controller,
         width=1080, height=720, min_size=(900, 560))

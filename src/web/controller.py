@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from cache import Cache
+import mapping_io
 from config import GENRE_MAPPINGS_FILE
 from genre_manager import GenreManager
 from locale_manager import LocaleManager
@@ -50,11 +51,14 @@ TEXT_KEYS = (
     'gui.genre_editor.buttons.expand',
     'gui.genre_editor.buttons.save', 'gui.genre_editor.buttons.close',
     'gui.genre_editor.columns.source_genre', 'gui.genre_editor.columns.mapped_genre',
+    'gui.genre_editor.buttons.import', 'gui.genre_editor.buttons.export_json',
+    'gui.genre_editor.buttons.export_xml', 'gui.genre_editor.all_tabs',
     'gui.genre_editor.saved', 'gui.help.title', 'gui.help.close', 'gui.buttons.settings', 'gui.buttons.load_keys', 'gui.settings.title',
+    'gui.settings.show_secret', 'gui.settings.hide_secret',
     'gui.settings.test', 'gui.settings.testing', 'gui.settings.ok', 'gui.settings.links.discogs',
     'gui.settings.links.musicbrainz', 'gui.settings.musicbrainz_note', 'gui.settings.contact',
     'gui.settings.contact_help')
-SECTIONS = ('genres', 'labels', 'artists')
+SECTIONS = mapping_io.SECTIONS
 HELP_SECTIONS = ('folder', 'services', 'run', 'tags', 'results', 'genres', 'log')
 # ce qui identifie le contenu d'un fichier : s'il change ailleurs, la ligne est à revoir
 SIGNATURE = ('artist', 'title', 'album', 'label', 'catalog', 'genre')
@@ -64,13 +68,16 @@ KEPT = (*SIGNATURE, 'status', 'sources', 'verified', 'manual', 'single')
 class Controller:
     def __init__(self, settings, locales_dir: Path, cache_file: Path, logs_dir: Path,
                  builder=build_service, choose_folder=None, apply_theme=None,
-                 genres_file: Path = GENRE_MAPPINGS_FILE, choose_file=None, work_file=None):
+                 genres_file: Path = GENRE_MAPPINGS_FILE, choose_file=None, work_file=None,
+                 choose_mapping=None):
         self._work = WorkTable(work_file)
         self._resume = self._work.session()      # proposé à l'ouverture
         if self._resume and not os.path.isdir(self._resume['directory']):
             self._resume = None
         self._files = threading.RLock()          # fichiers et lignes du tableau
         self._choose_file = choose_file or (lambda: None)
+        # sans argument : fichier à ouvrir ; avec un nom : où enregistrer
+        self._choose_mapping = choose_mapping or (lambda save_as=None: None)
         self._genres_file = Path(genres_file)
         self._settings = settings
         self._locale = LocaleManager(str(locales_dir))
@@ -279,28 +286,72 @@ class Controller:
         except (OSError, ValueError, AttributeError) as error:
             return {'error': str(error)}
 
+    def _clean_rules(self, rules) -> dict:
+        """{section: {source: genre}}, ou ValueError avec le message à afficher."""
+        clean = {}
+        for section in SECTIONS:
+            mapping = clean[section] = {}
+            for source, mapped in rules[section]:
+                source, mapped = str(source).strip().lower(), str(mapped).strip()
+                if not source and not mapped:
+                    continue
+                if not source or not mapped:
+                    raise ValueError(self._t('gui.genre_editor.incomplete', source or mapped))
+                if source in mapping:
+                    raise ValueError(self._t('gui.genre_editor.duplicate', source))
+                mapping[source] = mapped
+        return clean
+
     def save_genres(self, rules):
         """Enregistre les trois tableaux. Retourne un message d'erreur, ou ''."""
         try:
             data = self._read_genres()      # un fichier illisible n'est pas écrasé
-            for section in SECTIONS:
-                mapping = {}
-                for source, mapped in rules[section]:
-                    source, mapped = str(source).strip().lower(), str(mapped).strip()
-                    if not source and not mapped:
-                        continue
-                    if not source or not mapped:
-                        return self._t('gui.genre_editor.incomplete', source or mapped)
-                    if source in mapping:
-                        return self._t('gui.genre_editor.duplicate', source)
-                    mapping[source] = mapped
-                data[section] = mapping
+            data.update(self._clean_rules(rules))
             temporary = self._genres_file.with_suffix('.tmp')
             temporary.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
             os.replace(temporary, self._genres_file)
             return ''
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             return str(error)
+
+    def export_genres(self, rules, fmt):
+        """Écrit les trois tableaux affichés dans un fichier. Retourne le message à afficher."""
+        if fmt not in mapping_io.FORMATS:
+            return fmt
+        try:
+            clean = self._clean_rules(rules)
+            path = self._choose_mapping(f'amtu-mapping.{fmt}')
+            if not path:
+                return ''
+            Path(path).write_text(mapping_io.dumps(clean, fmt), encoding='utf-8')
+            return self._t('gui.genre_editor.exported', sum(map(len, clean.values())), path)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            return str(error)
+
+    def import_genres(self, rules):
+        """Ajoute les règles d'un fichier à celles affichées, sans rien enregistrer.
+
+        À source identique, le fichier l'emporte. Aucune règle n'est supprimée.
+        """
+        path = self._choose_mapping()
+        if not path:
+            return {}
+        try:
+            imported = self._clean_rules(mapping_io.loads(Path(path).read_bytes()))
+        except (OSError, ValueError) as error:
+            return {'error': self._t('gui.genre_editor.import_failed', error)}
+        merged, added, replaced = {}, 0, 0
+        for section in SECTIONS:
+            rows = merged[section] = [list(rule) for rule in rules[section]]
+            known = {str(rule[0]).strip().lower(): rule for rule in rows}
+            for source, mapped in imported[section].items():
+                if source not in known:
+                    rows.append([source, mapped])
+                    added += 1
+                elif str(known[source][1]).strip() != mapped:
+                    known[source][1] = mapped
+                    replaced += 1
+        return {'rules': merged, 'message': self._t('gui.genre_editor.imported', added, replaced)}
 
     def set_theme(self, theme):
         if theme in ('light', 'dark'):

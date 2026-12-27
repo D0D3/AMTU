@@ -28,7 +28,10 @@
         "edit": "Éditer",
         "save": "Sauvegarder",
         "close": "Fermer",
-        "expand": "Agrandir ou réduire la fenêtre"
+        "expand": "Agrandir ou réduire la fenêtre",
+        "import": "Importer…",
+        "export_json": "Exporter JSON",
+        "export_xml": "Exporter XML"
       },
       "columns": {
         "source_genre": "Genre Source",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Règles enregistrées",
       "duplicate": "⚠️ « {0} » apparaît deux fois",
-      "incomplete": "⚠️ Règle incomplète : « {0} »"
+      "incomplete": "⚠️ Règle incomplète : « {0} »",
+      "all_tabs": "Les trois onglets :",
+      "exported": "✅ {0} règles exportées : {1}",
+      "imported": "✅ {0} ajoutées, {1} remplacées. Cliquez sur « Sauvegarder » pour les garder.",
+      "import_failed": "⚠️ Import impossible : {0}"
     },
     "buttons": {
       "browse": "Parcourir",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "Aucune clé n'est nécessaire pour les recherches MusicBrainz.",
       "busy": "⚠️ Attendez la fin de l’opération en cours",
       "contact": "Contact",
-      "contact_help": "Votre e-mail ou l’adresse de votre site. MusicBrainz le demande pour pouvoir vous joindre ; il est envoyé avec chaque recherche, sous la forme « AMTU ( contact ) ». Il reste sur cet ordinateur dans vos réglages."
+      "contact_help": "Votre e-mail ou l’adresse de votre site. MusicBrainz le demande pour pouvoir vous joindre ; il est envoyé avec chaque recherche, sous la forme « AMTU ( contact ) ». Il reste sur cet ordinateur dans vos réglages.",
+      "show_secret": "Afficher",
+      "hide_secret": "Masquer"
     },
     "options": {
       "keep_existing": "Ne pas modifier les champs déjà remplis"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Règles de genres",
-          "text": "« Éditer les genres » associe un genre, un label ou un artiste au genre que vous voulez. Cliquez sur « Sauvegarder » pour garder vos changements."
+          "text": "« Éditer les genres » associe un genre, un label ou un artiste au genre que vous voulez. Cliquez sur « Sauvegarder » pour garder vos changements. « Exporter » écrit les règles des trois onglets en JSON ou XML ; « Importer » les ajoute aux vôtres (à source identique, le fichier l’emporte), sans rien supprimer."
         },
         "log": {
           "title": "Journal et cache",

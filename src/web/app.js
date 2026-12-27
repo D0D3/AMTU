@@ -428,7 +428,8 @@ async function openEditor() {
   const data = await pywebview.api.get_genres();
   rules = data.rules || { genres: [], labels: [], artists: [] };
   $('editor-message').textContent = data.error || '';
-  $('editor-save').disabled = Boolean(data.error);
+  for (const id of ['editor-save', 'rule-import', 'rule-export-json', 'rule-export-xml'])
+    $(id).disabled = Boolean(data.error);
   showTab('genres');
   $('editor').showModal();
 }
@@ -446,6 +447,15 @@ function setupEditor() {
     countRules();
     $('rules').lastChild.querySelector('input').focus();     // fait défiler jusqu'à la nouvelle ligne
   };
+  $('rule-import').onclick = async () => {
+    const result = await pywebview.api.import_genres(rules);
+    if (result.rules) { rules = result.rules; showTab(tab); }
+    $('editor-message').textContent = result.error || result.message || '';
+  };
+  for (const format of ['json', 'xml'])
+    $('rule-export-' + format).onclick = async () => {
+      $('editor-message').textContent = await pywebview.api.export_genres(rules, format);
+    };
   $('editor-save').onclick = async () => {
     const error = await pywebview.api.save_genres(rules);
     $('editor-message').textContent = error || texts['gui.genre_editor.saved'];
@@ -478,8 +488,30 @@ const fillDiscogs = (keys) => discogsInputs().forEach((input) => {
   if (input.dataset.key in keys) input.value = keys[input.dataset.key];
 });
 
+// œil des champs secrets : masqués par défaut, et de nouveau à chaque ouverture
+function showSecret(button, visible) {
+  button.previousElementSibling.type = visible ? 'text' : 'password';
+  button.setAttribute('aria-pressed', visible);
+  button.title = texts[visible ? 'gui.settings.hide_secret' : 'gui.settings.show_secret'];
+  button.setAttribute('aria-label', button.title);
+}
+
+function addEye(input) {
+  const box = document.createElement('span');
+  box.className = 'secret';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'eye';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 20 20 4"/></svg>';
+  input.replaceWith(box);
+  box.append(input, button);
+  button.onclick = () => showSecret(button, input.type === 'password');
+}
+
 function setupSettings() {
+  document.querySelectorAll('#prefs input[type="password"]').forEach(addEye);
   $('settings').onclick = async () => {
+    document.querySelectorAll('#prefs .eye').forEach((button) => showSecret(button, false));
     const saved = await pywebview.api.get_settings();
     fillDiscogs(saved.discogs);
     $('mb-contact').value = saved.musicbrainz.contact;

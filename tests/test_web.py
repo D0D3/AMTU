@@ -96,6 +96,35 @@ def test_genre_rules_editing(tmp_path):
     assert rules_file.read_text(encoding='utf-8') == '{cassé'
 
 
+def test_genre_rules_export_and_import(tmp_path):
+    app = controller(tmp_path)
+    rules = {'genres': [['DnB', 'Drum & Bass']], 'labels': [['a "b" <c>', 'Électro']],
+             'artists': [['', '']]}
+    for fmt in ('json', 'xml'):
+        target = tmp_path / f'export.{fmt}'
+        app._choose_mapping = lambda save_as=None: str(target)
+        assert str(target) in app.export_genres(rules, fmt)
+        result = app.import_genres({'genres': [['dnb', 'Autre']], 'labels': [],
+                                    'artists': [['gardé', 'House']]})
+        assert result['rules'] == {'genres': [['dnb', 'Drum & Bass']],
+                                   'labels': [['a "b" <c>', 'Électro']],
+                                   'artists': [['gardé', 'House']]}
+        assert result['message'].startswith('✅ 1 ')
+
+
+def test_genre_import_refuses_other_files(tmp_path):
+    app = controller(tmp_path)
+    source = tmp_path / 'x'
+    app._choose_mapping = lambda save_as=None: str(source)
+    empty = {'genres': [], 'labels': [], 'artists': []}
+    for content in ('{cassé', '[]', '{"discogs": {}}', '{"genres": {"a": 1}}', '<a/>', '<mappings>',
+                    '{"genres": {"a": "x", "A": "y"}}', '{"labels": {"a": ""}}'):
+        source.write_text(content, encoding='utf-8')
+        assert 'error' in app.import_genres(empty), content
+    app._choose_mapping = lambda save_as=None: None          # fenêtre annulée
+    assert app.import_genres(empty) == {} and app.export_genres(empty, 'json') == ''
+
+
 def test_settings_and_language(tmp_path):
     app = controller(tmp_path)
     assert app.test_service('discogs', {'token': ' abc '}) == ''
