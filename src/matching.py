@@ -65,3 +65,36 @@ def confidence(title: str, artist: str, result_title: str, result_artist: str) -
     if artist_ratio < 0.5 or (title_ratio < 0.6 and not contained):
         score = min(score, THRESHOLD - 1)
     return score
+
+
+def same_label(a: str, b: str) -> bool:
+    """« Hospital » et « Hospital Records » désignent le même label."""
+    a, b = normalize(a or ''), normalize(b or '')
+    return bool(a and b) and (a in b or b in a)
+
+
+_FEAT = re.compile(r'[\(\[]\s*(?:feat|ft)\b[^\)\]]*[\)\]]', re.IGNORECASE)
+_EP = re.compile(r'(?:-\s*ep|\(ep\)|\sep)\s*$', re.IGNORECASE)
+
+
+def release_kind(album: str, title: str = '', tracks: int = 0) -> str:
+    """« single », « ep » ou « » (album ou inconnu), d'après les tags du fichier."""
+    if _SINGLE.search(album or ''):
+        return 'single'
+    if _EP.search(album or ''):
+        return 'ep'
+    # un seul morceau portant le nom de la sortie : « - Single » a déjà été retiré
+    if tracks == 1 and title and normalize(_FEAT.sub('', album)) == normalize(_FEAT.sub('', title)):
+        return 'single'
+    return ''
+
+
+def _release_name(text: str) -> str:
+    name = normalize(strip_release_suffix(_FEAT.sub('', text or '')))
+    return name[:-3] if name.endswith(' ep') else name
+
+
+def same_release(found_title: str, found_kind: str, title: str, kind: str) -> bool:
+    """Le numéro de catalogue appartient à une sortie précise : même titre, type compatible."""
+    refused = {'single': ('album', 'ep'), 'ep': ('single', 'album'), '': ('single',)}[kind]
+    return found_kind not in refused and ratio(_release_name(found_title), _release_name(title)) >= 0.9

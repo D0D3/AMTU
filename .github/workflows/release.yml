@@ -1,0 +1,25 @@
+# Une étiquette « v... » poussée sur GitHub publie la release correspondante.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write        # créer la release
+  id-token: write        # signer l'attestation de provenance
+  attestations: write
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt && python -m pytest -q
+      - run: sh tools/faire_release.sh "$GITHUB_REF_NAME"
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.zip
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

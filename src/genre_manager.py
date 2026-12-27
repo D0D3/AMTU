@@ -127,7 +127,7 @@ class GenreManager:
             genre_lower = metadata.genre.lower()
             detected_genre = self.genre_mapping.get(genre_lower, metadata.genre)
 
-        return detected_genre or 'Electronic'  # Genre par défaut si rien n'est détecté
+        return detected_genre or ''   # rien de connu : on n'invente pas de genre
 
 # Format exemple pour le fichier de configuration JSON des genres
 example_genre_config = {

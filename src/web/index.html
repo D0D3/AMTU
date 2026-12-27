@@ -39,6 +39,18 @@
       <div id="dropzone"><strong data-t="gui.dropzone.hint"></strong></div>
       <div id="folder" class="folder"></div>
       <div id="options"></div>
+      <div id="session" hidden>
+        <span id="session-text"></span>
+        <span class="grow"></span>
+        <button id="resume" class="primary" data-t="gui.session.resume"></button>
+      </div>
+      <div id="table-tools">
+        <label class="check"><input type="checkbox" id="grouped" checked><span data-t="gui.results.group"></span></label>
+        <span id="verified-count"></span>
+        <select id="filter"><option value="all"></option><option value="busy"></option><option value="todo"></option><option value="waiting"></option><option value="done"></option><option value="unverified"></option></select>
+        <span class="grow"></span>
+        <button id="new-session" data-t="gui.session.new"></button>
+      </div>
       <div id="cards">
         <div><b id="stat-updated">0</b><span data-t="gui.stats.updated"></span></div>
         <div><b id="stat-missing">0</b><span data-t="gui.stats.missing"></span></div>
@@ -46,15 +58,19 @@
       </div>
       <div class="table-box">
         <table>
-          <colgroup><col style="width:15%"><col style="width:19%"><col style="width:16%"><col style="width:11%"><col style="width:13%"><col style="width:11%"><col style="width:150px"></colgroup>
+          <colgroup><col style="width:36px"><col style="width:38px"><col style="width:11%"><col style="width:66px"><col style="width:13%"><col style="width:14%"><col style="width:9%"><col style="width:10%"><col style="width:8%"><col style="width:8%"><col style="width:148px"></colgroup>
           <thead><tr>
+            <th data-sort="verified" tabindex="0" data-label="gui.results.verified"></th>
+            <th data-sort="mark" tabindex="0" data-label="gui.results.status"></th>
             <th data-sort="artist" tabindex="0"><span data-t="gui.results.artist"></span></th>
+            <th data-sort="track" tabindex="0"><span data-t="gui.results.track"></span></th>
+            <th data-sort="title" tabindex="0"><span data-t="gui.results.title"></span></th>
             <th data-sort="album" tabindex="0"><span data-t="gui.results.album"></span></th>
             <th data-sort="label" tabindex="0"><span data-t="gui.results.label"></span></th>
             <th data-sort="catalog" tabindex="0"><span data-t="gui.results.catalog"></span></th>
             <th data-sort="genre" tabindex="0"><span data-t="gui.results.genre"></span></th>
             <th data-sort="source" tabindex="0"><span data-t="gui.results.source"></span></th>
-            <th>Beatport · Spotify</th>
+            <th data-t="gui.results.alternative"></th>
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>
@@ -102,6 +118,8 @@
   <fieldset data-service="musicbrainz">
     <legend>MusicBrainz</legend>
     <p data-t="gui.settings.musicbrainz_note"></p>
+    <label><span data-t="gui.settings.contact"></span><input type="text" id="mb-contact" autocomplete="off"></label>
+    <p data-t="gui.settings.contact_help"></p>
     <div class="test"><button class="run" data-t="gui.settings.test"></button><span role="status"></span></div>
     <a data-url="https://musicbrainz.org/register" data-t="gui.settings.links.musicbrainz"></a>
   </fieldset>
@@ -119,19 +137,24 @@
 </dialog>
 
 <dialog id="editor">
-  <h2 data-t="gui.genre_editor.title"></h2>
+  <div class="editor-title">
+    <h2 data-t="gui.genre_editor.title"></h2>
+    <span class="grow"></span>
+    <span id="rule-count"></span>
+    <button id="editor-expand" class="icon" data-label="gui.genre_editor.buttons.expand" aria-pressed="false">⤢</button>
+  </div>
   <div class="segmented" id="tabs">
     <button data-tab="genres" data-t="gui.genre_editor.tabs.genres"></button>
     <button data-tab="labels" data-t="gui.genre_editor.tabs.labels"></button>
     <button data-tab="artists" data-t="gui.genre_editor.tabs.artists"></button>
   </div>
-  <div class="rule head"><span id="head-source"></span><span id="head-mapped"></span><span></span></div>
+  <div class="rule head"><span></span><span id="head-source"></span><span></span><span id="head-mapped"></span><span></span></div>
   <div id="rules"></div>
   <div id="editor-message" role="status"></div>
   <div class="editor-buttons">
     <button id="rule-add" data-t="gui.genre_editor.buttons.add"></button>
     <span class="grow"></span>
-    <button id="editor-close" data-t="gui.genre_editor.buttons.close"></button>
+    <button id="editor-close" autofocus data-t="gui.genre_editor.buttons.close"></button>
     <button id="editor-save" class="primary" data-t="gui.genre_editor.buttons.save"></button>
   </div>
 </dialog>

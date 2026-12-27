@@ -11,11 +11,12 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 def main():
     logging.basicConfig(level=logging.INFO,
                         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from config import CONFIG_DIR, LOGS_DIR
+    from config import CONFIG_DIR, LOGS_DIR, OLD_CONFIG_DIR
+    from userdata import prepare
     from web.window import run
 
-    for directory in (CONFIG_DIR, LOGS_DIR):
-        directory.mkdir(exist_ok=True)
+    prepare(CONFIG_DIR, OLD_CONFIG_DIR)
+    LOGS_DIR.mkdir(exist_ok=True)
     run()
 
 

@@ -27,7 +27,8 @@
         "delete": "Supprimer",
         "edit": "Éditer",
         "save": "Sauvegarder",
-        "close": "Fermer"
+        "close": "Fermer",
+        "expand": "Agrandir ou réduire la fenêtre"
       },
       "columns": {
         "source_genre": "Genre Source",
@@ -78,7 +79,9 @@
         "musicbrainz": "Créer un compte MusicBrainz"
       },
       "musicbrainz_note": "Aucune clé n'est nécessaire pour les recherches MusicBrainz.",
-      "busy": "⚠️ Attendez la fin de l’opération en cours"
+      "busy": "⚠️ Attendez la fin de l’opération en cours",
+      "contact": "Contact",
+      "contact_help": "Votre e-mail ou l’adresse de votre site. MusicBrainz le demande pour pouvoir vous joindre ; il est envoyé avec chaque recherche, sous la forme « AMTU ( contact ) ». Il reste sur cet ordinateur dans vos réglages."
     },
     "options": {
       "keep_existing": "Ne pas modifier les champs déjà remplis"
@@ -110,7 +113,24 @@
       "save": "Enregistrer",
       "discard": "Abandonner",
       "required": "L’artiste et l’album ne peuvent pas être vides",
-      "saved": "💾 {0} : {1} fichier(s) enregistré(s)"
+      "saved": "💾 {0} : {1} fichier(s) enregistré(s)",
+      "title": "Titre",
+      "status": "État",
+      "nocatalog": "Sans catalogue",
+      "source_used": "Repris de cette fiche :",
+      "source_checked": "Fiche trouvée, aucune donnée reprise",
+      "alternative": "Alternative",
+      "verified": "Vérifié",
+      "verified_count": "vérifiés",
+      "group": "Regrouper par album",
+      "tracks": "titres",
+      "single": "Single",
+      "mixed_catalog": "Catalogues différents",
+      "partial_catalog": "Catalogue manquant sur certains titres",
+      "track": "N°",
+      "of": "sur",
+      "editions": "Éditions différentes (pistes)",
+      "busy": "Recherche en cours"
     },
     "stats": {
       "updated": "mis à jour",
@@ -135,11 +155,11 @@
         },
         "tags": {
           "title": "Ce qui est modifié",
-          "text": "Label (champ Compositeur), numéro de catalogue (Regroupement), genre et artiste de l’album. « - Single » est retiré du nom d’album. Avec « Ne pas modifier les champs déjà remplis », seuls les champs vides sont complétés, mais vos règles de genres restent prioritaires."
+          "text": "Label (champ Compositeur), numéro de catalogue (Regroupement), genre et artiste de l’album. Le numéro de catalogue n’est écrit que s’il vient de la même sortie (un single a le sien, différent de celui de l’album). « - Single » n’est retiré que lorsque le catalogue est connu : s’il reste, c’est à vous de le chercher. Avec « Ne pas modifier les champs déjà remplis », seuls les champs vides sont complétés, mais vos règles de genres restent prioritaires."
         },
         "results": {
           "title": "Résultats",
-          "text": "La vue Tableau liste les albums avec leur source. Les liens Beatport et Spotify ouvrent une recherche pour vérifier ou compléter à la main. La vue Barre latérale affiche les compteurs. Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : la valeur est écrite dans tous les fichiers de l’album."
+          "text": "Le tableau liste chaque titre dès le choix du dossier. Après le traitement : ✓ si le numéro de catalogue est connu, ✗ sinon (liens de la colonne Alternative pour le chercher). Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : seul ce fichier est modifié. La colonne Source ouvre la fiche utilisée ; survolez l’icône pour voir les données reprises. Cochez « Vérifié » quand une ligne est contrôlée : le traitement ne la modifie plus. La liste est conservée d’une ouverture à l’autre ; « Nouvelle session » l’efface sans toucher aux fichiers. Vous pouvez saisir pendant le traitement. La colonne N° vient des tags : des totaux différents dans un même album signalent une édition deluxe. Un cercle tournant indique les titres en cours de recherche. Un clic sur la colonne d’état place les titres en cours en tête, un second à la fin ; le menu au-dessus du tableau n’affiche qu’un état."
         },
         "genres": {
           "title": "Règles de genres",
@@ -147,9 +167,23 @@
         },
         "log": {
           "title": "Journal et cache",
-          "text": "« Exporter les logs » écrit le journal dans le dossier logs d’AMTU. Les résultats sont gardés en mémoire 90 jours (3 jours pour les « non trouvés ») : supprimez config/cache.json pour tout rechercher à nouveau."
+          "text": "« Exporter les logs » écrit le journal dans le dossier logs d’AMTU. Les résultats sont gardés en mémoire 90 jours (3 jours pour les « non trouvés ») : supprimez config/cache.json du dossier ~/Library/Application Support/AMTU pour tout rechercher à nouveau."
         }
       }
+    },
+    "session": {
+      "found": "Session précédente :",
+      "resume": "Reprendre",
+      "new": "Nouvelle session",
+      "confirm": "Confirmer : effacer la liste ?"
+    },
+    "filter": {
+      "all": "Tous les titres",
+      "busy": "En cours",
+      "todo": "À compléter",
+      "waiting": "En attente",
+      "done": "Complets",
+      "unverified": "Non vérifiés"
     }
   },
   "api": {
@@ -209,7 +243,9 @@
     "service": {
       "stopped": "⚠️ {0} arrêté pour ce traitement : {1}",
       "error": "⚠️ Erreur {0} : {1}",
-      "busy": "⏳ {0} surchargé (503)"
+      "busy": "⏳ {0} surchargé (503)",
+      "batch": "📦 {0} : {1} sorties demandées en une fois, {2} trouvées",
+      "waiting": "⏳ {0} surchargé : nouvelle tentative dans {1} s"
     },
     "genres": {
       "loaded": "✅ Configuration des genres chargée",

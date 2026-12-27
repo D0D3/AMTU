@@ -27,7 +27,8 @@
         "delete": "Löschen",
         "edit": "Bearbeiten",
         "save": "Speichern",
-        "close": "Schließen"
+        "close": "Schließen",
+        "expand": "Fenster vergrößern oder verkleinern"
       },
       "columns": {
         "source_genre": "Quell-Genre",
@@ -78,7 +79,9 @@
         "musicbrainz": "MusicBrainz-Konto erstellen"
       },
       "musicbrainz_note": "Für MusicBrainz-Suchen ist kein Schlüssel nötig.",
-      "busy": "⚠️ Bitte warten, bis der Vorgang beendet ist"
+      "busy": "⚠️ Bitte warten, bis der Vorgang beendet ist",
+      "contact": "Kontakt",
+      "contact_help": "Ihre E-Mail- oder Webadresse. MusicBrainz verlangt sie, um Sie erreichen zu können; sie wird mit jeder Suche als „AMTU ( Kontakt )“ gesendet. Sie bleibt in Ihren Einstellungen auf diesem Computer."
     },
     "options": {
       "keep_existing": "Bereits ausgefüllte Felder nicht ändern"
@@ -110,7 +113,24 @@
       "save": "Änderungen speichern",
       "discard": "Verwerfen",
       "required": "Interpret und Album dürfen nicht leer sein",
-      "saved": "💾 {0}: {1} Datei(en) gespeichert"
+      "saved": "💾 {0}: {1} Datei(en) gespeichert",
+      "title": "Titel",
+      "status": "Status",
+      "nocatalog": "Ohne Katalognr.",
+      "source_used": "Von dieser Seite übernommen:",
+      "source_checked": "Seite gefunden, keine Daten übernommen",
+      "alternative": "Alternativen",
+      "verified": "Geprüft",
+      "verified_count": "geprüft",
+      "group": "Nach Album gruppieren",
+      "tracks": "Titel",
+      "single": "Single",
+      "mixed_catalog": "Unterschiedliche Katalognummern",
+      "partial_catalog": "Katalognummer fehlt bei einigen Titeln",
+      "track": "Nr.",
+      "of": "von",
+      "editions": "Verschiedene Ausgaben (Titel)",
+      "busy": "Suche läuft"
     },
     "stats": {
       "updated": "aktualisiert",
@@ -135,11 +155,11 @@
         },
         "tags": {
           "title": "Was geändert wird",
-          "text": "Label (Feld Komponist), Katalognummer (Gruppierung), Genre und Albuminterpret. „- Single“ wird aus dem Albumnamen entfernt. Wenn ausgefüllte Felder geschützt sind, werden nur leere Felder ergänzt; Ihre Genre-Regeln haben trotzdem Vorrang."
+          "text": "Label (Feld Komponist), Katalognummer (Gruppierung), Genre und Albuminterpret. Die Katalognummer wird nur geschrieben, wenn sie zur selben Veröffentlichung gehört (eine Single hat eine eigene). „- Single“ wird erst entfernt, wenn die Katalognummer bekannt ist: Steht es noch da, suchen Sie sie selbst. Wenn ausgefüllte Felder geschützt sind, werden nur leere Felder ergänzt; Ihre Genre-Regeln haben trotzdem Vorrang."
         },
         "results": {
           "title": "Ergebnisse",
-          "text": "Die Tabellenansicht listet die Alben mit ihrer Quelle. Die Links zu Beatport und Spotify öffnen eine Suche zum Prüfen oder Ergänzen. Die Seitenleistenansicht zeigt die Zähler. Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten und dann auf „Änderungen speichern“: Der Wert wird in alle Dateien des Albums geschrieben."
+          "text": "Die Tabelle listet jeden Titel, sobald der Ordner gewählt ist. Nach der Verarbeitung: ✓ wenn die Katalognummer bekannt ist, sonst ✗ (Links in der Spalte Alternativen). Klicken Sie auf eine Spaltenüberschrift zum Sortieren. Doppelklicken Sie auf eine Zelle zum Bearbeiten, dann „Änderungen speichern“: Nur diese Datei wird geändert. Die Spalte Quelle öffnet die verwendete Seite; beim Überfahren des Symbols werden die übernommenen Daten angezeigt. Haken Sie „Geprüft“ an, wenn eine Zeile kontrolliert ist: die Verarbeitung ändert sie nicht mehr. Die Liste bleibt zwischen den Starts erhalten; „Neue Sitzung“ leert sie, ohne die Dateien zu ändern. Sie können während der Verarbeitung bearbeiten. Die Spalte Nr. stammt aus den Tags: unterschiedliche Gesamtzahlen in einem Album deuten auf eine Deluxe-Ausgabe hin. Ein drehender Kreis zeigt die Titel, die gerade gesucht werden. Ein Klick auf die Statusspalte stellt laufende Titel an den Anfang, ein weiterer ans Ende; das Menü über der Tabelle zeigt nur einen Status."
         },
         "genres": {
           "title": "Genre-Regeln",
@@ -147,9 +167,23 @@
         },
         "log": {
           "title": "Protokoll und Cache",
-          "text": "Der Export schreibt das Protokoll in den Ordner logs von AMTU. Ergebnisse werden 90 Tage gespeichert (3 Tage für „nicht gefunden“): Löschen Sie config/cache.json, um alles neu zu suchen."
+          "text": "Der Export schreibt das Protokoll in den Ordner logs von AMTU. Ergebnisse werden 90 Tage gespeichert (3 Tage für „nicht gefunden“): Löschen Sie config/cache.json in ~/Library/Application Support/AMTU, um alles neu zu suchen."
         }
       }
+    },
+    "session": {
+      "found": "Letzte Sitzung:",
+      "resume": "Fortsetzen",
+      "new": "Neue Sitzung",
+      "confirm": "Bestätigen: Liste leeren?"
+    },
+    "filter": {
+      "all": "Alle Titel",
+      "busy": "Läuft",
+      "todo": "Zu ergänzen",
+      "waiting": "Wartend",
+      "done": "Vollständig",
+      "unverified": "Ungeprüft"
     }
   },
   "api": {
@@ -209,7 +243,9 @@
     "service": {
       "stopped": "⚠️ {0} für diesen Lauf gestoppt: {1}",
       "error": "⚠️ {0}-Fehler: {1}",
-      "busy": "⏳ {0} überlastet (503)"
+      "busy": "⏳ {0} überlastet (503)",
+      "batch": "📦 {0}: {1} Veröffentlichungen auf einmal angefragt, {2} gefunden",
+      "waiting": "⏳ {0} überlastet: neuer Versuch in {1} s"
     },
     "genres": {
       "loaded": "✅ Genre-Zuordnungen geladen",

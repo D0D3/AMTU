@@ -10,4 +10,4 @@ def build_service(name: str, keys: dict):
                               keys.get('consumer_secret', ''))
     if name == 'itunes':
         return ITunesService()
-    return MusicBrainzService()
+    return MusicBrainzService(contact=keys.get('contact', ''))

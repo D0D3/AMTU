@@ -26,8 +26,8 @@ rm -f "$resources/AMTU.icns"
 cp "$work/AMTU.icns" "$resources/AMTU.icns"
 codesign --force --sign - "$work/dist/AMTU.app" 2>/dev/null
 
-target="/Applications"
-[ -w "$target" ] || target="$HOME/Applications"
+target="${AMTU_APPS_DIR:-/Applications}"
+[ -z "$AMTU_APPS_DIR" ] && [ ! -w "$target" ] && target="$HOME/Applications"
 mkdir -p "$target"
 # ancienne installation dans le dossier personnel : on évite d'avoir deux icônes
 old="$HOME/Applications/AMTU.app"

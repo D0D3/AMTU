@@ -5,7 +5,7 @@ from pathlib import Path
 import webview
 from webview.dom import DOMEventHandler
 
-from config import API_CONFIG_FILE, API_KEYS_FILE, CACHE_FILE, I18N_DIR, LOGS_DIR, SETTINGS_FILE
+from config import API_CONFIG_FILE, API_KEYS_FILE, CACHE_FILE, I18N_DIR, LOGS_DIR, SETTINGS_FILE, WORK_FILE
 from settings import Settings
 from web.controller import Controller
 
@@ -44,6 +44,7 @@ def create(controller_options: dict = None):
     settings = options.pop('settings', None) or Settings(SETTINGS_FILE, API_CONFIG_FILE, API_KEYS_FILE)
     options.setdefault('cache_file', CACHE_FILE)
     options.setdefault('logs_dir', LOGS_DIR)
+    options.setdefault('work_file', WORK_FILE)
     controller = Controller(settings, I18N_DIR, choose_folder=choose_folder,
                             apply_theme=apply_theme,
                             choose_file=choose_file, **options)

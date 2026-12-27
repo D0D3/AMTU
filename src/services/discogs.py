@@ -8,6 +8,14 @@ from models import TrackMetadata
 from services.base import AlbumQuery, ServiceUnavailable, pick_best
 
 
+def _kind(formats) -> str:
+    if 'Single' in formats or 'Maxi-Single' in formats:
+        return 'single'
+    if 'EP' in formats:
+        return 'ep'
+    return 'album' if {'Album', 'LP', 'Mini-Album', 'Compilation'} & set(formats) else ''
+
+
 class DiscogsService:
     key, name = 'discogs', 'Discogs'
 
@@ -45,12 +53,16 @@ class DiscogsService:
         artist = artist.rstrip('*')
         labels = data.get('label') or [None]
         catalog = data.get('catno')
+        styles = data.get('style') or [None]       # plus précis que « genre » (Electronic)
         return TrackMetadata(
             title=title, artist=artist, album=title, label=labels[0],
             catalog_number=None if (catalog or '').lower() == 'none' else catalog,
-            source=self.name, confidence=confidence(query.album, query.artist, title, artist))
+            genre=styles[0], release_type=_kind(data.get('format') or []), source=self.name,
+            url=f"https://www.discogs.com/release/{data['id']}" if data.get('id') else '',
+            confidence=confidence(query.album, query.artist, title, artist))
 
     def search(self, query: AlbumQuery):
         rows = self._page(artist=primary_artist(query.artist),
                           release_title=search_title(query.album))
-        return pick_best([self._metadata(row, query) for row in rows], query.album)
+        return pick_best([self._metadata(row, query) for row in rows],
+                         query.album, query.label, query.kind)

@@ -10,7 +10,8 @@ AMTU est un outil graphique Python permettant de mettre à jour automatiquement 
 
 - **Optimisation pour Apple Music** :
   - Mise à jour de l'artiste d'album pour un meilleur regroupement des albums dans Apple Music
-  - Nettoyage automatique des noms d'albums (suppression du suffixe "- Single")
+  - Suffixe « - Single » retiré seulement quand le numéro de catalogue est connu (sinon il sert de repère)
+  - Numéro de catalogue écrit uniquement s'il vient de la même sortie (single, EP ou album)
   - Organisation intelligente de la bibliothèque pour une meilleure expérience visuelle
 
 - **Enrichissement des métadonnées** :
@@ -52,7 +53,9 @@ Pour changer la langue :
 
 ## 🔧 Prérequis
 
-- Python 3.12 (version testée), sous macOS
+> **Windows et Linux :** pas encore pris en charge. L’installateur est réservé à macOS et l’application n’a été testée que sur macOS.
+
+- Python 3.10 ou plus récent (testé avec 3.12), sous macOS
 - Les bibliothèques Python suivantes :
   - pywebview
   - mutagen
@@ -61,6 +64,29 @@ Pour changer la langue :
   - requests
 
 ## 📦 Installation et Configuration des APIs
+
+### Installer ou mettre à jour (macOS)
+
+1. Installez Python 3.10 ou plus récent ([python.org](https://www.python.org/downloads/), testé avec 3.12).
+2. Depuis la [dernière release](https://github.com/D0D3/AMTU/releases/latest), téléchargez `AMTU-vX.Y.Z.zip` et `AMTU-vX.Y.Z.zip.sha256` dans le même dossier.
+3. Vérifiez le fichier dans le Terminal (la réponse doit se terminer par `OK`) :
+   ```bash
+   cd ~/Downloads
+   shasum -a 256 -c AMTU-vX.Y.Z.zip.sha256
+   ```
+   L’empreinte détecte un fichier abîmé ou modifié en route. Pour vérifier en plus qu’il a bien été fabriqué par ce dépôt ([GitHub CLI](https://cli.github.com)) :
+   ```bash
+   gh attestation verify AMTU-vX.Y.Z.zip --repo D0D3/AMTU
+   ```
+4. Décompressez, puis double-cliquez sur **Installer AMTU.command**. La première fois, macOS peut le bloquer : **Réglages Système → Confidentialité et sécurité → Ouvrir quand même**. Les bibliothèques sont téléchargées et `AMTU.app` est créée dans `/Applications`.
+
+**Mise à jour :** mêmes étapes avec la nouvelle release. Le programme est remplacé ; vos réglages, clés, règles de genre et cache sont conservés.
+
+**Vos données** sont dans `~/Library/Application Support/AMTU/config` (dans le Finder : ⌘⇧G). Si vous utilisiez AMTU depuis un dossier cloné, lancez-le une fois : ses fichiers `config/` y sont copiés, sans remplacer ce qui existe.
+
+**Désinstaller :** supprimez `/Applications/AMTU.app` et `~/Library/Application Support/AMTU` (vos données comprises).
+
+### Depuis les sources (développement)
 
 1. Clonez le repository :
 ```bash
@@ -75,7 +101,7 @@ pip install -r requirements.txt
 
 3. Configuration des APIs :
 
-- **MusicBrainz** : Pas de configuration nécessaire (activé par défaut)
+- **MusicBrainz** : sans clé (activé par défaut). Indiquez dans **Réglages API** un contact (e-mail ou site) : MusicBrainz le demande pour identifier les utilisateurs
 
 - **iTunes Search** : gratuit, sans clé ; label tiré de la mention ℗, utilisé si MusicBrainz et Discogs échouent. Son genre n'est jamais repris.
 - **Beatport** et **Spotify** : aucun accès à leur API ; des liens de recherche (album sur Beatport, morceau sur Spotify) sont proposés pour ce qui n'est pas trouvé.
@@ -86,7 +112,7 @@ pip install -r requirements.txt
   - Allez dans les paramètres développeur
   - Générez un nouveau token personnel
 
-4. Saisissez vos clés dans l'application, bouton **Réglages API** (test de connexion inclus). Elles sont enregistrées dans `config/settings.json` (lisible par vous seul). Les anciens fichiers `api_keys.json` et `set_api_config.json` sont repris au premier lancement.
+4. Saisissez vos clés dans l'application, bouton **Réglages API** (test de connexion inclus). Elles sont enregistrées dans `~/Library/Application Support/AMTU/config/settings.json` (lisible par vous seul). Les anciens fichiers `api_keys.json` et `set_api_config.json` sont repris au premier lancement.
 
 ## 🚀 Utilisation
 
@@ -98,16 +124,16 @@ python main.py
 ```
 
 2. Dans l'interface graphique :
-   - Choisissez l'affichage en haut : **Barre latérale** ou **Tableau** (résultats par album, liens Beatport et Spotify) ; « ↻ » reconnecte les services ; ☾ / ☀ bascule entre sombre et clair ; la langue se choisit en haut (FR, EN, DE…)
-   - Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : la valeur est écrite dans tous les fichiers de l’album.
+   - Choisissez l'affichage en haut : **Barre latérale** ou **Tableau** (une ligne par titre, avec les liens vers les sources) ; « ↻ » reconnecte les services ; ☾ / ☀ bascule entre sombre et clair ; la langue se choisit en haut (FR, EN, DE…)
+   - Le tableau liste chaque titre dès le choix du dossier. Après le traitement : ✓ si le numéro de catalogue est connu, ✗ sinon (liens de la colonne Alternative pour le chercher). Cliquez sur un titre de colonne pour trier. Double-cliquez sur une cellule pour la modifier, puis sur « Enregistrer » : seul ce fichier est modifié. La colonne Source ouvre la fiche utilisée ; survolez l’icône pour voir les données reprises.
    - Cliquez sur le voyant d'un service pour l'activer ou le désactiver : vert = actif, orange = problème, rouge = désactivé. Les services activés sont connectés automatiquement au démarrage
    - Saisissez vos clés dans **Réglages API**
    - [Optionnel] Configurez vos règles de mapping de genres
-   - Option « Ne pas modifier les champs déjà remplis » (cochée par défaut) ; « - Single » est toujours retiré du nom d'album
+   - Option « Ne pas modifier les champs déjà remplis » (cochée par défaut) ; « - Single » reste tant que le numéro de catalogue n'est pas trouvé
    - Sélectionnez un dossier (ou utilisez le drag & drop)
    - Lancez le traitement ; le journal est replié, « Afficher le journal » l'ouvre
 
-Les recherches sont mises en cache dans `config/cache.json` (90 jours, 3 jours pour les « non trouvés »). Supprimez ce fichier pour tout rechercher à nouveau.
+Les recherches sont mises en cache dans `~/Library/Application Support/AMTU/config/cache.json` (90 jours, 3 jours pour les « non trouvés »). Supprimez ce fichier pour tout rechercher à nouveau.
 
 ### Icône sur macOS
 ```bash
@@ -147,6 +173,8 @@ Pour accéder à l'éditeur :
 5. Cliquez sur « Sauvegarder »
 
 ## 📁 Fichiers de Configuration
+
+`~/Library/Application Support/AMTU/config/` :
 
 - `settings.json` : réglages et clés API
 - `cache.json` : cache des recherches
@@ -208,6 +236,12 @@ Pour accéder à l'éditeur :
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest
+```
+
+### Publier une version
+Pousser une étiquette `v…` lance les tests puis publie la release (archive, empreinte SHA256, attestation de provenance) :
+```bash
+git tag v1.2.0 && git push origin v1.2.0
 ```
 
 ## 🤝 Contribution

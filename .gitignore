@@ -35,3 +35,9 @@ Thumbs.db
 config/settings.json
 config/cache.json
 config/*.bak
+
+# Données personnelles (désormais dans le profil utilisateur)
+config/genre_mappings.json
+
+# Archives de release
+dist/
