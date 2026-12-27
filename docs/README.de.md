@@ -78,7 +78,7 @@ Suchergebnisse werden in `config/cache.json` zwischengespeichert (90 Tage, 3 Tag
 ```bash
 ./tools/installer_app.sh
 ```
-Erstellt `AMTU.app` in `~/Applications`: Öffnen Sie sie über Spotlight oder Launchpad und ziehen Sie sie ins Dock. Sie bleibt mit dem Projektordner verknüpft; führen Sie das Skript erneut aus, wenn Sie ihn verschieben.
+Erstellt `AMTU.app` in `/Applications`: Öffnen Sie sie über Spotlight oder Launchpad und ziehen Sie sie ins Dock. Sie bleibt mit dem Projektordner verknüpft; führen Sie das Skript erneut aus, wenn Sie ihn verschieben.
 
 ## 📝 Protokolle und Berichte
 

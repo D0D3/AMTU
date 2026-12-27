@@ -1,5 +1,5 @@
 #!/bin/sh
-# Crée AMTU.app dans ~/Applications (macOS). L'application reste reliée à ce dossier :
+# Crée AMTU.app dans /Applications, ou ~/Applications sans les droits (macOS). L'application reste reliée à ce dossier :
 # les mises à jour du code sont prises en compte sans la recréer. Relancer ce script
 # seulement si le dossier est déplacé ou si l'icône change.
 set -e
@@ -26,7 +26,14 @@ rm -f "$resources/AMTU.icns"
 cp "$work/AMTU.icns" "$resources/AMTU.icns"
 codesign --force --sign - "$work/dist/AMTU.app" 2>/dev/null
 
-mkdir -p "$HOME/Applications"
-rm -rf "$HOME/Applications/AMTU.app"
-mv "$work/dist/AMTU.app" "$HOME/Applications/"
-echo "Installée : $HOME/Applications/AMTU.app"
+target="/Applications"
+[ -w "$target" ] || target="$HOME/Applications"
+mkdir -p "$target"
+# ancienne installation dans le dossier personnel : on évite d'avoir deux icônes
+old="$HOME/Applications/AMTU.app"
+if [ "$target" = "/Applications" ] && grep -qs "io.github.d0d3.amtu" "$old/Contents/Info.plist"; then
+    rm -rf "$old"
+fi
+rm -rf "$target/AMTU.app"
+mv "$work/dist/AMTU.app" "$target/"
+echo "Installée : $target/AMTU.app"

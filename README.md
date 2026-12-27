@@ -113,7 +113,7 @@ Les recherches sont mises en cache dans `config/cache.json` (90 jours, 3 jours p
 ```bash
 ./tools/installer_app.sh
 ```
-Crée `AMTU.app` dans `~/Applications` : ouvrez-la depuis Spotlight ou le Launchpad, et glissez-la dans le Dock. Elle reste reliée au dossier du projet ; relancez le script si vous le déplacez.
+Crée `AMTU.app` dans `/Applications` : ouvrez-la depuis Spotlight ou le Launchpad, et glissez-la dans le Dock. Elle reste reliée au dossier du projet ; relancez le script si vous le déplacez.
 
 ## 📝 Logs et Rapports
 

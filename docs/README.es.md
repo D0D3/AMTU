@@ -78,7 +78,7 @@ Las búsquedas se guardan en `config/cache.json` (90 días, 3 días para los «n
 ```bash
 ./tools/installer_app.sh
 ```
-Crea `AMTU.app` en `~/Applications`: ábrala desde Spotlight o Launchpad y arrástrela al Dock. Sigue vinculada a la carpeta del proyecto; vuelva a ejecutar el script si la mueve.
+Crea `AMTU.app` en `/Applications`: ábrala desde Spotlight o Launchpad y arrástrela al Dock. Sigue vinculada a la carpeta del proyecto; vuelva a ejecutar el script si la mueve.
 
 ## 📝 Registros e informes
 
