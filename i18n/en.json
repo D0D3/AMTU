@@ -28,7 +28,10 @@
         "edit": "Edit",
         "save": "Save",
         "close": "Close",
-        "expand": "Enlarge or shrink the window"
+        "expand": "Enlarge or shrink the window",
+        "import": "Import…",
+        "export_json": "Export JSON",
+        "export_xml": "Export XML"
       },
       "columns": {
         "source_genre": "Source Genre",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Rules saved",
       "duplicate": "⚠️ \"{0}\" appears twice",
-      "incomplete": "⚠️ Incomplete rule: \"{0}\""
+      "incomplete": "⚠️ Incomplete rule: \"{0}\"",
+      "all_tabs": "All three tabs:",
+      "exported": "✅ {0} rules exported: {1}",
+      "imported": "✅ {0} added, {1} replaced. Click “Save” to keep them.",
+      "import_failed": "⚠️ Import failed: {0}"
     },
     "buttons": {
       "browse": "Browse",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "No key is needed for MusicBrainz searches.",
       "busy": "⚠️ Wait for the current operation to finish",
       "contact": "Contact",
-      "contact_help": "Your email or website address. MusicBrainz asks for it so they can reach you; it is sent with every search, as \"AMTU ( contact )\". It is kept in your settings on this computer."
+      "contact_help": "Your email or website address. MusicBrainz asks for it so they can reach you; it is sent with every search, as \"AMTU ( contact )\". It is kept in your settings on this computer.",
+      "show_secret": "Show",
+      "hide_secret": "Hide"
     },
     "options": {
       "keep_existing": "Do not change fields already filled"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Genre rules",
-          "text": "The genre editor maps a genre, a label or an artist to the genre you want. Click \"Save\" to keep your changes."
+          "text": "The genre editor maps a genre, a label or an artist to the genre you want. Click \"Save\" to keep your changes. “Export” writes the rules of all three tabs to JSON or XML; “Import” adds them to yours (for the same source, the file wins) without deleting anything."
         },
         "log": {
           "title": "Log and cache",

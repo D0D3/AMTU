@@ -172,6 +172,16 @@ Pour accéder à l'éditeur :
 4. Ajoutez, modifiez directement ou supprimez des règles
 5. Cliquez sur « Sauvegarder »
 
+**Import / export** : « Exporter JSON » ou « Exporter XML » écrit les règles des trois onglets dans un fichier. « Importer… » relit l'un ou l'autre format et ajoute ces règles aux vôtres (à source identique, le fichier l'emporte), sans en supprimer ; rien n'est enregistré avant « Sauvegarder ». Les règles intégrées au programme ne sont pas exportées.
+
+```xml
+<mappings>
+  <genres><rule source="dnb" genre="Drum &amp; Bass" /></genres>
+  <labels><rule source="critical music" genre="Drum &amp; Bass" /></labels>
+  <artists />
+</mappings>
+```
+
 ## 📁 Fichiers de Configuration
 
 `~/Library/Application Support/AMTU/config/` :

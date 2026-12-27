@@ -28,7 +28,10 @@
         "edit": "Modifica",
         "save": "Salva",
         "close": "Chiudi",
-        "expand": "Ingrandisci o riduci la finestra"
+        "expand": "Ingrandisci o riduci la finestra",
+        "import": "Importa…",
+        "export_json": "Esporta JSON",
+        "export_xml": "Esporta XML"
       },
       "columns": {
         "source_genre": "Genere Sorgente",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Regole salvate",
       "duplicate": "⚠️ «{0}» compare due volte",
-      "incomplete": "⚠️ Regola incompleta: «{0}»"
+      "incomplete": "⚠️ Regola incompleta: «{0}»",
+      "all_tabs": "Le tre schede:",
+      "exported": "✅ {0} regole esportate: {1}",
+      "imported": "✅ {0} aggiunte, {1} sostituite. Fare clic su «Salva» per conservarle.",
+      "import_failed": "⚠️ Importazione non riuscita: {0}"
     },
     "buttons": {
       "browse": "Sfoglia",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "Le ricerche su MusicBrainz non richiedono chiavi.",
       "busy": "⚠️ Attendere la fine dell’operazione in corso",
       "contact": "Contatto",
-      "contact_help": "La vostra e-mail o l’indirizzo del vostro sito. MusicBrainz lo richiede per potervi contattare; viene inviato a ogni ricerca come «AMTU ( contatto )». Resta nelle impostazioni su questo computer."
+      "contact_help": "La vostra e-mail o l’indirizzo del vostro sito. MusicBrainz lo richiede per potervi contattare; viene inviato a ogni ricerca come «AMTU ( contatto )». Resta nelle impostazioni su questo computer.",
+      "show_secret": "Mostra",
+      "hide_secret": "Nascondi"
     },
     "options": {
       "keep_existing": "Non modificare i campi già compilati"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Regole sui generi",
-          "text": "L’editor dei generi associa un genere, un’etichetta o un artista al genere desiderato. Fate clic su «Salva» per mantenere le modifiche."
+          "text": "L’editor dei generi associa un genere, un’etichetta o un artista al genere desiderato. Fate clic su «Salva» per mantenere le modifiche. «Esporta» scrive le regole delle tre schede in JSON o XML; «Importa» le aggiunge alle vostre (a parità di origine prevale il file) senza eliminare nulla."
         },
         "log": {
           "title": "Registro e cache",

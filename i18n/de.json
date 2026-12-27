@@ -28,7 +28,10 @@
         "edit": "Bearbeiten",
         "save": "Speichern",
         "close": "Schließen",
-        "expand": "Fenster vergrößern oder verkleinern"
+        "expand": "Fenster vergrößern oder verkleinern",
+        "import": "Importieren…",
+        "export_json": "Export JSON",
+        "export_xml": "Export XML"
       },
       "columns": {
         "source_genre": "Quell-Genre",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Regeln gespeichert",
       "duplicate": "⚠️ „{0}“ kommt doppelt vor",
-      "incomplete": "⚠️ Unvollständige Regel: „{0}“"
+      "incomplete": "⚠️ Unvollständige Regel: „{0}“",
+      "all_tabs": "Alle drei Reiter:",
+      "exported": "✅ {0} Regeln exportiert: {1}",
+      "imported": "✅ {0} hinzugefügt, {1} ersetzt. Klicken Sie auf „Speichern“, um sie zu behalten.",
+      "import_failed": "⚠️ Import fehlgeschlagen: {0}"
     },
     "buttons": {
       "browse": "Durchsuchen",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "Für MusicBrainz-Suchen ist kein Schlüssel nötig.",
       "busy": "⚠️ Bitte warten, bis der Vorgang beendet ist",
       "contact": "Kontakt",
-      "contact_help": "Ihre E-Mail- oder Webadresse. MusicBrainz verlangt sie, um Sie erreichen zu können; sie wird mit jeder Suche als „AMTU ( Kontakt )“ gesendet. Sie bleibt in Ihren Einstellungen auf diesem Computer."
+      "contact_help": "Ihre E-Mail- oder Webadresse. MusicBrainz verlangt sie, um Sie erreichen zu können; sie wird mit jeder Suche als „AMTU ( Kontakt )“ gesendet. Sie bleibt in Ihren Einstellungen auf diesem Computer.",
+      "show_secret": "Anzeigen",
+      "hide_secret": "Verbergen"
     },
     "options": {
       "keep_existing": "Bereits ausgefüllte Felder nicht ändern"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Genre-Regeln",
-          "text": "Im Genre-Editor ordnen Sie einem Genre, Label oder Interpreten das gewünschte Genre zu. Klicken Sie auf „Speichern“, um die Änderungen zu behalten."
+          "text": "Im Genre-Editor ordnen Sie einem Genre, Label oder Interpreten das gewünschte Genre zu. Klicken Sie auf „Speichern“, um die Änderungen zu behalten. „Export“ schreibt die Regeln aller drei Reiter als JSON oder XML; „Importieren“ fügt sie Ihren hinzu (bei gleicher Quelle gilt die Datei), ohne etwas zu löschen."
         },
         "log": {
           "title": "Protokoll und Cache",

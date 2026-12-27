@@ -28,7 +28,10 @@
         "edit": "Editar",
         "save": "Guardar",
         "close": "Fechar",
-        "expand": "Aumentar ou reduzir a janela"
+        "expand": "Aumentar ou reduzir a janela",
+        "import": "Importar…",
+        "export_json": "Exportar JSON",
+        "export_xml": "Exportar XML"
       },
       "columns": {
         "source_genre": "Género Origem",
@@ -45,7 +48,11 @@
       },
       "saved": "✅ Regras guardadas",
       "duplicate": "⚠️ «{0}» aparece duas vezes",
-      "incomplete": "⚠️ Regra incompleta: «{0}»"
+      "incomplete": "⚠️ Regra incompleta: «{0}»",
+      "all_tabs": "Os três separadores:",
+      "exported": "✅ {0} regras exportadas: {1}",
+      "imported": "✅ {0} adicionadas, {1} substituídas. Clique em «Guardar» para as manter.",
+      "import_failed": "⚠️ Falha na importação: {0}"
     },
     "buttons": {
       "browse": "Procurar",
@@ -81,7 +88,9 @@
       "musicbrainz_note": "As pesquisas no MusicBrainz não precisam de chave.",
       "busy": "⚠️ Aguarde o fim da operação em curso",
       "contact": "Contacto",
-      "contact_help": "O seu e-mail ou o endereço do seu site. O MusicBrainz pede-o para o poder contactar; é enviado em cada pesquisa como «AMTU ( contacto )». Fica nas suas definições neste computador."
+      "contact_help": "O seu e-mail ou o endereço do seu site. O MusicBrainz pede-o para o poder contactar; é enviado em cada pesquisa como «AMTU ( contacto )». Fica nas suas definições neste computador.",
+      "show_secret": "Mostrar",
+      "hide_secret": "Ocultar"
     },
     "options": {
       "keep_existing": "Não alterar campos já preenchidos"
@@ -163,7 +172,7 @@
         },
         "genres": {
           "title": "Regras de géneros",
-          "text": "O editor de géneros associa um género, uma editora ou um artista ao género que quiser. Clique em «Guardar» para manter as alterações."
+          "text": "O editor de géneros associa um género, uma editora ou um artista ao género que quiser. Clique em «Guardar» para manter as alterações. «Exportar» grava as regras dos três separadores em JSON ou XML; «Importar» junta-as às suas (com a mesma origem, prevalece o ficheiro) sem apagar nada."
         },
         "log": {
           "title": "Registo e cache",
